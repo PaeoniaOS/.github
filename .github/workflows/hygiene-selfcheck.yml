@@ -12,3 +12,82 @@ permissions:
 jobs:
   selfcheck:
     uses: ./.github/workflows/reusable-hygiene-gate.yml
+
+  governance-selfcheck:
+    name: Governance YAML, Dependabot & PR Assistant Syntax Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate CODEOWNERS, YAML schemas, zero-checkout rule, and JS syntax
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          import pathlib
+          import shutil
+          import subprocess
+          import sys
+
+          root = pathlib.Path(".").resolve()
+          co = root / ".github/CODEOWNERS"
+          assert co.is_file() and "* @Hi-Jiajun" in co.read_text(encoding="utf-8"), "Invalid .github/CODEOWNERS"
+
+          def load_yaml(path: pathlib.Path):
+              try:
+                  import yaml
+                  return yaml.safe_load(path.read_text(encoding="utf-8"))
+              except ImportError:
+                  if shutil.which("ruby"):
+                      raw_json = subprocess.check_output(
+                          [
+                              "ruby",
+                              "-ryaml",
+                              "-rjson",
+                              "-e",
+                              "puts JSON.generate(YAML.load_file(ARGV[0], aliases: true))",
+                              str(path),
+                          ],
+                          text=True,
+                      )
+                      return json.loads(raw_json)
+                  raise
+
+          dep = load_yaml(root / ".github/dependabot.yml")
+          assert isinstance(dep, dict) and dep.get("version") == 2 and dep.get("updates"), "Invalid dependabot.yml"
+
+          wf_dir = root / ".github/workflows"
+          wfs = sorted(wf_dir.glob("*.yml"))
+          assert len(wfs) >= 6, f"Expected >= 6 workflows, got {len(wfs)}"
+          parsed = {}
+          for wf in wfs:
+              txt = wf.read_text(encoding="utf-8")
+              assert "\u00b7" not in txt and "\u30fb" not in txt, f"Forbidden middot in {wf.name}"
+              parsed[wf.name] = load_yaml(wf)
+
+          for name in ("reusable-pr-assistant.yml", "pr-assistant.yml"):
+              txt_low = (wf_dir / name).read_text(encoding="utf-8").lower()
+              assert "checkout" not in txt_low, f"Forbidden checkout token in {name}"
+
+          pr_assist = parsed["reusable-pr-assistant.yml"]
+          steps = pr_assist["jobs"]["triage-and-dco-hint"]["steps"]
+          scripts = [s["with"]["script"] for s in steps if str(s.get("uses", "")).startswith("actions/github-script@")]
+          assert len(scripts) == 1, "Expected exactly 1 github-script step"
+
+          tmp_root = pathlib.Path(os.environ.get("RUNNER_TEMP") or ".").resolve()
+          chk_js = tmp_root / "_uniohos_pr_assistant_syntax_check.cjs"
+          try:
+              chk_js.write_text(
+                  "async function _uniohosCheck({ github, context, core }) {\n" + scripts[0] + "\n}\n",
+                  encoding="utf-8",
+              )
+              subprocess.run(["node", "--check", str(chk_js)], check=True)
+          finally:
+              if chk_js.exists():
+                  chk_js.unlink()
+
+          assert parsed["pr-assistant.yml"]["jobs"]["pr-assistant"]["uses"] == "./.github/workflows/reusable-pr-assistant.yml"
+          assert parsed["stale.yml"]["jobs"]["stale"]["uses"] == "./.github/workflows/reusable-stale.yml"
+          print(f"GOVERNANCE_SELFCHECK_PASS (workflows={len(wfs)})")
+          PY
