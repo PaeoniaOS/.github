@@ -31,7 +31,7 @@
 官方分支不内置内核提权框架或挂载隐藏、风控对抗补丁。
 
 ### 6. DCO 1.1 签名与自动化门禁
-两个组织下所有仓库的非合并提交均须携带符合 **DCO 1.1** 的 `Signed-off-by: Name <email>` 签署行（`git commit -s`），所有 PR 须在合入前通过自动化零二进制、防泄露与 DCO 1.1 校验：双组织 14 座公开仓中 13 座直接调用共享工作流 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经组织正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流实现（`.github/workflows/ci.yml`），在满足同等零专有二进制约束的同时核验其白名单资产；两套门禁均按「PR `base..head` / `push` 有效 `before..HEAD`（无有效基准或手动 `workflow_dispatch` 时回落为 `HEAD`）」范围，对全部非合并提交校验 `Signed-off-by: Name <email>` 正则格式。
+两个组织下所有仓库的非合并提交均须携带符合 **DCO 1.1** 的 `Signed-off-by: Name <user@domain.tld>` 签署行（`git commit -s`），所有 PR 须在合入前通过自动化零二进制、防泄露与 DCO 1.1 校验：双组织 14 座公开仓中 13 座直接调用共享工作流 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经组织正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流实现（`.github/workflows/ci.yml`），在满足同等零专有二进制约束的同时核验其白名单资产；两套门禁执行完全一致的提交范围与正则校验规则：PR 检查 `base..head`（回落 `origin/<base>..HEAD`）内全部非合并提交，`push` 检查有效 `before..HEAD` 内全部非合并提交，无有效 `push` 基准或手动触发（`workflow_dispatch`）时统一回落检查最近一条非合并提交（`git rev-list --no-merges -n 1 HEAD`，自动跳过合并提交），且均严格要求邮箱域名含点号的 `Signed-off-by: Name <user@domain.tld>` 格式。
 
 ---
 
