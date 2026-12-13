@@ -14,6 +14,7 @@
 
 ### 1. Zero Proprietary Binary Hosting (Git Repositories vs GitHub Releases)
 - **Git Source Repositories**: Tracked files across `UniOHOS` and `UniOHOS-Devices` must be UTF-8 source text, declarative configuration, pure-text documentation, vector `.svg` assets, documentation images under `docs/`/`brand/`/`assets/`, or valid relative symlinks. Compiled binaries, firmware blobs, and commercial packages (`.so`, `.ko`, `.img`, `.erofs`, `.hap`, `.apk`, `.ta`, `.bin`, `.fw`, `.dtb`, `.dtbo`, `.aml`, `.o`, `.a`, `.pyc`, `.ttf`, `.otf`, `.sdf`) must never be committed to Git history.
+- **Approved Repository-Scoped Exception (`UniOHOS/uniodeck`)**: [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) holds an explicit organization-approved allowlist for exactly **`33` deterministic, script-rebuildable protocol golden test vectors** (`protocol/vectors/*.bin`, verified against their in-repo generator and checksum manifest) and **`4` application PNG icons** (`desktop-tauri/icons/*.png` and `ui-web/public/*.png`). No other repository may introduce `.bin` files or non-documentation images, and proprietary firmware or compiled executables remain strictly prohibited everywhere.
 - **GitHub Releases**: **Zero proprietary vendor blobs** extracted from retail devices or commercial SDKs may be uploaded to GitHub Releases. Releases may carry only transparently built open-source artifacts released under the source repository's OSI-approved license (such as `Apache-2.0`, `MIT`, or `GPL-2.0` kernel/plugin builds) with matching source provenance and checksums.
 
 ### 2. Physical Separation of `Apache-2.0`, `GPL-2.0-only`, and Multi-License Plugins
@@ -30,7 +31,7 @@ Source code, scripts, filenames, and documentation must not embed unauthorized t
 Official `UniOHOS` and `UniOHOS-Devices` branches do not embed kernel root frameworks or mount-hiding / anti-detection patches.
 
 ### 6. Mandatory DCO 1.1 & Automated Hygiene Checks
-Every commit across `UniOHOS` and `UniOHOS-Devices` must carry a valid `Signed-off-by:` trailer under **Developer Certificate of Origin (DCO 1.1)** (`git commit -s`), and every pull request must pass `reusable-hygiene-gate.yml` before merge.
+Every commit across `UniOHOS` and `UniOHOS-Devices` must carry a valid `Signed-off-by:` trailer under **Developer Certificate of Origin (DCO 1.1)** (`git commit -s`), and every pull request must pass automated zero-blob, secret, and DCO 1.1 verification before merge: `13` of `14` dual-org repositories invoke the shared `reusable-hygiene-gate.yml`, while [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) is formally registered as an approved independent in-repo hygiene and DCO 1.1 workflow implementation (`.github/workflows/ci.yml`) enforcing the same zero-proprietary-blob and DCO 1.1 contract plus its allowlist checks.
 
 ---
 

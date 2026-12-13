@@ -14,6 +14,7 @@
 
 ### 1. 零专有二进制托管（区分 Git 源码仓与 GitHub Releases 边界）
 - **Git 源码仓库**：`UniOHOS` 与 `UniOHOS-Devices` 旗下受控文件限于 UTF-8 源码、声明式配置、纯文本文档、矢量 `.svg`、文档目录（`docs/`、`brand/`、`assets/`）内的配图或有效相对软链接；严禁提交任何编译产物、闭源固件或商业包（`.so`、`.ko`、`.img`、`.erofs`、`.hap`、`.apk`、`.ta`、`.bin`、`.fw`、`.dtb`、`.dtbo`、`.aml`、`.o`、`.a`、`.pyc`、`.ttf`、`.otf`、`.sdf`）。
+- **经批准的单仓白名单例外（`UniOHOS/uniodeck`）**：[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 获组织正式批准仅限保留 **`33` 个可由仓内脚本确定性重建并附校验清单的协议黄金测试向量**（`protocol/vectors/*.bin`）以及 **`4` 个应用 PNG 图标**（`desktop-tauri/icons/*.png` 与 `ui-web/public/*.png`）。其余仓库严禁引入 `.bin` 文件或非文档图片，且所有仓库均严禁提交任何专有固件或编译二进制。
 - **GitHub Releases 发布区**：严禁上传任何提取自商业设备或闭源 SDK 的专有二进制文件。Releases 仅允许托管由公开开源源码经透明构建、附带源码溯源与校验值的开源产物（按对应仓库的开源许可证发布，涵盖 `Apache-2.0`、`MIT` 以及 `GPL-2.0` 内核与插件构建产物）。
 
 ### 2. `Apache-2.0`、`GPL-2.0-only` 与多协议插件的边界隔离
@@ -30,7 +31,7 @@
 官方分支不内置内核提权框架或挂载隐藏、风控对抗补丁。
 
 ### 6. DCO 1.1 签名与自动化门禁
-两个组织下所有仓库的提交均须携带符合 **DCO 1.1** 的 `Signed-off-by:` 签署行（`git commit -s`），所有 PR 须通过 `reusable-hygiene-gate.yml` 校验后方可合入。
+两个组织下所有仓库的提交均须携带符合 **DCO 1.1** 的 `Signed-off-by:` 签署行（`git commit -s`），所有 PR 须在合入前通过自动化零二进制、防泄露与 DCO 1.1 校验：双组织 14 座公开仓中 13 座直接调用共享工作流 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经组织正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流实现（`.github/workflows/ci.yml`），在满足同等零专有二进制与 DCO 1.1 约束的同时核验其白名单资产。
 
 ---
 

@@ -69,6 +69,10 @@ Combining `UniOHOS` (`9` core repos), `UniOHOS-Devices` (`5` public silicon repo
   <img src="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg" width="960" alt="UniOHOS 20-Repository Ecosystem Panorama" />
 </p>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg">View full-size SVG diagram</a>
+</p>
+
 | What You Want to Do | Target Public Repository | License | Primary Focus |
 | :--- | :--- | :--- | :--- |
 | **Org policies, shared CI, or brand assets** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | Frontpage, compliance rules, reusable gates |
@@ -81,12 +85,12 @@ Combining `UniOHOS` (`9` core repos), `UniOHOS-Devices` (`5` public silicon repo
 | **Host mirroring, 60s GOP forensics, `LeaseGate`, MCP** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | 6-layer workbench (`offline-simulation-v2` / `live-dev-v2`) |
 | **Optional copyleft / mixed-license plugins** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | Multi-license | Mere-aggregation plugins (such as `cb1-hdr`) |
 | **Silicon org governance & team rules** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | Per-SoC team onboarding & repo conventions |
-| **XRING O1 HALs, `recovery-platform`, `dijun` profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 shared HALs, 10 recovery bindings, `dijun` Day-0 `Enforcing=1` |
+| **XRING O1 HALs, `recovery-platform`, `dijun` profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 shared HALs, 10 host-tested recovery bindings (25 files), `dijun` Day-0 `Enforcing=1` |
 | **XRING O1 Linux 6.18 OpenHarmony patches & `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | Kernel patch stacks, USB/DP overlays, custom `.ko` |
 | **Kirin 9000C / Qingyun L420x PC userspace BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | Stage 1 laptop/PC bring-up & DRM/KMS adaptation |
 | **Kirin 9000C kernel patches, DTS/ACPI, `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | Stage 1 kernel baseline for Kirin 9000C |
 | **OS-neutral XRING O1 K-track kernel modules** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 modules, sibling modules, KUnit & L1-L3 gates |
-| **OS-neutral XRING O1 U-track userspace drivers** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | VPU, NPU, BattSecret, CDI & IPC-isolated `modem-gpl2/` |
+| **OS-neutral XRING O1 U-track userspace drivers** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` `GPL-2.0-only`) | VPU, NPU, BattSecret, CDI & IPC-isolated `modem-gpl2/` |
 | **Zero-blob F-track firmware safety tools (`F-1`..`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`, `vdsp-xrp`, `isp-overlay` (zero OEM blobs) |
 | **`dijun` pure-text DeviceTree (`5` branches)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 `dtbo/*.dts`, `dt-bindings/xring/`, KMI symvers |
 | **Native kernel policy gate & 4D runtime broker** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | Isolated `kmod/` policy gate & `userspace/` broker |
