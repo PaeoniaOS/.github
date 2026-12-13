@@ -61,7 +61,42 @@ Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`
 
 ---
 
-## 4. Community Channels
+## 4. 20-Repository Ecosystem Panorama & PR Routing Quick Reference
+
+Combining `UniOHOS` (`9` core repos), `UniOHOS-Devices` (`5` public silicon repos), and `@Hi-Jiajun`'s OS-neutral open-silicon `K/U/F` & companion track (`6` public repos), the complete open ecosystem spans **20 public repositories**:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg" width="960" alt="UniOHOS 20-Repository Ecosystem Panorama" />
+</p>
+
+| What You Want to Do | Target Public Repository | License | Primary Focus |
+| :--- | :--- | :--- | :--- |
+| **Org policies, shared CI, or brand assets** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | Frontpage, compliance rules, reusable gates |
+| **Bilingual docs, guides, diagrams, or `llms.txt`** | [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | 28 EN/ZH topic pairs, [Changelog](https://uniohos.github.io/docs/community/changelog), [Roadmap](https://uniohos.github.io/docs/community/roadmap) |
+| **Cross-silicon PID1, Sidecar, GPU bridge, Container** | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` | `early-bringup`, `sidecar-runtime`, `hybris-bridge`, `device-parts` |
+| **`uniohos-builder` CLI, schema, `fs-tools`, `hotbind`** | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` | Device validation, Approach A/B planning, 64KB EROFS |
+| **Pure-Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO checks** | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | 9 standalone verification CLI tools |
+| **Register a supported device (`device.yaml`)** | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` board manifests |
+| **Chipset-agnostic graphical recovery (`19` modules)** | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI, `rec_charger`, `rec_boot_ctrl`, `Fastbootd`, `HDC` |
+| **Host mirroring, 60s GOP forensics, `LeaseGate`, MCP** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | 6-layer workbench (`offline-simulation-v2` / `live-dev-v2`) |
+| **Optional copyleft / mixed-license plugins** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | Multi-license | Mere-aggregation plugins (such as `cb1-hdr`) |
+| **Silicon org governance & team rules** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | Per-SoC team onboarding & repo conventions |
+| **XRING O1 HALs, `recovery-platform`, `dijun` profile** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 shared HALs, 10 recovery bindings, `dijun` Day-0 `Enforcing=1` |
+| **XRING O1 Linux 6.18 OpenHarmony patches & `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | Kernel patch stacks, USB/DP overlays, custom `.ko` |
+| **Kirin 9000C / Qingyun L420x PC userspace BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | Stage 1 laptop/PC bring-up & DRM/KMS adaptation |
+| **Kirin 9000C kernel patches, DTS/ACPI, `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | Stage 1 kernel baseline for Kirin 9000C |
+| **OS-neutral XRING O1 K-track kernel modules** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 modules, sibling modules, KUnit & L1-L3 gates |
+| **OS-neutral XRING O1 U-track userspace drivers** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | VPU, NPU, BattSecret, CDI & IPC-isolated `modem-gpl2/` |
+| **Zero-blob F-track firmware safety tools (`F-1`..`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`, `vdsp-xrp`, `isp-overlay` (zero OEM blobs) |
+| **`dijun` pure-text DeviceTree (`5` branches)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 `dtbo/*.dts`, `dt-bindings/xring/`, KMI symvers |
+| **Native kernel policy gate & 4D runtime broker** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | Isolated `kmod/` policy gate & `userspace/` broker |
+| **MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio research** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | Wireless study across `dijun`, `violin`, and `jinghu` |
+
+See the dedicated [Open-Silicon K/U/F Tracks](https://uniohos.github.io/docs/architecture/open-silicon-tracks) and [Quickstart & Repository Map](https://uniohos.github.io/docs/guide/getting-started) guides on the docs portal.
+
+---
+
+## 5. Community Channels
 
 - **GitHub Discussions**: [`UniOHOS/.github/discussions`](https://github.com/UniOHOS/.github/discussions)
 - **QQ Group**: `913205784`
@@ -71,7 +106,7 @@ Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`
 
 ---
 
-## 5. Acknowledgements
+## 6. Acknowledgements
 
 UniOHOS builds on and acknowledges the following open-source projects and community efforts:
 

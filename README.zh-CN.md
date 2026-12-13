@@ -19,7 +19,7 @@
 | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | DCO 1.1 签名、SPDX 许可证头与双组织归仓路由。 |
 | [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)） | 社区行为准则与反馈渠道。 |
 | [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)） | 安全漏洞披露策略。 |
-| [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md)（[English](brand/BRAND.md)）与 [`brand/logo.svg`](brand/logo.svg) | 官方矢量徽章与品牌使用规范。 |
+| [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md)（[English](brand/BRAND.md)）、[`brand/logo.svg`](brand/logo.svg) 与 [`brand/ecosystem-map.svg`](brand/ecosystem-map.svg) | 官方矢量徽章、20 仓生态全景矢量图与品牌使用规范。 |
 | [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人赞助页](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（非组织公账）。 |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) 与 [`.github/dependabot.yml`](.github/dependabot.yml) | 默认代码审阅责任人与 GitHub Actions 每周依赖自动更新配置。 |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | 跨组织复用的零二进制、防私钥泄露与 DCO 1.1 CI 门禁。 |

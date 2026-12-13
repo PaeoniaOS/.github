@@ -61,7 +61,42 @@
 
 ---
 
-## 4. 社区交流渠道
+## 4. 全生态 20 仓全景图与归仓决策速查表
+
+结合 `UniOHOS`（`9` 核仓）、`UniOHOS-Devices`（`5` 座公开芯片仓）与 `@Hi-Jiajun` 维护的跨操作系统中立开源 `K/U/F` 及生态伴生仓（`6` 座公开仓），整个开源生态共同组成 **20 座公开仓**：
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg" width="960" alt="UniOHOS 全生态 20 仓库全景架构图" />
+</p>
+
+| 你想做什么（贡献或查阅场景） | 该提 PR 的目标仓库 | 开源协议 | 主要目录与职责边界 |
+| :--- | :--- | :--- | :--- |
+| **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | 组织介绍、开源合规、跨仓 CI 与品牌规范 |
+| **完善双语官方文档、架构图或 `llms.txt`** | [`UniOHOS/docs`](https://github.com/UniOHOS/docs) | `CC-BY-4.0` | 28 组双语专题、[版本日志](https://uniohos.github.io/docs/zh/community/changelog)、[公开路线图](https://uniohos.github.io/docs/zh/community/roadmap) |
+| **演进跨芯片 PID1、Sidecar、GPU 跳板或容器** | [`UniOHOS/core`](https://github.com/UniOHOS/core) | `Apache-2.0` | `early-bringup`、`sidecar-runtime`、`hybris-bridge`、`device-parts` |
+| **更新 `uniohos-builder` CLI、Schema 或 `fs-tools`** | [`UniOHOS/builder`](https://github.com/UniOHOS/builder) | `Apache-2.0` | 设备校验、方式 A/B 规划、64KB EROFS 与 `hotbind` |
+| **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF 校验** | [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) | `MIT` | 9 个零外部依赖离线命令行工具 |
+| **登记新支持机型声明式清单（`device.yaml`）** | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/` 机型档案总索引 |
+| **改进跨芯片图形恢复核心（`19` 模块）** | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI、`rec_charger`、`rec_boot_ctrl`、`Fastbootd`、`HDC` |
+| **贡献主机投屏、60 秒 GOP 取证或 MCP 工作台** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | 六层控制面（`offline-simulation-v2` / `live-dev-v2`） |
+| **提交可选强著佐权或混合协议扩展插件** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 多协议独立授权 | 单纯聚合扩展插件（如 `cb1-hdr`） |
+| **调整芯片分组织治理规范或团队准入规则** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | 芯片移植分组织首页与团队分工机制 |
+| **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun`** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 共享子系统、10 份恢复绑定与 `dijun` Day-0 `Enforcing=1` |
+| **修改 XRING O1 Linux 6.18 鸿蒙补丁栈或 `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | 内核补丁序列、USB/DP 叠加层与自定义 `.ko` |
+| **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | Stage 1 笔记本启动与 DRM/KMS 适配 |
+| **修改麒麟 Kirin 9000C 内核补丁、设备树或 `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | Kirin 9000C 内核栈与 DTS/ACPI |
+| **开发跨 OS 中立 XRING O1 K 轨内核模块** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 驱动模块、同源找回模块与 KUnit / L1-L3 门禁 |
+| **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
+| **开发零原厂固件 F 轨校验器（`F-1`..`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`（零原厂二进制） |
+| **修改 `dijun` 纯文本基础设备树（`5` 分支）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 份 `dtbo/*.dts`、`dt-bindings/xring/` 与 KMI symvers |
+| **改进原生内核策略门禁与四维权限代理** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | 物理隔离 `kmod/` 门禁与 `userspace/` 代理 |
+| **研究 MT6639 Wi-Fi 7 / 6GHz EHT 与 LE Audio** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | 覆盖 `dijun`、`violin`、`jinghu` 的开源无线研究仓 |
+
+完整架构图与分层边界请参阅文档站 [芯片级纯开源 K/U/F 替代轨](https://uniohos.github.io/docs/zh/architecture/open-silicon-tracks) 与 [快速开始与仓库总览](https://uniohos.github.io/docs/zh/guide/getting-started)。
+
+---
+
+## 5. 社区交流渠道
 
 - **GitHub Discussions**：[`UniOHOS/.github/discussions`](https://github.com/UniOHOS/.github/discussions)
 - **QQ 群**：`913205784`
@@ -71,7 +106,7 @@
 
 ---
 
-## 5. 致谢清单
+## 6. 致谢清单
 
 UniOHOS 为独立开源实现，谨向以下上游开源项目与社区探索者致谢：
 
