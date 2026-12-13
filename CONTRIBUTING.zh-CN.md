@@ -39,5 +39,7 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
    - 构建 CLI、Schema、`fs-tools` 与热调夹具 -> [`UniOHOS/builder`](https://github.com/UniOHOS/builder)（`Apache-2.0`）
    - 机型登记档案（`devices/<厂商>/<代号>/device.yaml`）-> [`UniOHOS/devices`](https://github.com/UniOHOS/devices)（`Apache-2.0`）
    - 可选独立扩展插件（`plugins/<id>/`）-> [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)（按各插件独立 `LICENSE`）
+   - 中英双语 VitePress 文档站与架构说明 -> [`UniOHOS/docs`](https://github.com/UniOHOS/docs)（`CC-BY-4.0`）
+   - 主机端真机测试、实时投屏、多源日志取证与租约门控自动化台 -> [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck)（`Apache-2.0`）
    - 特定芯片用户态硬件适配与板级配置 `profiles/<厂商>/<代号>/` -> `UniOHOS-Devices/<厂商>-<芯片>-bsp`（`Apache-2.0`）
    - 纯文本 `.dts`/`.dtsi`/`.asl`、内核补丁与树外内核模块 C 源码 -> `UniOHOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）

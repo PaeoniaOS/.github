@@ -1,0 +1,287 @@
+name: Reusable PR Compliance & Triage Assistant
+
+on:
+  workflow_call:
+    inputs:
+      contributing_url_en:
+        description: "URL to English CONTRIBUTING guide"
+        required: false
+        type: string
+        default: "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md"
+      contributing_url_zh:
+        description: "URL to Simplified Chinese CONTRIBUTING guide"
+        required: false
+        type: string
+        default: "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md"
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: pr-assistant-${{ github.repository }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  triage-and-dco-hint:
+    name: PR DCO Hint & Metadata Triage (Zero Code Execution)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Inspect PR commits, DCO 1.1, size, and area labels via REST API
+        uses: actions/github-script@v7
+        env:
+          CONTRIB_EN: ${{ inputs.contributing_url_en }}
+          CONTRIB_ZH: ${{ inputs.contributing_url_zh }}
+        with:
+          script: |
+            const pr = context.payload && context.payload.pull_request;
+            if (!pr) {
+              core.info("No pull_request payload present; skipping.");
+              return;
+            }
+            const { owner, repo } = context.repo;
+            const pull_number = pr.number;
+            const assoc = pr.author_association || "";
+            const isFirstTime =
+              assoc === "FIRST_TIME_CONTRIBUTOR" || assoc === "FIRST_TIMER";
+            const contribEn =
+              process.env.CONTRIB_EN ||
+              "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md";
+            const contribZh =
+              process.env.CONTRIB_ZH ||
+              "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md";
+            const safeBaseRef =
+              ((pr.base && pr.base.ref) || "main").replace(/[^A-Za-z0-9._/-]/g, "") ||
+              "main";
+
+            const commits = await github.paginate(
+              github.rest.pulls.listCommits,
+              { owner, repo, pull_number, per_page: 100 }
+            );
+            const nonMergeCommits = commits.filter(
+              (c) => !Array.isArray(c.parents) || c.parents.length <= 1
+            );
+            const dcoRegex = /^Signed-off-by:\s+.+\s+<[^<>\s@]+@[^<>\s@]+>\s*$/m;
+            const missingDco = nonMergeCommits
+              .filter((c) => !dcoRegex.test((c.commit && c.commit.message) || ""))
+              .map((c) => c.sha.slice(0, 12));
+
+            const ANCHOR = "<!-- uniohos-pr-assistant -->";
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number: pull_number, per_page: 100 }
+            );
+            const existingComment = comments.find(
+              (cm) => typeof cm.body === "string" && cm.body.includes(ANCHOR)
+            );
+
+            const lines = [ANCHOR];
+            let shouldSyncComment = false;
+
+            if (isFirstTime) {
+              lines.push(
+                "### Welcome to UniOHOS / 欢迎向 UniOHOS 提交首次贡献",
+                "",
+                `Thank you for opening your first contribution here! Please review [CONTRIBUTING.md](${contribEn}) | [CONTRIBUTING.zh-CN.md](${contribZh}).`,
+                "",
+                `感谢首次向本仓库提交 Pull Request！提交前可查阅贡献规范：[CONTRIBUTING.zh-CN.md](${contribZh}) | [CONTRIBUTING.md](${contribEn})。`,
+                ""
+              );
+            }
+
+            if (missingDco.length > 0) {
+              shouldSyncComment = true;
+              const shaList = missingDco.map((s) => `\`${s}\``).join(", ");
+              lines.push(
+                "### DCO 1.1 Sign-off Required / 缺少 DCO 1.1 原创声明签名",
+                "",
+                `The following non-merge commit(s) are missing a valid \`Signed-off-by: Name <email>\` trailer: ${shaList}`,
+                "",
+                `以下非合并提交缺少合法的 \`Signed-off-by: Name <email>\` 签署行：${shaList}`,
+                "",
+                "Please sign off locally and force-push your PR branch / 请在本地补签并更新本 PR 分支：",
+                "",
+                "```bash",
+                "# Single commit / 仅最新 1 笔提交缺少签名：",
+                "git commit --amend --no-edit -s && git push --force-with-lease",
+                "",
+                "# Multiple commits / 包含多笔未签名提交：",
+                `git rebase --signoff origin/${safeBaseRef} && git push --force-with-lease`,
+                "```"
+              );
+            } else if (existingComment || isFirstTime) {
+              shouldSyncComment = true;
+              lines.push(
+                "### DCO 1.1 Sign-off Verified / DCO 1.1 签名校验已通过",
+                "",
+                `All ${nonMergeCommits.length} non-merge commit(s) in this PR carry a valid \`Signed-off-by:\` trailer.`,
+                "",
+                `本 PR 全部 ${nonMergeCommits.length} 笔非合并提交均已包含合法的 \`Signed-off-by:\` 签署行。`
+              );
+            }
+
+            if (shouldSyncComment) {
+              const nextBody = lines.join("\n");
+              try {
+                if (existingComment) {
+                  if (existingComment.body !== nextBody) {
+                    await github.rest.issues.updateComment({
+                      owner,
+                      repo,
+                      comment_id: existingComment.id,
+                      body: nextBody,
+                    });
+                  }
+                } else {
+                  await github.rest.issues.createComment({
+                    owner,
+                    repo,
+                    issue_number: pull_number,
+                    body: nextBody,
+                  });
+                }
+              } catch (err) {
+                core.warning(`PR assistant comment sync skipped: ${err.message}`);
+              }
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner,
+              repo,
+              pull_number,
+              per_page: 100,
+            });
+            const totalLines = files.reduce(
+              (sum, f) => sum + (f.additions || 0) + (f.deletions || 0),
+              0
+            );
+            let sizeLabel = "size/XL";
+            if (totalLines < 30) sizeLabel = "size/XS";
+            else if (totalLines < 150) sizeLabel = "size/S";
+            else if (totalLines < 500) sizeLabel = "size/M";
+            else if (totalLines < 1200) sizeLabel = "size/L";
+
+            const areaRules = [
+              ["ci", [/^\.github\//]],
+              ["docs", [/^(?:docs|profile|brand)\//, /\.md$/i, /\.vitepress\//]],
+              [
+                "kernel",
+                [
+                  /^(?:patches|kernel-patches|dts|overlays|kmod|modules|symvers)\//,
+                  /\.(?:dts|dtsi|dtso|patch)$/i,
+                  /(?:^|\/)K(?:build|config)$/,
+                ],
+              ],
+              [
+                "bsp",
+                [
+                  /^(?:common|profiles|devices|adapters|hybris-bridge|sidecar-runtime|android-container|early-bringup|device-parts)\//,
+                ],
+              ],
+              [
+                "recovery",
+                [
+                  /^(?:recovery|common\/recovery-platform)\//,
+                  /(?:^|\/)rec_[a-z0-9_]+\.[ch]$/,
+                ],
+              ],
+              [
+                "tooling",
+                [
+                  /^(?:scripts|tools|harness|fs-tools|crates|ui-web|desktop-tauri|device-agent|protocol|gki_sdk|uniohos_builder)\//,
+                ],
+              ],
+            ];
+
+            const areaLabels = new Set();
+            for (const f of files) {
+              const p = f.filename || "";
+              for (const [lbl, patterns] of areaRules) {
+                if (patterns.some((rx) => rx.test(p))) {
+                  areaLabels.add(lbl);
+                }
+              }
+            }
+
+            const desiredLabels = [sizeLabel, ...Array.from(areaLabels).sort()];
+            const labelMeta = {
+              "size/XS": { color: "0e8a16", description: "PR changes < 30 lines" },
+              "size/S": { color: "2ea44f", description: "PR changes 30-149 lines" },
+              "size/M": { color: "fbca04", description: "PR changes 150-499 lines" },
+              "size/L": { color: "d93f0b", description: "PR changes 500-1199 lines" },
+              "size/XL": { color: "b60205", description: "PR changes >= 1200 lines" },
+              ci: { color: "1d76db", description: "CI workflows and repository governance" },
+              docs: { color: "0075ca", description: "Documentation and organization profiles" },
+              kernel: { color: "5319e7", description: "Kernel patches, DeviceTree, or modules" },
+              bsp: { color: "006b75", description: "Silicon BSP and hardware adaptation" },
+              recovery: { color: "c2e0c6", description: "Graphical recovery and boot control" },
+              tooling: { color: "bfdadc", description: "Build, SDK, hygiene, and host tools" },
+            };
+
+            try {
+              const currentResp = await github.rest.issues.listLabelsOnIssue({
+                owner,
+                repo,
+                issue_number: pull_number,
+                per_page: 100,
+              });
+              const currentNames = new Set((currentResp.data || []).map((l) => l.name));
+
+              for (const existingName of currentNames) {
+                if (existingName.startsWith("size/") && existingName !== sizeLabel) {
+                  try {
+                    await github.rest.issues.removeLabel({
+                      owner,
+                      repo,
+                      issue_number: pull_number,
+                      name: existingName,
+                    });
+                  } catch (err) {
+                    core.warning(
+                      `Could not remove stale size label ${existingName}: ${err.message}`
+                    );
+                  }
+                }
+              }
+
+              const toAdd = desiredLabels.filter((l) => !currentNames.has(l));
+              for (const lbl of toAdd) {
+                try {
+                  await github.rest.issues.getLabel({ owner, repo, name: lbl });
+                } catch (err) {
+                  if (err && err.status === 404) {
+                    const meta = labelMeta[lbl] || {
+                      color: "ededed",
+                      description: "UniOHOS triage label",
+                    };
+                    try {
+                      await github.rest.issues.createLabel({
+                        owner,
+                        repo,
+                        name: lbl,
+                        color: meta.color,
+                        description: meta.description,
+                      });
+                    } catch (createErr) {
+                      core.warning(
+                        `Could not create label ${lbl}: ${createErr.message}`
+                      );
+                    }
+                  } else {
+                    core.warning(`Could not inspect label ${lbl}: ${err.message}`);
+                  }
+                }
+              }
+
+              if (toAdd.length > 0) {
+                await github.rest.issues.addLabels({
+                  owner,
+                  repo,
+                  issue_number: pull_number,
+                  labels: toAdd,
+                });
+              }
+            } catch (err) {
+              core.warning(`PR assistant label sync skipped: ${err.message}`);
+            }

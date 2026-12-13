@@ -13,7 +13,10 @@
 - [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)）：社区行为准则与反馈渠道。
 - [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)）：安全漏洞披露策略。
 - [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md)（[English](brand/BRAND.md)）与 [`brand/logo.svg`](brand/logo.svg)：官方矢量徽章与品牌使用规范。
+- [`.github/FUNDING.yml`](.github/FUNDING.yml)：组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人赞助页](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（非组织公账）。
+- [`.github/CODEOWNERS`](.github/CODEOWNERS) 与 [`.github/dependabot.yml`](.github/dependabot.yml)：默认代码审阅责任人与 GitHub Actions 每周依赖自动更新配置。
 - [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml)：跨组织复用的零二进制、防私钥泄露与 DCO 1.1 CI 门禁。
+- [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) 与 [`.github/workflows/reusable-stale.yml`](.github/workflows/reusable-stale.yml)：跨仓可复用的零检出 PR 协助（DCO 自助补签指引、自动贴标与首次贡献者欢迎）及 60 天宽松陈旧生命周期工作流。
 
 - **开源合规与贡献**：仅接收纯文本源码与配置（不含任何闭源固件或编译二进制），提交须附带 DCO 1.1 签名（`git commit -s`），详见 [`LEGAL.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.zh-CN.md) 与 [`CONTRIBUTING.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md)。
 - **非官方声明**：本项目为独立开源社区维护，与各芯片及终端厂商无隶属或背书关系，文中品牌名称仅用于硬件兼容说明。

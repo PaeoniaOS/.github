@@ -28,7 +28,7 @@
 
 为将跨平台核心代码与具体机型维护分离，社区采用 **双组织结构**：
 
-1. **[`UniOHOS`](https://github.com/UniOHOS)（核心平台组织，8 个仓库）**：承载跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、机型总索引、可选多协议插件集、双语文档站与社区规范。
+1. **[`UniOHOS`](https://github.com/UniOHOS)（核心平台组织，9 个仓库）**：承载跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、主机侧设备测试取证平台、机型总索引、可选多协议插件集、双语文档站与社区规范。
 2. **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices)（芯片与设备移植组织）**：承载具体芯片平台的用户态硬件适配仓（`<厂商>-<芯片>-bsp`，`Apache-2.0`）与纯源码内核/设备树仓（`<厂商>-<芯片>-kernel`，`GPL-2.0-only`），按芯片族独立授权维护团队。同款芯片下的多台设备共享同一份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与同一份 `kernel` 仓库，在单一 `main` 分支演进。
 
 ---
@@ -39,7 +39,7 @@
 | :--- | :--- | :--- |
 | **系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建，用作早期启动验证与纯开源驱动研发基座。当前在 [`UniOHOS/builder`](https://github.com/UniOHOS/builder) 提供规格说明与校验工具，完整构建流水线与测试镜像将随社区迭代补齐。 | 由设备持有人在本人电脑上读取自有已解锁设备的只读固件分区（**BYOF**，Bring Your Own Firmware，本地自有固件），经 [`UniOHOS/builder`](https://github.com/UniOHOS/builder) 校验并叠加开源适配层本地合成。 |
 | **分发边界** | **100% 纯开源（`Apache-2.0`）**，仅基于公开源码构建，不含任何闭源组件。 | **社区零闭源固件托管**，仅分发开源工具链与声明式 `device.yaml` 机型清单。 |
-| **适用方向** | 纯开源系统启动验证、DRM/KMS 显示、开源 Mesa 图形驱动（`PanVK` / `Turnip`）及独立开源固件研发。 | 面向 `OpenHarmony / HarmonyOS` 真机移植，本地复用原厂固件以打通完整 GPU、VPU/NPU/ISP、通信基带与 `AnCo`（Android 兼容容器）能力。 |
+| **适用方向** | 纯开源系统启动验证、DRM/KMS 显示、开源 Mesa 图形驱动（`PanVK` / `Turnip`）及独立开源固件研发。 | 面向 `OpenHarmony / HarmonyOS` 真机移植，本地复用原厂固件以打通完整 GPU、VPU/NPU/ISP、通信基带与安卓方案（安卓容器方案，R3.5.2 原生融合路线）能力。 |
 
 ---
 
@@ -55,6 +55,7 @@
 | [`UniOHOS/devices`](https://github.com/UniOHOS/devices) | `Apache-2.0` | 支持机型登记索引与声明式机型档案清单。 |
 | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 多协议独立授权 | 按子目录独立授权与编译的可选扩展插件集合。 |
 | [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) | `Apache-2.0` | 跨芯片通用图形恢复核心引擎、`HDC Sideload`、`Fastbootd` 与启动控制核心。 |
+| [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | 跨平台 OpenHarmony / HarmonyOS 真机测试、实时投屏操控、多源日志脱敏取证与租约门控自动化工作台。 |
 
 各具体芯片平台的硬件适配仓（`*-bsp`）与内核/设备树仓（`*-kernel`）托管于 **[`UniOHOS-Devices`](https://github.com/UniOHOS-Devices)**，已登记机型的状态清单见 [`UniOHOS/devices`](https://github.com/UniOHOS/devices)。如需接入新芯片族或新机型，请阅读 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md) 并在 [`UniOHOS/.github`](https://github.com/UniOHOS/.github/issues) 提交 **New Device Intake** Issue。
 
@@ -66,6 +67,7 @@
 - **QQ 群**：`913205784`
 - **Telegram**：[`t.me/UniOHOS`](https://t.me/UniOHOS)
 - **官方品牌资产**：[`brand/BRAND.zh-CN.md`](https://github.com/UniOHOS/.github/blob/main/brand/BRAND.zh-CN.md)
+- **赞助支持**：[向维护者 `@Hi-Jiajun`（`KiLiminal`）个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（个人账户，非组织公账）
 
 ---
 

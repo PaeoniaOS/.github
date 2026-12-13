@@ -1,0 +1,47 @@
+name: Reusable Stale Issue & PR Lifecycle
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: Mark & Gently Close Inactive Issues/PRs (60d/14d)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run actions/stale
+        uses: actions/stale@v9
+        with:
+          days-before-issue-stale: 60
+          days-before-pr-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-close: 14
+          stale-issue-label: "stale"
+          stale-pr-label: "stale"
+          exempt-issue-labels: "pinned,roadmap,device-intake,security,keep-open"
+          exempt-pr-labels: "pinned,roadmap,device-intake,security,keep-open"
+          close-issue-reason: "not_planned"
+          remove-stale-when-updated: true
+          operations-per-run: 30
+          stale-issue-message: |
+            This issue has had no activity for 60 days and has been marked as `stale`.
+            If it is still relevant, simply post any update or comment to keep it open (adding a comment automatically removes the `stale` label). Otherwise it will close automatically in 14 days.
+
+            该 Issue 已超过 60 天无新动态，现暂时标记为 `stale`。如问题仍需跟进，欢迎随时回复任意进展（新评论会自动移除 `stale` 标签）；若 14 天内无新回复将自动关闭。
+          stale-pr-message: |
+            This pull request has had no activity for 60 days and has been marked as `stale`.
+            If you plan to continue working on it, pushing a commit or leaving a comment will automatically remove the `stale` label. Otherwise it will close automatically in 14 days.
+
+            该 Pull Request 已超过 60 天无新动态，现暂时标记为 `stale`。如仍在继续推进，提交更新或回复说明即可自动移除 `stale` 标签；若 14 天内无新动态将自动关闭。
+          close-issue-message: |
+            Closing this issue after 14 days in `stale` state with no further updates. Feel free to reopen it anytime with new logs or reproduction details.
+
+            由于标记为 `stale` 后 14 天内暂无新进展，现先关闭本 Issue。如后续复现或补充日志，随时欢迎重新打开。
+          close-pr-message: |
+            Closing this pull request after 14 days in `stale` state with no further updates. Feel free to reopen it anytime when ready to continue.
+
+            由于标记为 `stale` 后 14 天内暂无新动态，现先关闭本 Pull Request。如需继续完善，随时欢迎重新打开。
