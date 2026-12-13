@@ -19,7 +19,7 @@
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) ([Chinese](CONTRIBUTING.zh-CN.md)) | DCO 1.1 (`git commit -s`), SPDX headers, and Dual-Org repository routing. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([Chinese](CODE_OF_CONDUCT.zh-CN.md)) | Community conduct guidelines and reporting process. |
 | [`SECURITY.md`](SECURITY.md) ([Chinese](SECURITY.zh-CN.md)) | Security vulnerability disclosure policy. |
-| [`brand/BRAND.md`](brand/BRAND.md) ([Chinese](brand/BRAND.zh-CN.md)) & [`brand/logo.svg`](brand/logo.svg) | Official flat vector emblem and brand usage rules. |
+| [`brand/BRAND.md`](brand/BRAND.md) ([Chinese](brand/BRAND.zh-CN.md)), [`brand/logo.svg`](brand/logo.svg), & [`brand/ecosystem-map.svg`](brand/ecosystem-map.svg) | Official flat vector emblem, 20-repository ecosystem diagram, and brand usage rules. |
 | [`.github/FUNDING.yml`](.github/FUNDING.yml) | Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s personal sponsorship page](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md). |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml) | Default code owner review routing and weekly GitHub Actions dependency updates. |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared Zero-Blob, Secret & DCO 1.1 CI gate across both organizations. |
