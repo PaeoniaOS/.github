@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run actions/stale
-        uses: actions/stale@v9
+        uses: actions/stale@v11
         with:
           days-before-issue-stale: 60
           days-before-pr-stale: 60
