@@ -29,7 +29,8 @@
 
 ## 2. 治理边界与安全策略
 
-- **零专有二进制托管**：双组织全部公开仓仅接收纯文本 UTF-8 源码、声明式配置与文档。
+- **零专有二进制托管（含已登记的 `UniOHOS/uniodeck` 白名单例外）**：双组织公开仓默认仅接收纯文本 UTF-8 源码、声明式配置、文档与文档配图；经组织正式批准的唯一例外登记于 [`LEGAL.zh-CN.md`](LEGAL.zh-CN.md)，仅限 [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 的 `33` 个可由脚本重建并附校验清单的协议黄金测试向量（`protocol/vectors/*.bin`）与 `4` 个应用 PNG 图标。
+- **卫生与 DCO 1.1 门禁（13 仓复用 + 1 仓登记独立实现）**：双组织 14 座公开仓中 13 座直接复用 `reusable-hygiene-gate.yml`，[`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) 经正式登记采用等效的仓内独立卫生与 DCO 1.1 工作流实现（`.github/workflows/ci.yml`）。
 - **零检出 PR 自动化**：`reusable-pr-assistant.yml` 在 `pull_request_target` 上仅通过 REST API 运行（绝不执行 `actions/checkout`），为贡献者提供 DCO 1.1 补签指引与自动贴标。
 - **宽松陈旧生命周期**：`reusable-stale.yml` 采用 60 天标记 / 14 天关闭策略，并永久豁免 `pinned`、`roadmap`、`device-intake`、`security` 与 `keep-open` 标签。
 

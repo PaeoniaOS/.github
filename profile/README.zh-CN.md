@@ -69,6 +69,10 @@
   <img src="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg" width="960" alt="UniOHOS 全生态 20 仓库全景架构图" />
 </p>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/UniOHOS/.github/main/brand/ecosystem-map.svg">查看全尺寸原图 SVG</a>
+</p>
+
 | 你想做什么（贡献或查阅场景） | 该提 PR 的目标仓库 | 开源协议 | 主要目录与职责边界 |
 | :--- | :--- | :--- | :--- |
 | **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`UniOHOS/.github`](https://github.com/UniOHOS/.github) | `MIT` | 组织介绍、开源合规、跨仓 CI 与品牌规范 |
@@ -81,12 +85,12 @@
 | **贡献主机投屏、60 秒 GOP 取证或 MCP 工作台** | [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) | `Apache-2.0` | 六层控制面（`offline-simulation-v2` / `live-dev-v2`） |
 | **提交可选强著佐权或混合协议扩展插件** | [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) | 多协议独立授权 | 单纯聚合扩展插件（如 `cb1-hdr`） |
 | **调整芯片分组织治理规范或团队准入规则** | [`UniOHOS-Devices/.github`](https://github.com/UniOHOS-Devices/.github) | `MIT` | 芯片移植分组织首页与团队分工机制 |
-| **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun`** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 共享子系统、10 份恢复绑定与 `dijun` Day-0 `Enforcing=1` |
+| **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun`** | [`UniOHOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 共享子系统、10 个宿主联测恢复绑定源文件（目录共 25 文件）与 `dijun` Day-0 `Enforcing=1` |
 | **修改 XRING O1 Linux 6.18 鸿蒙补丁栈或 `.ko`** | [`UniOHOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | 内核补丁序列、USB/DP 叠加层与自定义 `.ko` |
 | **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`UniOHOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | Stage 1 笔记本启动与 DRM/KMS 适配 |
 | **修改麒麟 Kirin 9000C 内核补丁、设备树或 `ION` `.ko`** | [`UniOHOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | Kirin 9000C 内核栈与 DTS/ACPI |
 | **开发跨 OS 中立 XRING O1 K 轨内核模块** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 驱动模块、同源找回模块与 KUnit / L1-L3 门禁 |
-| **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` + `GPL-2.0` IPC | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
+| **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
 | **开发零原厂固件 F 轨校验器（`F-1`..`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`（零原厂二进制） |
 | **修改 `dijun` 纯文本基础设备树（`5` 分支）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 份 `dtbo/*.dts`、`dt-bindings/xring/` 与 KMI symvers |
 | **改进原生内核策略门禁与四维权限代理** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | 物理隔离 `kmod/` 门禁与 `userspace/` 代理 |
