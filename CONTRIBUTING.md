@@ -39,5 +39,7 @@ Before opening a Pull Request, check these items locally:
    - Build CLI, JSON Schema, `fs-tools`, and `hotbind` harness -> [`UniOHOS/builder`](https://github.com/UniOHOS/builder) (`Apache-2.0`)
    - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`UniOHOS/devices`](https://github.com/UniOHOS/devices) (`Apache-2.0`)
    - Optional standalone feature plugins (`plugins/<id>/`) -> [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) (per-plugin `LICENSE`)
+   - Bilingual VitePress documentation portal -> [`UniOHOS/docs`](https://github.com/UniOHOS/docs) (`CC-BY-4.0`)
+   - Host device testing, live mirroring, log forensics & lease-gated automation -> [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) (`Apache-2.0`)
    - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `UniOHOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
    - Pure-text `.dts`/`.dtsi`/`.asl`, kernel patches, and out-of-tree kernel module C sources -> `UniOHOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)

@@ -22,7 +22,7 @@
 | **Stage 1：基础启动（Minimal Boot）** | 内核支持 OpenHarmony IPC，完成根文件系统挂载与 `switch_root`，稳定进入调试 shell / `hdc`。 | GKI 目标平台通过 `gki-sdk` ABI 检查，关键分区保持只读保护（如适用）。 | `UniOHOS/gki-sdk` + 方式 A 基座 |
 | **Stage 2：图形与输入（Graphical Bring-up）** | 原分辨率送显、输入设备（触控或键鼠/触控板）响应正常、基础联网可用，并完成开源 Mesa 或 CPU 渲染输出。 | DRM/KMS 正常送显，配合开源 Mesa（`PanVK`/`Turnip`/`RADV`/`ANV`）或软件渲染兜底。 | 通用 `DRM/KMS VDI` + Mesa |
 | **Stage 3：硬件适配（Hardware Adaptation）** | GPU 硬件加速（`Hybris` 或开源驱动）、视频编解码、音频、网络与设备核心外设适配就绪，声明式 `device.yaml` 校验通过。 | `uniohos-builder validate-device` 校验通过，Git 仓库零闭源二进制。 | `UniOHOS/core` + `UniOHOS/builder` + `UniOHOS-Devices/*` |
-| **Stage 4：日常可用（Daily-Driver Ready）** | `SELinux Enforcing=1`（Day-0 直接强控或双段切换）且 `neverallow == 0`，低功耗深睡（`mem` 或 `s2idle`）守护占用 `< 1% CPU`，连续冷启与稳定性回归通过。 | `getenforce == Enforcing`、`neverallow == 0`，深睡与多子系统长期稳定性验证通过。 | `enforcing-boot-guard` + `perf_daemon` + `bench-suite` |
+| **Stage 4：日常可用（Daily-Driver Ready）** | `SELinux Enforcing=1`（Day-0 直接强控或双段切换）且 `neverallow == 0`，低功耗深睡（`mem` 或 `s2idle`）守护占用 `< 1% CPU`，连续冷启与稳定性回归通过。 | `getenforce == Enforcing`、`neverallow == 0`，深睡与多子系统长期稳定性验证通过。 | `enforcing-boot-guard` + `perf_daemon` + `UniOHOS/uniodeck` |
 
 ---
 
