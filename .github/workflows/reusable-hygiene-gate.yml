@@ -19,7 +19,11 @@ jobs:
       - name: Run UniOHOS Public Hygiene & DCO Gate
         shell: python3 {0}
         env:
+          EVENT_NAME: ${{ github.event_name }}
           GITHUB_BASE_REF: ${{ github.base_ref }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           import os
           import re
@@ -84,20 +88,67 @@ jobs:
                       if rx.search(txt):
                           errs.append(f"{label}:{rel}")
 
-          base_ref = os.environ.get("GITHUB_BASE_REF", "").strip()
-          rev_range = None
-          if base_ref:
-              cand = f"origin/{base_ref}"
-              if subprocess.call(["git", "rev-parse", "--verify", "-q", cand], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
-                  rev_range = f"{cand}..HEAD"
-          if rev_range:
-              revs = [r for r in subprocess.check_output(["git", "rev-list", "--no-merges", rev_range], text=True).splitlines() if r.strip()]
-          else:
-              revs = [r for r in subprocess.check_output(["git", "rev-list", "--no-merges", "-n", "1", "HEAD"], text=True).splitlines() if r.strip()]
+          def git_ok(*args):
+              return (
+                  subprocess.call(
+                      ["git", *args],
+                      stdout=subprocess.DEVNULL,
+                      stderr=subprocess.DEVNULL,
+                  )
+                  == 0
+              )
 
+          event_name = os.environ.get("EVENT_NAME", "").strip()
+          base_ref = os.environ.get("GITHUB_BASE_REF", "").strip()
+          pr_base = os.environ.get("PR_BASE_SHA", "").strip()
+          pr_head = os.environ.get("PR_HEAD_SHA", "").strip()
+          push_before = os.environ.get("PUSH_BEFORE", "").strip()
+
+          rev_range = None
+          if event_name == "pull_request":
+              if (
+                  pr_base
+                  and pr_head
+                  and git_ok("cat-file", "-e", f"{pr_base}^{{commit}}")
+                  and git_ok("cat-file", "-e", f"{pr_head}^{{commit}}")
+              ):
+                  rev_range = f"{pr_base}..{pr_head}"
+              elif base_ref and git_ok("rev-parse", "--verify", "-q", f"origin/{base_ref}"):
+                  rev_range = f"origin/{base_ref}..HEAD"
+          elif event_name == "push":
+              if (
+                  push_before
+                  and push_before != "0" * 40
+                  and git_ok("cat-file", "-e", f"{push_before}^{{commit}}")
+              ):
+                  rev_range = f"{push_before}..HEAD"
+          elif base_ref and git_ok("rev-parse", "--verify", "-q", f"origin/{base_ref}"):
+              rev_range = f"origin/{base_ref}..HEAD"
+
+          if rev_range:
+              revs = [
+                  r.strip()
+                  for r in subprocess.check_output(
+                      ["git", "rev-list", "--no-merges", rev_range], text=True
+                  ).splitlines()
+                  if r.strip()
+              ]
+          else:
+              revs = [
+                  r.strip()
+                  for r in subprocess.check_output(
+                      ["git", "rev-list", "--no-merges", "-n", "1", "HEAD"], text=True
+                  ).splitlines()
+                  if r.strip()
+              ]
+
+          DCO_RE = re.compile(
+              r"^Signed-off-by:[ \t]+.+[ \t]+<[^<>\s@]+@[^<>\s@]+\.[^<>\s@]+>[ \t\r]*$",
+              re.MULTILINE,
+          )
           for rev in revs:
               msg = subprocess.check_output(["git", "show", "-s", "--format=%B", rev], text=True)
-              if "Signed-off-by:" not in msg:
+              if not DCO_RE.search(msg):
                   errs.append(f"missing_dco:{rev[:12]}")
 
           if errs:
