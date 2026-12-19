@@ -1,12 +1,12 @@
 name: "New Device / Silicon Intake (新芯片或新机型接入申请)"
-description: "Propose a new SoC family in UniOHOS-Devices or register a sibling device under UniOHOS/devices (提交新芯片族或同芯新机型接入)"
+description: "Propose a new SoC family in PaeoniaOS-Devices or register a sibling device under PaeoniaOS/devices (提交新芯片族或同芯新机型接入)"
 title: "[Device Intake] <Vendor> <Model> (<codename> / <SoC>)"
 labels: ["device-intake"]
 body:
   - type: markdown
     attributes:
       value: |
-        Please read [`DEVICE-GUIDELINES.md`](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md) and [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) before submitting.
+        Please read [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md) and [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) before submitting.
         提交前请先阅读《设备移植指南》与《开源合规准则》，请勿粘贴闭源二进制或未脱敏设备序列号。
   - type: input
     id: device_info

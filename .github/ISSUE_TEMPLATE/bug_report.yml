@@ -1,5 +1,5 @@
 name: "Bug Report (工程缺陷报告)"
-description: "Report a reproducible bug in UniOHOS or UniOHOS-Devices open-source code with sanitized logs (提交脱敏可复现缺陷报告)"
+description: "Report a reproducible bug in PaeoniaOS or PaeoniaOS-Devices open-source code with sanitized logs (提交脱敏可复现缺陷报告)"
 title: "[Bug] <subsystem>: <concise summary>"
 labels: ["bug"]
 body:
@@ -7,7 +7,7 @@ body:
     id: repo_and_device
     attributes:
       label: "Repository, Commit/Tag & Device / 所属仓库、提交版本与测试机型"
-      placeholder: "e.g., UniOHOS-Devices/xiaomi-xring-o1-bsp @ main on Xiaomi 15S Pro (dijun, Stage 3)"
+      placeholder: "e.g., PaeoniaOS-Devices/xiaomi-xring-o1-bsp @ main on Xiaomi 15S Pro (dijun, Stage 3)"
     validations:
       required: true
   - type: textarea

@@ -16,7 +16,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Run UniOHOS Public Hygiene & DCO Gate
+      - name: Run PaeoniaOS Public Hygiene & DCO Gate
         shell: python3 {0}
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -43,7 +43,7 @@ jobs:
               (
                   "host_home",
                   re.compile(
-                      r"(?<![A-Za-z0-9_./-])/" + "home" + r"/(?!runner\b|ubuntu\b|user\b|debian\b|uniohos\b|builder\b|dev\b|yourname\b)[a-zA-Z0-9._-]+/"
+                      r"(?<![A-Za-z0-9_./-])/" + "home" + r"/(?!runner\b|ubuntu\b|user\b|debian\b|paeonia\b|paeoniaos\b|uniohos\b|builder\b|dev\b|yourname\b)[a-zA-Z0-9._-]+/"
                   ),
               ),
               (
