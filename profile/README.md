@@ -26,7 +26,7 @@
 
 ## 1. Scope & Dual-Organization Structure
 
-**PaeoniaOS** develops open-source hardware adaptation layers (`VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling) for porting **OpenHarmony** across ARM64 and x86_64 devices. Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
+**PaeoniaOS** develops open-source hardware adaptation layers (`VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling) for porting **HarmonyOS & OpenHarmony** to non-native ARM64 and x86_64 hardware. Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
 
 To keep core platform code separate from device-specific maintenance, repositories are split across two GitHub organizations:
 
