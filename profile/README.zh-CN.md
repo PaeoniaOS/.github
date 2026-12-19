@@ -26,7 +26,7 @@
 
 ## 1. 社区定位与双组织结构
 
-**PaeoniaOS** 提供面向开源鸿蒙（OpenHarmony）生态的独立开源跨硬件适配组件，覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
+**PaeoniaOS** 面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植，提供独立开源跨硬件适配组件，覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
 
 为将跨平台核心代码与具体机型维护分离，社区采用 **双组织结构**：
 
