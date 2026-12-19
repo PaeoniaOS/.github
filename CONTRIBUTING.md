@@ -31,7 +31,7 @@ Before opening a Pull Request, check these items locally:
 2. **Zero Device PII, Private Keys & Workstation Paths**: Remove device serial numbers, IMEI, real MAC addresses, private keys (`-----BEGIN ... PRIVATE KEY-----`), and personal `/home/<username>/` workstation paths.
 3. **Trademark Hygiene & Zero Root Frameworks**: Avoid unauthorized third-party brand trademarks in code or filenames, and do not submit kernel root or stealth anti-detection frameworks.
 4. **SPDX License Headers**: Include `SPDX-License-Identifier: Apache-2.0` (or `MIT` / `GPL-2.0-only` matching the target repository) at the top of new source files.
-5. **Portable Shell & Python Scripts**: Quote variables cleanly, avoid hardcoded workstation paths, and use controlled temporary directories (`mktemp -d` / Python `tempfile`).
+5. **Portable Shell & Python Scripts**: Quote variables properly, avoid hardcoded workstation paths, and use controlled temporary directories (`mktemp -d` / Python `tempfile`).
 6. **Dual-Org Repository Routing (Zero Duplication)**:
    - Cross-silicon C/C++/ArkTS runtime code -> [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`)
    - Cross-silicon graphical recovery engine -> [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0`)

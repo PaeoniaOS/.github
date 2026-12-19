@@ -39,7 +39,7 @@
 
 | 维度 | 方式 A：基于开源 OpenHarmony 的纯开源基座 | 方式 B：结合本地自有固件的 BYOF 合成方向 |
 | :--- | :--- | :--- |
-| **系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建，用作早期启动验证与纯开源驱动研发基座。当前在 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 提供规格说明与校验工具，完整构建流水线与测试镜像将随社区迭代补齐。 | 由设备持有人在本人电脑上读取自有已解锁设备的只读固件分区（**BYOF**，Bring Your Own Firmware，本地自有固件），经 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 校验并叠加开源适配层本地合成。 |
+| **系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建，用作早期启动验证与纯开源驱动研发基座。当前在 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 提供规格说明与校验工具，完整构建流水线与测试镜像将随社区迭代补齐。 | 由设备持有人在本人电脑上读取自有已解锁设备的只读固件分区（**BYOF**，本地自有固件），经 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 校验并叠加开源适配层本地合成。 |
 | **分发边界** | **100% 纯开源（`Apache-2.0`）**，仅基于公开源码构建，不含任何闭源组件。 | **社区零闭源固件托管**，仅分发开源工具链与声明式 `device.yaml` 机型清单。 |
 | **适用方向** | 纯开源系统启动验证、DRM/KMS 显示、开源 Mesa 图形驱动（`PanVK` / `Turnip`）及独立开源固件研发。 | 面向 `OpenHarmony / HarmonyOS` 真机移植，本地复用原厂固件以打通完整 GPU、VPU/NPU/ISP、通信基带与安卓方案（安卓容器方案原生融合路线）能力。 |
 
@@ -63,12 +63,12 @@
 
 ---
 
-## 4. 全生态 20 仓全景图与归仓决策速查表
+## 4. 20 仓拓扑图与归仓速查表
 
 结合 `PaeoniaOS`（`9` 核仓）、`PaeoniaOS-Devices`（`5` 座公开芯片仓）与 `@Hi-Jiajun` 维护的跨操作系统中立开源 `K/U/F` 及生态伴生仓（`6` 座公开仓），整个开源生态共同组成 **20 座公开仓**：
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 全生态 20 仓库全景架构图" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 20 仓拓扑图" />
 </p>
 
 <p align="center">
@@ -95,7 +95,7 @@
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
 | **开发零原厂固件 F 轨校验器（`F-1`..`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`（零原厂二进制） |
 | **修改 `dijun` 纯文本基础设备树（`5` 分支）** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 份 `dtbo/*.dts`、`dt-bindings/xring/` 与 KMI symvers |
-| **改进原生内核策略门禁与四维权限代理** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | 物理隔离 `kmod/` 门禁与 `userspace/` 代理 |
+| **改进原生内核策略门禁与四维权限代理（`OmniSU`）** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0-only` + `Apache-2.0` | 物理隔离 `kmod/` 门禁与 `userspace/` 代理 |
 | **研究 MT6639 Wi-Fi 7 / 6GHz EHT 与 LE Audio** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | 覆盖 `dijun`、`violin`、`jinghu` 的开源无线研究仓 |
 
 完整架构图与分层边界请参阅文档站 [芯片级纯开源 K/U/F 替代轨](https://paeoniaos.github.io/docs/zh/architecture/open-silicon-tracks) 与 [快速开始与仓库总览](https://paeoniaos.github.io/docs/zh/guide/getting-started)。
@@ -116,7 +116,7 @@
 PaeoniaOS 为独立开源实现，谨向以下上游开源项目与社区探索者致谢：
 
 - **OpenHarmony 开源项目**（`Apache-2.0`）：提供核心操作系统架构、HDI/VDI 硬件抽象规范与系统服务接口契约。
-- **Linux Kernel 与 AOSP**（`GPL-2.0` / `Apache-2.0`）：提供内核子系统、DRM/KMS、`DMA-BUF`、ConfigFS 与标准 UAPI 定义。
+- **Linux Kernel 与 AOSP**（`GPL-2.0-only` / `Apache-2.0`）：提供内核子系统、DRM/KMS、`DMA-BUF`、ConfigFS 与标准 UAPI 定义。
 - **Mesa 3D（`PanVK` / `Turnip` / `Zink`）**（`MIT`）：提供开源 Vulkan / OpenGL 图形驱动栈支持。
 - **`libhybris`**（`Apache-2.0`）：提供跨 C 库运行态桥接 Bionic 硬件驱动的架构参考。
-- **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：在非侵入式多级引导与兼容层方向上的早期社区实践与启发。
+- **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：在非侵入式多阶段引导与兼容层方向上的早期社区实践与启发。

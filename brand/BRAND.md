@@ -4,7 +4,7 @@
 
 ## 1. Official Flat Peony Emblem & Lockups
 
-All master brand marks are pure flat vector SVG 1.1 assets (zero gradients, zero raster pixels, zero background boxes) working cleanly on both light and dark themes:
+All master brand marks are pure flat vector SVG 1.1 assets (zero gradients, zero raster pixels, zero background boxes) working on both light and dark themes:
 
 | Asset | Role |
 | :--- | :--- |

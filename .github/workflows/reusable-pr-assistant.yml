@@ -62,7 +62,7 @@ jobs:
             const nonMergeCommits = commits.filter(
               (c) => !Array.isArray(c.parents) || c.parents.length <= 1
             );
-            const dcoRegex = /^Signed-off-by:\s+.+\s+<[^<>\s@]+@[^<>\s@]+>\s*$/m;
+            const dcoRegex = /^Signed-off-by:[ \t]+.+[ \t]+<[^<>\s@]+@[^<>\s@.]+(?:\.[^<>\s@.]+)+>[ \t\r]*$/m;
             const missingDco = nonMergeCommits
               .filter((c) => !dcoRegex.test((c.commit && c.commit.message) || ""))
               .map((c) => c.sha.slice(0, 12));
@@ -168,7 +168,7 @@ jobs:
               [
                 "kernel",
                 [
-                  /^(?:patches|kernel-patches|dts|overlays|kmod|modules|symvers)\//,
+                  /^(?:patches|kernel-patches|dts|overlays|kmod|modules|symvers|configs)\//,
                   /\.(?:dts|dtsi|dtso|patch)$/i,
                   /(?:^|\/)K(?:build|config)$/,
                 ],
@@ -189,7 +189,7 @@ jobs:
               [
                 "tooling",
                 [
-                  /^(?:scripts|tools|harness|fs-tools|crates|ui-web|desktop-tauri|device-agent|protocol|gki_sdk|uniohos_builder)\//,
+                  /^(?:scripts|tools|harness|fs-tools|crates|ui-web|desktop-tauri|device-agent|protocol|gki_porting_sdk|gki_sdk|uniohos_builder|schemas|integrations|examples)\//,
                 ],
               ],
             ];
@@ -201,6 +201,9 @@ jobs:
                 if (patterns.some((rx) => rx.test(p))) {
                   areaLabels.add(lbl);
                 }
+              }
+              if (repo === "recovery" && /^core\//.test(p)) {
+                areaLabels.add("recovery");
               }
             }
 
