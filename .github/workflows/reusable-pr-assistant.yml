@@ -7,12 +7,12 @@ on:
         description: "URL to English CONTRIBUTING guide"
         required: false
         type: string
-        default: "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md"
+        default: "https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md"
       contributing_url_zh:
         description: "URL to Simplified Chinese CONTRIBUTING guide"
         required: false
         type: string
-        default: "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md"
+        default: "https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md"
 
 permissions:
   contents: read
@@ -47,10 +47,10 @@ jobs:
               assoc === "FIRST_TIME_CONTRIBUTOR" || assoc === "FIRST_TIMER";
             const contribEn =
               process.env.CONTRIB_EN ||
-              "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.md";
+              "https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.md";
             const contribZh =
               process.env.CONTRIB_ZH ||
-              "https://github.com/UniOHOS/.github/blob/main/CONTRIBUTING.zh-CN.md";
+              "https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md";
             const safeBaseRef =
               ((pr.base && pr.base.ref) || "main").replace(/[^A-Za-z0-9._/-]/g, "") ||
               "main";
@@ -67,7 +67,7 @@ jobs:
               .filter((c) => !dcoRegex.test((c.commit && c.commit.message) || ""))
               .map((c) => c.sha.slice(0, 12));
 
-            const ANCHOR = "<!-- uniohos-pr-assistant -->";
+            const ANCHOR = "<!-- paeonia-pr-assistant -->";
             const comments = await github.paginate(
               github.rest.issues.listComments,
               { owner, repo, issue_number: pull_number, per_page: 100 }
@@ -81,7 +81,7 @@ jobs:
 
             if (isFirstTime) {
               lines.push(
-                "### Welcome to UniOHOS / 欢迎向 UniOHOS 提交首次贡献",
+                "### Welcome to PaeoniaOS / 欢迎向 PaeoniaOS 提交首次贡献",
                 "",
                 `Thank you for opening your first contribution here! Please review [CONTRIBUTING.md](${contribEn}) | [CONTRIBUTING.zh-CN.md](${contribZh}).`,
                 "",
@@ -253,7 +253,7 @@ jobs:
                   if (err && err.status === 404) {
                     const meta = labelMeta[lbl] || {
                       color: "ededed",
-                      description: "UniOHOS triage label",
+                      description: "PaeoniaOS triage label",
                     };
                     try {
                       await github.rest.issues.createLabel({

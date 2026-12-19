@@ -4,7 +4,7 @@
 
 ## Our Pledge
 
-UniOHOS is an engineering-first open-source community aligned with Contributor Covenant v2.1. Keep technical discussions constructive and grounded in reproducible logs, kernel UAPI specifications, and objective measurements — never personal attacks.
+PaeoniaOS is an engineering-first open-source community aligned with Contributor Covenant v2.1. Keep technical discussions constructive and grounded in reproducible logs, kernel UAPI specifications, and objective measurements — never personal attacks.
 
 ## Community Engineering Guidelines
 
@@ -13,4 +13,4 @@ UniOHOS is an engineering-first open-source community aligned with Contributor C
 
 ## Enforcement & Reporting
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to organization maintainers via [`UniOHOS/.github/security/advisories/new`](https://github.com/UniOHOS/.github/security/advisories/new) (mark the title with `[Conduct]`). Maintainers will review reports confidentially and take fair corrective action in line with Contributor Covenant v2.1.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported privately to organization maintainers via [`PaeoniaOS/.github/security/advisories/new`](https://github.com/PaeoniaOS/.github/security/advisories/new) (mark the title with `[Conduct]`). Maintainers will review reports confidentially and take fair corrective action in line with Contributor Covenant v2.1.

@@ -1,8 +1,8 @@
 **English** | [简体中文](CONTRIBUTING.zh-CN.md)
 
-# Contributing to UniOHOS
+# Contributing to PaeoniaOS
 
-Every contribution across `UniOHOS` and `UniOHOS-Devices` follows the DCO sign-off and compliance rules below.
+Every contribution across `PaeoniaOS` and `PaeoniaOS-Devices` follows the DCO sign-off and compliance rules below.
 
 ---
 
@@ -33,13 +33,13 @@ Before opening a Pull Request, check these items locally:
 4. **SPDX License Headers**: Include `SPDX-License-Identifier: Apache-2.0` (or `MIT` / `GPL-2.0-only` matching the target repository) at the top of new source files.
 5. **Portable Shell & Python Scripts**: Quote variables cleanly, avoid hardcoded workstation paths, and use controlled temporary directories (`mktemp -d` / Python `tempfile`).
 6. **Dual-Org Repository Routing (Zero Duplication)**:
-   - Cross-silicon C/C++/ArkTS runtime code -> [`UniOHOS/core`](https://github.com/UniOHOS/core) (`Apache-2.0`)
-   - Cross-silicon graphical recovery engine -> [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery) (`Apache-2.0`)
-   - Pure-Python kernel ELF/DTB/KMI/BTF analysis tools -> [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk) (`MIT`)
-   - Build CLI, JSON Schema, `fs-tools`, and `hotbind` harness -> [`UniOHOS/builder`](https://github.com/UniOHOS/builder) (`Apache-2.0`)
-   - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`UniOHOS/devices`](https://github.com/UniOHOS/devices) (`Apache-2.0`)
-   - Optional standalone feature plugins (`plugins/<id>/`) -> [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin) (per-plugin `LICENSE`)
-   - Bilingual VitePress documentation portal -> [`UniOHOS/docs`](https://github.com/UniOHOS/docs) (`CC-BY-4.0`)
-   - Host device testing, live mirroring, log forensics & lease-gated automation -> [`UniOHOS/uniodeck`](https://github.com/UniOHOS/uniodeck) (`Apache-2.0`)
-   - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `UniOHOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
-   - Pure-text `.dts`/`.dtsi`/`.asl`, kernel patches, and out-of-tree kernel module C sources -> `UniOHOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)
+   - Cross-silicon C/C++/ArkTS runtime code -> [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`)
+   - Cross-silicon graphical recovery engine -> [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0`)
+   - Pure-Python kernel ELF/DTB/KMI/BTF analysis tools -> [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`MIT`)
+   - Build CLI, JSON Schema, `fs-tools`, and `hotbind` harness -> [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`)
+   - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`Apache-2.0`)
+   - Optional standalone feature plugins (`plugins/<id>/`) -> [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) (per-plugin `LICENSE`)
+   - Bilingual VitePress documentation portal -> [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`CC-BY-4.0`)
+   - Host device testing, live mirroring, log forensics & lease-gated automation -> [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) (`Apache-2.0`)
+   - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `PaeoniaOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
+   - Pure-text `.dts`/`.dtsi`/`.asl`, kernel patches, and out-of-tree kernel module C sources -> `PaeoniaOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)
