@@ -63,12 +63,12 @@ Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`
 
 ---
 
-## 4. 20-Repository Ecosystem Panorama & PR Routing Quick Reference
+## 4. 20-Repository Layout & PR Routing Quick Reference
 
 Combining `PaeoniaOS` (`9` core repos), `PaeoniaOS-Devices` (`5` public silicon repos), and `@Hi-Jiajun`'s OS-neutral open-silicon `K/U/F` & companion track (`6` public repos), the complete open ecosystem spans **20 public repositories**:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 20-Repository Ecosystem Panorama" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 20-Repository Architecture" />
 </p>
 
 <p align="center">
@@ -80,7 +80,7 @@ Combining `PaeoniaOS` (`9` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | **Org policies, shared CI, or brand assets** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | Frontpage, compliance rules, reusable gates |
 | **Bilingual docs, guides, diagrams, or `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 28 EN/ZH topic pairs, [Changelog](https://paeoniaos.github.io/docs/community/changelog), [Roadmap](https://paeoniaos.github.io/docs/community/roadmap) |
 | **Cross-silicon PID1, Sidecar, GPU bridge, Container** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup`, `sidecar-runtime`, `hybris-bridge`, `device-parts` |
-| **`paeonia-builder` CLI, schema, `fs-tools`, `hotbind`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | Device validation, Approach A/B planning, tiered EROFS |
+| **`paeonia-builder` CLI, schema, `fs-tools`, `hotbind`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | Device validation, Approach A/B planning, unified 16-worker EROFS |
 | **Pure-Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO checks** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 standalone verification CLI tools |
 | **Register a supported device (`device.yaml`)** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` board manifests |
 | **Chipset-agnostic graphical recovery (`20` modules)** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI, `rec_charger`, `rec_boot_ctrl`, `Fastbootd`, `HDC` |
@@ -95,7 +95,7 @@ Combining `PaeoniaOS` (`9` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | **OS-neutral XRING O1 U-track userspace drivers** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` `GPL-2.0-only`) | VPU, NPU, BattSecret, CDI & IPC-isolated `modem-gpl2/` |
 | **Zero-blob F-track firmware safety tools (`F-1`..`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`, `vdsp-xrp`, `isp-overlay` (zero OEM blobs) |
 | **`dijun` pure-text DeviceTree (`5` branches)** | [`Hi-Jiajun/xiaomi-dijun-devicetree`](https://github.com/Hi-Jiajun/xiaomi-dijun-devicetree) | `GPL-2.0-only` | `base.dts` + 8 `dtbo/*.dts`, `dt-bindings/xring/`, KMI symvers |
-| **Native kernel policy gate & 4D runtime broker** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0` + `Apache-2.0` | Isolated `kmod/` policy gate & `userspace/` broker |
+| **Native kernel policy gate & 4D runtime broker (`OmniSU`)** | [`Hi-Jiajun/unisu`](https://github.com/Hi-Jiajun/unisu) | `GPL-2.0-only` + `Apache-2.0` | Isolated `kmod/` policy gate & `userspace/` broker |
 | **MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio research** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | Wireless study across `dijun`, `violin`, and `jinghu` |
 
 See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/architecture/open-silicon-tracks) and [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started) guides on the docs portal.
@@ -116,7 +116,7 @@ See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/a
 PaeoniaOS builds on and acknowledges the following open-source projects and community efforts:
 
 - **OpenHarmony Project** (`Apache-2.0`) — core OS architecture, HDI/VDI specifications, and system service contracts.
-- **Linux Kernel & AOSP** (`GPL-2.0` / `Apache-2.0`) — kernel subsystems, DRM/KMS, `DMA-BUF`, ConfigFS, and UAPI contracts.
+- **Linux Kernel & AOSP** (`GPL-2.0-only` / `Apache-2.0`) — kernel subsystems, DRM/KMS, `DMA-BUF`, ConfigFS, and UAPI contracts.
 - **Mesa 3D (`PanVK` / `Turnip` / `Zink`)** (`MIT`) — open-source Vulkan and OpenGL graphics drivers.
 - **`libhybris`** (`Apache-2.0`) — foundational design inspiration for bridging Bionic libraries across C runtimes.
 - **`AnyHarmonyOS` & `AnyHarmonyOSNext`** — early community porting explorations in non-invasive multi-stage boot and compatibility layers.
