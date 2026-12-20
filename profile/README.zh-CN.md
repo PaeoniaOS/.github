@@ -20,22 +20,22 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
 </p>
 
-> **开发阶段与合规说明**：PaeoniaOS 处于早期迭代阶段，接口与目录结构仍可能调整。公开仓库仅存放开源代码、构建配方与文档，不托管任何闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **项目定位与合规说明**：PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
 ## 1. 社区定位与双组织结构
 
-**PaeoniaOS** 面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植，提供独立开源跨硬件适配组件，覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
+**PaeoniaOS 并非独立操作系统或新发行版**，而是将 **HarmonyOS 与 OpenHarmony** 移植到非原生硬件的开源项目，提供硬件适配层（BSP）、内核校验工具、图形恢复与测试工具链（覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具）。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
 
-为将跨平台核心代码与具体机型维护分离，社区采用 **双组织结构**：
+为将跨平台核心适配代码与具体机型维护分离，社区采用 **双组织结构**：
 
-1. **[`PaeoniaOS`](https://github.com/PaeoniaOS)（核心平台组织，9 个仓库）**：承载跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、主机侧设备测试取证平台、机型总索引、可选多协议插件集、双语文档站与社区规范。
+1. **[`PaeoniaOS`](https://github.com/PaeoniaOS)（核心适配与工具链组织，9 个仓库）**：承载跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、主机侧设备测试取证平台、机型总索引、可选多协议插件集、双语文档站与社区规范。
 2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)（芯片与设备移植组织）**：承载具体芯片平台的用户态硬件适配仓（`<厂商>-<芯片>-bsp`，`Apache-2.0`）与纯源码内核/设备树仓（`<厂商>-<芯片>-kernel`，`GPL-2.0-only`），按芯片族独立授权维护团队。同款芯片下的多台设备共享同一份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与同一份 `kernel` 仓库，在单一 `main` 分支演进。
 
 ---
 
-## 2. 两种系统构建方向
+## 2. 两种移植路线
 
 | 维度 | 方式 A：基于开源 OpenHarmony 的纯开源基座 | 方式 B：结合本地自有固件的 BYOF 合成方向 |
 | :--- | :--- | :--- |

@@ -20,22 +20,22 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
 
-> **Early Development & Compliance**: PaeoniaOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
+> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
 ## 1. Scope & Dual-Organization Structure
 
-**PaeoniaOS** develops open-source hardware adaptation layers (`VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling) for porting **HarmonyOS & OpenHarmony** to non-native ARM64 and x86_64 hardware. Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
+**PaeoniaOS is not a standalone operating system or distribution.** It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running **HarmonyOS & OpenHarmony** on non-native ARM64 and x86_64 hardware (including `VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling). Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
 
-To keep core platform code separate from device-specific maintenance, repositories are split across two GitHub organizations:
+To keep core porting and tooling code separate from device-specific maintenance, repositories are split across two GitHub organizations:
 
-1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Core Platform — 9 Repositories)**: Cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, host device testing & forensic workbench, device registry, optional multi-license plugin collection, documentation portal, and community policies.
+1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Porting Core & Tooling — 9 Repositories)**: Cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, host device testing & forensic workbench, device registry, optional multi-license plugin collection, documentation portal, and community policies.
 2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) (Silicon & Device Porting)**: Per-silicon userspace hardware adaptation (`<vendor>-<soc>-bsp`, `Apache-2.0`) and pure-source kernel/DeviceTree (`<vendor>-<soc>-kernel`, `GPL-2.0-only`) repositories managed by dedicated silicon teams. Multiple devices sharing one SoC share a single `bsp` (using `profiles/<vendor>/<codename>/`) and a single `kernel` repository on `main`.
 
 ---
 
-## 2. System Build Directions
+## 2. Two Porting Approaches
 
 | Dimension | Approach A: Pure Open-Source OpenHarmony Base | Approach B: Local BYOF Firmware Synthesis |
 | :--- | :--- | :--- |
