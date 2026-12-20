@@ -107,7 +107,7 @@ See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/a
 - **GitHub Discussions**: [`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions)
 - **QQ Group**: `913205784`
 - **Brand Assets**: [`brand/BRAND.md`](https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.md) (Wordmark set in HarmonyOS Sans, Huawei Free Commercial License; zero `.ttf` files redistributed)
-- **Sponsorship**: [Voluntary personal tip to maintainer `@Hi-Jiajun` (`KiLiminal`)](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md) (non-org personal account)
+- **Sponsorship**: [Voluntary personal tip to maintainer `@Hi-Jiajun` (`KiLiminal`)](https://github.com/Hi-Jiajun/Hi-Jiajun) (under the profile README sponsorship dropdown; non-org personal account)
 
 ---
 

@@ -20,7 +20,7 @@
 | [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md)（[English](CODE_OF_CONDUCT.md)） | 社区行为准则与反馈渠道。 |
 | [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md)（[English](SECURITY.md)） | 安全漏洞披露策略。 |
 | [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md)（[English](brand/BRAND.md)）与 [`brand/`](brand/) 资产（`paeonia-icon.svg`、`logo.svg` [镜像自 `paeonia-icon.svg`]、`paeonia-lockup-light.svg`、`paeonia-lockup-dark.svg`、`paeonia-favicon-64.png`、`paeonia-icon-512.png`、`ecosystem-map.svg`） | 官方纯平矢量标识、2 枚 PNG 图标、20 仓拓扑图与品牌使用规范。 |
-| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人赞助页](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（非组织公账）。 |
+| [`.github/FUNDING.yml`](.github/FUNDING.yml) | 组织默认 Sponsor 按钮配置，指向维护者 [`@Hi-Jiajun` 的个人主页 README 赞赏折叠栏](https://github.com/Hi-Jiajun/Hi-Jiajun)（非组织公账）。 |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) 与 [`.github/dependabot.yml`](.github/dependabot.yml) | 默认代码审阅责任人与 GitHub Actions 每周依赖自动更新配置。 |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | 跨组织复用的零二进制、防私钥泄露与 DCO 1.1 CI 门禁。 |
 | [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) 与 [`.github/workflows/reusable-stale.yml`](.github/workflows/reusable-stale.yml) | 跨仓可复用的零检出 PR 协助（DCO 自助补签指引、自动贴标与首次贡献者欢迎）及 60 天宽松陈旧生命周期工作流。 |

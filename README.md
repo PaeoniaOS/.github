@@ -20,7 +20,7 @@
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([Chinese](CODE_OF_CONDUCT.zh-CN.md)) | Community conduct guidelines and reporting process. |
 | [`SECURITY.md`](SECURITY.md) ([Chinese](SECURITY.zh-CN.md)) | Security vulnerability disclosure policy. |
 | [`brand/BRAND.md`](brand/BRAND.md) ([Chinese](brand/BRAND.zh-CN.md)) & [`brand/`](brand/) assets (`paeonia-icon.svg`, `logo.svg` mirror of `paeonia-icon.svg`, `paeonia-lockup-light.svg`, `paeonia-lockup-dark.svg`, `paeonia-favicon-64.png`, `paeonia-icon-512.png`, `ecosystem-map.svg`) | Official flat vector emblems, PNG icons, 20-repository diagram, and brand usage rules. |
-| [`.github/FUNDING.yml`](.github/FUNDING.yml) | Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s personal sponsorship page](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.md). |
+| [`.github/FUNDING.yml`](.github/FUNDING.yml) | Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s profile README sponsorship section](https://github.com/Hi-Jiajun/Hi-Jiajun). |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml) | Default code owner review routing and weekly GitHub Actions dependency updates. |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared Zero-Blob, Secret & DCO 1.1 CI gate across both organizations. |
 | [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) & [`.github/workflows/reusable-stale.yml`](.github/workflows/reusable-stale.yml) | Shared zero-code-execution PR triage / DCO self-service hints and 60-day stale lifecycle workflows. |

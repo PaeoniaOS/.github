@@ -107,7 +107,7 @@
 - **GitHub Discussions**：[`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions)
 - **QQ 群**：`913205784`
 - **官方品牌资产**：[`brand/BRAND.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.zh-CN.md)（字标署名：`Wordmark set in HarmonyOS Sans (Huawei Free Commercial License)`，仓内零 `.ttf` 字体原文件）
-- **赞助支持**：[向维护者 `@Hi-Jiajun`（`KiLiminal`）个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun/blob/main/SPONSOR.zh-CN.md)（个人账户，非组织公账）
+- **赞助支持**：[向维护者 `@Hi-Jiajun`（`KiLiminal`）个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun)（见个人主页 README 赞赏折叠栏，非组织公账）
 
 ---
 
