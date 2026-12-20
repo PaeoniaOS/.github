@@ -89,8 +89,8 @@
 | **调整芯片分组织治理规范或团队准入规则** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | 芯片移植分组织首页与团队分工机制 |
 | **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 共享子系统、10 个宿主联测恢复绑定源文件（目录共 25 文件）与 `dijun` Day-0 `Enforcing=1` |
 | **修改 XRING O1 Linux 6.18 鸿蒙补丁栈或 `.ko`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | 内核补丁序列、USB/DP 叠加层与自定义 `.ko` |
-| **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`PaeoniaOS-Devices/hisilicon-kirin9000c-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-bsp) | `Apache-2.0` | Stage 1 笔记本启动与 DRM/KMS 适配 |
-| **修改麒麟 Kirin 9000C 内核补丁、设备树或 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-kirin9000c-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-kirin9000c-kernel) | `GPL-2.0-only` | Kirin 9000C 内核栈与 DTS/ACPI |
+| **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | Stage 1 笔记本启动与 DRM/KMS 适配 |
+| **修改麒麟 Kirin 9000C 内核补丁、设备树或 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | Kirin 9000C 内核栈与 DTS/ACPI |
 | **开发跨 OS 中立 XRING O1 K 轨内核模块** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 驱动模块、同源找回模块与 KUnit / L1-L3 门禁 |
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
 | **开发零原厂固件 F 轨校验器（`F-1`..`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`（零原厂二进制） |
