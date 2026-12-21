@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>面向非原生硬件的 HarmonyOS 与 OpenHarmony 移植</strong>
+  <strong>把鸿蒙带到更多设备</strong>
 </p>
 
 <p align="center">
@@ -20,13 +20,13 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md">设备移植指南</a>
 </p>
 
-> **项目定位与合规说明**：PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
+> **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
 
 ## 1. 社区定位与双组织结构
 
-**PaeoniaOS 并非独立操作系统或新发行版**，而是将 **HarmonyOS 与 OpenHarmony** 移植到非原生硬件的开源项目，提供硬件适配层（BSP）、内核校验工具、图形恢复与测试工具链（覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具）。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
+**把鸿蒙带到更多设备。** **PaeoniaOS 并非独立操作系统或新发行版**，而是将 **HarmonyOS 与 OpenHarmony** 移植到非原生硬件的开源项目，提供硬件适配层（BSP）、内核校验工具、图形恢复与测试工具链（覆盖显示/音频/影像 `VDI`/`HDI` 接口、Linux 6.x GKI 兼容内核补丁栈、进程内 GPU 桥接与低开销容器工具）。在小米玄戒 `XRING`、海思 `Kirin`、高通 `Snapdragon`、联发科 `Dimensity`、瑞芯微 `Rockchip` 等平台上，开发者既可在本地复用自有设备的只读固件释放硬件能力，也可推进纯开源驱动与固件研发。
 
 为将跨平台核心适配代码与具体机型维护分离，社区采用 **双组织结构**：
 
