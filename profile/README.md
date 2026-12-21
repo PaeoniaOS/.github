@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <strong>Porting HarmonyOS &amp; OpenHarmony to non-native hardware</strong>
+  <strong>Bringing HarmonyOS to more devices</strong>
 </p>
 
 <p align="center">
@@ -20,13 +20,13 @@
   <a href="https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md">Porting Guidelines</a>
 </p>
 
-> **Project Scope & Compliance**: PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
+> **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
 
 ## 1. Scope & Dual-Organization Structure
 
-**PaeoniaOS is not a standalone operating system or distribution.** It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running **HarmonyOS & OpenHarmony** on non-native ARM64 and x86_64 hardware (including `VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling). Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
+**Bringing HarmonyOS to more devices.** **PaeoniaOS is not a standalone operating system or distribution.** It is an open-source porting project providing hardware adaptation layers (BSP), kernel verification tools, graphical recovery, and testing tooling for running **HarmonyOS & OpenHarmony** on non-native ARM64 and x86_64 hardware (including `VDI`/`HDI` display, audio, and media interfaces, Linux 6.x GKI-compatible kernel patch stacks, in-process GPU bridges, and low-overhead container tooling). Target platforms (including Xiaomi `XRING`, HiSilicon `Kirin`, Qualcomm `Snapdragon`, MediaTek `Dimensity`, and Rockchip) can either reuse local device-owned firmware without redistribution or run open-source drivers and firmware.
 
 To keep core porting and tooling code separate from device-specific maintenance, repositories are split across two GitHub organizations:
 
