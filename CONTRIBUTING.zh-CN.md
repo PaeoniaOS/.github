@@ -40,6 +40,5 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
    - 机型登记档案（`devices/<厂商>/<代号>/device.yaml`）-> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)（`Apache-2.0`）
    - 可选独立扩展插件（`plugins/<id>/`）-> [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)（按各插件独立 `LICENSE`）
    - 中英双语 VitePress 文档站与架构说明 -> [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)（`CC-BY-4.0`）
-   - 主机端真机测试、实时投屏、多源日志取证与租约门控自动化台 -> [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)（`Apache-2.0`）
    - 特定芯片用户态硬件适配与板级配置 `profiles/<厂商>/<代号>/` -> `PaeoniaOS-Devices/<厂商>-<芯片>-bsp`（`Apache-2.0`）
    - 纯文本 `.dts`/`.dtsi`/`.asl`、内核补丁与树外内核模块 C 源码 -> `PaeoniaOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）

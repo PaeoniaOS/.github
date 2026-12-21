@@ -30,7 +30,7 @@
 
 To keep core porting and tooling code separate from device-specific maintenance, repositories are split across two GitHub organizations:
 
-1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Porting Core & Tooling — 9 Repositories)**: Cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, host device testing & forensic workbench, device registry, optional multi-license plugin collection, documentation portal, and community policies.
+1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Porting Core & Tooling — 8 Repositories)**: Cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, device registry, optional multi-license plugin collection, documentation portal, and community policies.
 2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) (Silicon & Device Porting)**: Per-silicon userspace hardware adaptation (`<vendor>-<soc>-bsp`, `Apache-2.0`) and pure-source kernel/DeviceTree (`<vendor>-<soc>-kernel`, `GPL-2.0-only`) repositories managed by dedicated silicon teams. Multiple devices sharing one SoC share a single `bsp` (using `profiles/<vendor>/<codename>/`) and a single `kernel` repository on `main`.
 
 ---
@@ -57,18 +57,17 @@ To keep core porting and tooling code separate from device-specific maintenance,
 | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | Supported device registry and declarative device manifests. |
 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | Optional standalone feature plugins with per-plugin license isolation. |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | Cross-silicon graphical recovery engine, `HDC Sideload`, `Fastbootd`, and boot control core. |
-| [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | `Apache-2.0` | Cross-platform OpenHarmony / HarmonyOS device testing, live mirroring, log forensics, and lease-gated automation workbench. |
 
 Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`) repositories live in **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)**, with device status indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices). To propose a new silicon family or device port, review [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md) and open a **New Device Intake** issue in [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues).
 
 ---
 
-## 4. 20-Repository Layout & PR Routing Quick Reference
+## 4. 19-Repository Layout & PR Routing Quick Reference
 
-Combining `PaeoniaOS` (`9` core repos), `PaeoniaOS-Devices` (`5` public silicon repos), and `@Hi-Jiajun`'s OS-neutral open-silicon `K/U/F` & companion track (`6` public repos), the complete open ecosystem spans **20 public repositories**:
+Combining `PaeoniaOS` (`8` core repos), `PaeoniaOS-Devices` (`5` public silicon repos), and `@Hi-Jiajun`'s OS-neutral open-silicon `K/U/F` & companion track (`6` public repos), the complete open ecosystem spans **19 public repositories**:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 20-Repository Architecture" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 19-Repository Architecture" />
 </p>
 
 <p align="center">
@@ -84,7 +83,6 @@ Combining `PaeoniaOS` (`9` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | **Pure-Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO checks** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 standalone verification CLI tools |
 | **Register a supported device (`device.yaml`)** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` board manifests |
 | **Chipset-agnostic graphical recovery (`20` modules)** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI, `rec_charger`, `rec_boot_ctrl`, `Fastbootd`, `HDC` |
-| **Host mirroring, 60s GOP forensics, `LeaseGate`, MCP** | [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) | `Apache-2.0` | 6-layer workbench (`offline-simulation-v2` / `live-dev-v2`) |
 | **Optional copyleft / mixed-license plugins** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | Mere-aggregation plugins (such as `cb1-hdr`) |
 | **Silicon org governance & team rules** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | Per-SoC team onboarding & repo conventions |
 | **XRING O1 HALs, `recovery-platform`, `dijun` profile** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 shared HALs, 10 host-tested recovery bindings (25 files), `dijun` Day-0 `Enforcing=1` |

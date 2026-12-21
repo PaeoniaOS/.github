@@ -19,7 +19,7 @@
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) ([Chinese](CONTRIBUTING.zh-CN.md)) | DCO 1.1 (`git commit -s`), SPDX headers, and Dual-Org repository routing. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([Chinese](CODE_OF_CONDUCT.zh-CN.md)) | Community conduct guidelines and reporting process. |
 | [`SECURITY.md`](SECURITY.md) ([Chinese](SECURITY.zh-CN.md)) | Security vulnerability disclosure policy. |
-| [`brand/BRAND.md`](brand/BRAND.md) ([Chinese](brand/BRAND.zh-CN.md)) & [`brand/`](brand/) assets (`paeonia-icon.svg`, `logo.svg` mirror of `paeonia-icon.svg`, `paeonia-lockup-light.svg`, `paeonia-lockup-dark.svg`, `paeonia-favicon-64.png`, `paeonia-icon-512.png`, `ecosystem-map.svg`) | Official flat vector emblems, PNG icons, 20-repository diagram, and brand usage rules. |
+| [`brand/BRAND.md`](brand/BRAND.md) ([Chinese](brand/BRAND.zh-CN.md)) & [`brand/`](brand/) assets (`paeonia-icon.svg`, `logo.svg` mirror of `paeonia-icon.svg`, `paeonia-lockup-light.svg`, `paeonia-lockup-dark.svg`, `paeonia-favicon-64.png`, `paeonia-icon-512.png`, `ecosystem-map.svg`) | Official flat vector emblems, PNG icons, 19-repository diagram, and brand usage rules. |
 | [`.github/FUNDING.yml`](.github/FUNDING.yml) | Default organization-wide Sponsor link pointing to maintainer [`@Hi-Jiajun`'s profile README sponsorship section](https://github.com/Hi-Jiajun/Hi-Jiajun). |
 | [`.github/CODEOWNERS`](.github/CODEOWNERS) & [`.github/dependabot.yml`](.github/dependabot.yml) | Default code owner review routing and weekly GitHub Actions dependency updates. |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared Zero-Blob, Secret & DCO 1.1 CI gate across both organizations. |
@@ -29,8 +29,8 @@
 
 ## 2. Governance Boundaries & Security Posture
 
-- **Zero Proprietary Binary Hosting (With `PaeoniaOS/uniodeck` Exception)**: Public repositories accept UTF-8 source, configuration, docs, and documentation images only. The sole approved allowlist (`33` rebuildable protocol golden vectors and `4` app PNG icons in [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)) is specified in [`LEGAL.md`](LEGAL.md).
-- **Hygiene & DCO 1.1 Gate**: 13 of 14 dual-org repositories call `reusable-hygiene-gate.yml`, and [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) runs an approved equivalent workflow (`.github/workflows/ci.yml`). Both enforce the same commit-range and dotted-domain `Signed-off-by:` DCO 1.1 rules documented in [`LEGAL.md`](LEGAL.md).
+- **Zero Proprietary Binary Hosting**: Public repositories accept UTF-8 source, configuration, docs, and documentation images only. See [`LEGAL.md`](LEGAL.md).
+- **Hygiene & DCO 1.1 Gate**: All 13 public dual-org repositories call `reusable-hygiene-gate.yml`, enforcing the commit-range and dotted-domain `Signed-off-by:` DCO 1.1 rules documented in [`LEGAL.md`](LEGAL.md).
 - **Zero-Checkout PR Automation**: `reusable-pr-assistant.yml` runs on `pull_request_target` using REST API calls only (zero `actions/checkout` execution of untrusted PR code) to assist contributors with DCO 1.1 sign-off and triage labels.
 - **Conservative Stale Lifecycle**: `reusable-stale.yml` marks inactive issues/PRs after 60 days (14-day close grace) and exempts `pinned`, `roadmap`, `device-intake`, `security`, and `keep-open`.
 
@@ -56,7 +56,7 @@ git commit -s -m "docs: update porting notes"
 
 - **Official Documentation Portal**: [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`https://paeoniaos.github.io/docs/`)
 - **Device Porting Sub-Organization**: [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) & [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
-- **Core Porting & Tooling Repositories**: [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery), and [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck)
+- **Core Porting & Tooling Repositories**: [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), and [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)
 
 ---
 

@@ -22,7 +22,7 @@ Devices indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) u
 | **Stage 1: Minimal Boot** | Kernel boots OpenHarmony IPC, mounts rootfs (`switch_root`), and exposes stable shell / `hdc`. | Kernel/module ABI check passes (on GKI targets) and critical partitions remain read-only where present. | `PaeoniaOS/gki-sdk` + Approach A base |
 | **Stage 2: Graphical Bring-up** | Native display output, responsive input (touch or keyboard/touchpad), networking, and open-source Mesa / CPU rendering. | DRM/KMS atomic commit works with open-source Mesa (`PanVK`/`Turnip`/`RADV`/`ANV`) or software fallback. | Generic `DRM/KMS VDI` + Mesa |
 | **Stage 3: Hardware Adaptation** | Hardware GPU (`Hybris` or open-source driver), media/video, audio, connectivity, and device-specific peripherals operational; declarative `device.yaml` validated. | `paeonia-builder validate-device` passes and Git history stays free of proprietary binaries. | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
-| **Stage 4: Daily-Driver Ready** | `SELinux Enforcing=1` (Day-0 or staged transition) with `neverallow == 0`, low-power deep sleep (`mem` or `s2idle`) `< 1% CPU` daemon idle, and repeated cold boots green. | `getenforce == Enforcing`, `neverallow == 0`, verified deep sleep and multi-subsystem stability regression. | `enforcing-boot-guard` + `perf_daemon` + `PaeoniaOS/uniodeck` |
+| **Stage 4: Daily-Driver Ready** | `SELinux Enforcing=1` (Day-0 or staged transition) with `neverallow == 0`, low-power deep sleep (`mem` or `s2idle`) `< 1% CPU` daemon idle, and repeated cold boots green. | `getenforce == Enforcing`, `neverallow == 0`, verified deep sleep and multi-subsystem stability regression. | `enforcing-boot-guard` + `perf_daemon` |
 
 ---
 
