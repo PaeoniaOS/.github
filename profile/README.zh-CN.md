@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://paeoniaos.github.io/docs/zh/">文档站点</a> |
+  <a href="https://paeoniaos.com/zh/">文档站点</a> |
   <a href="https://github.com/PaeoniaOS/devices">支持机型索引</a> |
   <a href="https://github.com/PaeoniaOS-Devices">设备移植分组织</a> |
   <a href="https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md">开源合规准则</a> |
@@ -77,7 +77,7 @@
 | 你想做什么（贡献或查阅场景） | 该提 PR 的目标仓库 | 开源协议 | 主要目录与职责边界 |
 | :--- | :--- | :--- | :--- |
 | **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | 组织介绍、开源合规、跨仓 CI 与品牌规范 |
-| **完善双语官方文档、架构图或 `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 28 组双语专题、[版本日志](https://paeoniaos.github.io/docs/zh/community/changelog)、[公开路线图](https://paeoniaos.github.io/docs/zh/community/roadmap) |
+| **完善双语官方文档、架构图或 `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 32 组双语专题、[版本日志](https://paeoniaos.com/zh/community/changelog)、[公开路线图](https://paeoniaos.com/zh/community/roadmap) |
 | **演进跨芯片 PID1、Sidecar、GPU 跳板或容器** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup`、`sidecar-runtime`、`hybris-bridge`、`device-parts` |
 | **更新 `paeonia-builder` CLI、Schema 或 `fs-tools`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | 设备校验、方式 A/B 规划、统一 EROFS 与 `hotbind` |
 | **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF 校验** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 个零外部依赖离线命令行工具 |
@@ -96,7 +96,7 @@
 | **改进原生内核策略门禁与四维权限代理（`OmniSU`）** | [`Hi-Jiajun/OmniSU`](https://github.com/Hi-Jiajun/OmniSU) | `GPL-2.0-only` + `Apache-2.0` | 物理隔离 `kmod/` 门禁与 `userspace/` 代理 |
 | **研究 MT6639 Wi-Fi 7 / 6GHz EHT 与 LE Audio** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | 覆盖 `dijun`、`violin`、`jinghu` 的开源无线研究仓 |
 
-完整架构图与分层边界请参阅文档站 [芯片级纯开源 K/U/F 替代轨](https://paeoniaos.github.io/docs/zh/architecture/open-silicon-tracks) 与 [快速开始与仓库总览](https://paeoniaos.github.io/docs/zh/guide/getting-started)。
+完整架构图与分层边界请参阅文档站 [芯片级纯开源 K/U/F 替代轨](https://paeoniaos.com/zh/architecture/open-silicon-tracks) 与 [快速开始与仓库总览](https://paeoniaos.com/zh/guide/getting-started)。
 
 ---
 

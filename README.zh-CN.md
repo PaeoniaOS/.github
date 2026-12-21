@@ -2,9 +2,9 @@
 
 # PaeoniaOS/.github
 
-[![CI 状态](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/.github?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/.github/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.github.io/docs/zh/)
+[![CI 状态](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml) [![最新版本](https://img.shields.io/github/v/release/PaeoniaOS/.github?include_prereleases&label=%E7%89%88%E6%9C%AC)](https://github.com/PaeoniaOS/.github/releases) [![开源许可证：MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-23644C)](LICENSE) [![官方文档站](https://img.shields.io/badge/%E6%96%87%E6%A1%A3-PaeoniaOS_%E4%B8%AD%E6%96%87%E9%97%A8%E6%88%B7-D62846)](https://paeoniaos.com/zh/)
 
-> **官方文档专题**：[PaeoniaOS 官方文档站](https://paeoniaos.github.io/docs/zh/)  
+> **官方文档专题**：[PaeoniaOS 官方文档站](https://paeoniaos.com/zh/)  
 > **项目定位与合规说明**：**把鸿蒙带到更多设备。** PaeoniaOS **并非独立操作系统**，而是将 HarmonyOS 与 OpenHarmony 移植到非原生硬件的开源项目（提供硬件适配层、内核校验、图形恢复与测试工具）。当前处于早期迭代阶段，公开仓库不托管闭源固件或商业预编译镜像；完整合规与非官方关联说明见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
 ---
@@ -54,7 +54,7 @@ git commit -s -m "docs: update porting notes"
 
 ## 4. 相关仓库
 
-- **官方文档站点**：[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)（`https://paeoniaos.github.io/docs/zh/`）
+- **官方文档站点**：[`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)（`https://paeoniaos.com/zh/`）
 - **设备移植分组织与索引**：[`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) 与 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
 - **核心适配与工具链仓库**：[`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)、[`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)、[`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)、[`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) 与 [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)
 
