@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://paeoniaos.github.io/docs/">Documentation</a> |
+  <a href="https://paeoniaos.com/">Documentation</a> |
   <a href="https://github.com/PaeoniaOS/devices">Supported Devices</a> |
   <a href="https://github.com/PaeoniaOS-Devices">PaeoniaOS-Devices</a> |
   <a href="https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md">Compliance Policy</a> |
@@ -77,7 +77,7 @@ Combining `PaeoniaOS` (`8` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | What You Want to Do | Target Public Repository | License | Primary Focus |
 | :--- | :--- | :--- | :--- |
 | **Org policies, shared CI, or brand assets** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | Frontpage, compliance rules, reusable gates |
-| **Bilingual docs, guides, diagrams, or `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 28 EN/ZH topic pairs, [Changelog](https://paeoniaos.github.io/docs/community/changelog), [Roadmap](https://paeoniaos.github.io/docs/community/roadmap) |
+| **Bilingual docs, guides, diagrams, or `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 32 EN/ZH topic pairs, [Changelog](https://paeoniaos.com/community/changelog), [Roadmap](https://paeoniaos.com/community/roadmap) |
 | **Cross-silicon PID1, Sidecar, GPU bridge, Container** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup`, `sidecar-runtime`, `hybris-bridge`, `device-parts` |
 | **`paeonia-builder` CLI, schema, `fs-tools`, `hotbind`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | Device validation, Approach A/B planning, unified 16-worker EROFS |
 | **Pure-Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO checks** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 standalone verification CLI tools |
@@ -96,7 +96,7 @@ Combining `PaeoniaOS` (`8` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | **Native kernel policy gate & 4D runtime broker (`OmniSU`)** | [`Hi-Jiajun/OmniSU`](https://github.com/Hi-Jiajun/OmniSU) | `GPL-2.0-only` + `Apache-2.0` | Isolated `kmod/` policy gate & `userspace/` broker |
 | **MT6639 Wi-Fi 7 / 6GHz EHT / LE Audio research** | [`Hi-Jiajun/mt6639-wifi7-dijun`](https://github.com/Hi-Jiajun/mt6639-wifi7-dijun) | `GPL-3.0` | Wireless study across `dijun`, `violin`, and `jinghu` |
 
-See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.github.io/docs/architecture/open-silicon-tracks) and [Quickstart & Repository Map](https://paeoniaos.github.io/docs/guide/getting-started) guides on the docs portal.
+See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.com/architecture/open-silicon-tracks) and [Quickstart & Repository Map](https://paeoniaos.com/guide/getting-started) guides on the docs portal.
 
 ---
 

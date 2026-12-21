@@ -2,9 +2,9 @@
 
 # PaeoniaOS/.github
 
-[![CI](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/.github?include_prereleases&label=Release)](https://github.com/PaeoniaOS/.github/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.github.io/docs/)
+[![CI](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml) [![Latest Release](https://img.shields.io/github/v/release/PaeoniaOS/.github?include_prereleases&label=Release)](https://github.com/PaeoniaOS/.github/releases) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs Portal](https://img.shields.io/badge/Docs-PaeoniaOS_Portal-D62846)](https://paeoniaos.com/)
 
-> **Official Documentation**: [PaeoniaOS Documentation Portal](https://paeoniaos.github.io/docs/)  
+> **Official Documentation**: [PaeoniaOS Documentation Portal](https://paeoniaos.com/)  
 > **Project Scope & Compliance**: **Bringing HarmonyOS to more devices.** PaeoniaOS is **not a standalone operating system**; it is an open-source project porting HarmonyOS & OpenHarmony to non-native hardware (BSP, verification, recovery, and tooling). Currently under active development with zero proprietary firmware or prebuilt commercial images hosted; see [`LEGAL.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.md).
 
 ---
@@ -54,7 +54,7 @@ git commit -s -m "docs: update porting notes"
 
 ## 4. Upstream & Downstream Ecosystem
 
-- **Official Documentation Portal**: [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`https://paeoniaos.github.io/docs/`)
+- **Official Documentation Portal**: [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`https://paeoniaos.com/`)
 - **Device Porting Sub-Organization**: [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) & [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)
 - **Core Porting & Tooling Repositories**: [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core), [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder), [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk), [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin), and [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)
 
