@@ -40,6 +40,5 @@ Before opening a Pull Request, check these items locally:
    - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`Apache-2.0`)
    - Optional standalone feature plugins (`plugins/<id>/`) -> [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) (per-plugin `LICENSE`)
    - Bilingual VitePress documentation portal -> [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`CC-BY-4.0`)
-   - Host device testing, live mirroring, log forensics & lease-gated automation -> [`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) (`Apache-2.0`)
    - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `PaeoniaOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
    - Pure-text `.dts`/`.dtsi`/`.asl`, kernel patches, and out-of-tree kernel module C sources -> `PaeoniaOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)

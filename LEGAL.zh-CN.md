@@ -14,10 +14,6 @@
 
 ### 1. 零专有二进制托管（区分 Git 源码仓与 GitHub Releases 边界）
 - **Git 源码仓库**：`PaeoniaOS` 与 `PaeoniaOS-Devices` 旗下受控文件限于 UTF-8 源码、声明式配置、纯文本文档、矢量 `.svg`、文档目录（`docs/`、`brand/`、`assets/`）内的配图或有效相对软链接；严禁提交任何编译产物、闭源固件或商业包（`.so`、`.ko`、`.img`、`.erofs`、`.hap`、`.apk`、`.ta`、`.bin`、`.fw`、`.dtb`、`.dtbo`、`.aml`、`.o`、`.a`、`.pyc`、`.ttf`、`.otf`、`.sdf`）。
-- **经批准的单仓白名单例外（`PaeoniaOS/uniodeck`）**：[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 获组织批准保留两类确定性资产：
-  - **`33` 个可重建协议黄金测试向量**（`protocol/vectors/*.bin`）：由 `protocol/vectors/generate_vectors.py` 生成，十六进制预期字节清单登记在 `protocol/vectors/golden_frames.json`，并由 `crates/uniodeck-proto/tests/golden_vectors.rs` 逐字节校验。
-  - **`4` 个应用 PNG 图标**：`desktop-tauri/src-tauri/icons/128x128.png`、`desktop-tauri/src-tauri/icons/32x32.png`、`desktop-tauri/src-tauri/icons/icon.png`、`ui-web/src/assets/uniodeck-icon.png`。
-  - 其余仓库严禁引入 `.bin` 文件或非文档图片；所有仓库均严禁提交任何专有固件或编译二进制。
 - **GitHub Releases 发布区**：严禁上传任何提取自商业设备或闭源 SDK 的专有二进制文件。Releases 仅允许托管由公开开源源码经透明构建、附带源码溯源与校验值的开源产物（涵盖 `Apache-2.0`、`MIT` 以及 `GPL-2.0-only / GPL-2.0-or-later` 内核与插件构建产物）。
 
 ### 2. `Apache-2.0`、`GPL-2.0-only` 与多协议插件的边界隔离
@@ -35,8 +31,8 @@
 
 ### 6. DCO 1.1 签名与自动化门禁
 两个组织下所有仓库的非合并提交均须携带 **DCO 1.1** `Signed-off-by: Name <user@domain.tld>` 签署行（`git commit -s`），并在合入前通过自动化门禁：
-- **覆盖范围**：双组织 14 座公开仓中 13 座直接调用 `reusable-hygiene-gate.yml`；[`PaeoniaOS/uniodeck`](https://github.com/PaeoniaOS/uniodeck) 经登记采用等效的仓内独立工作流（`.github/workflows/ci.yml`）并核验其白名单资产。
-- **提交校验范围**（两套门禁完全一致）：
+- **覆盖范围**：双组织全部 `13` 座公开仓均直接调用 `reusable-hygiene-gate.yml`。
+- **提交校验范围**：
   - `pull_request`：校验 `base..head`（回落 `origin/<base>..HEAD`）内全部非合并提交。
   - `push`：校验有效 `before..HEAD` 内全部非合并提交。
   - 无有效 `push` 基准或 `workflow_dispatch`：校验最近一条非合并提交（`git rev-list --no-merges -n 1 HEAD`）。
