@@ -41,7 +41,9 @@
 | :--- | :--- | :--- |
 | **系统来源** | 直接基于上游开源 `OpenHarmony`（`Apache-2.0`）构建，用作早期启动验证与纯开源驱动研发基座。当前在 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 提供规格说明与校验工具，完整构建流水线与测试镜像将随社区迭代补齐。 | 由设备持有人在本人电脑上读取自有已解锁设备的只读固件分区（**BYOF**，本地自有固件），经 [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) 校验并叠加开源适配层本地合成。 |
 | **分发边界** | **100% 纯开源（`Apache-2.0`）**，仅基于公开源码构建，不含任何闭源组件。 | **社区零闭源固件托管**，仅分发开源工具链与声明式 `device.yaml` 机型清单。 |
-| **适用方向** | 纯开源系统启动验证、DRM/KMS 显示、开源 Mesa 图形驱动（`PanVK` / `Turnip`）及独立开源固件研发。 | 面向 `OpenHarmony / HarmonyOS` 真机移植，本地复用原厂固件以打通完整 GPU、VPU/NPU/ISP、通信基带与安卓方案（安卓容器方案原生融合路线）能力。 |
+| **适用方向** | 纯开源系统启动验证、DRM/KMS 显示、开源 Mesa 图形驱动（`PanVK` / `Turnip`）及独立开源固件研发。注：商用鸿蒙 HAP 与闭源 HMS Core 不可直接运行。 | 面向 `OpenHarmony / HarmonyOS` 真机移植，优先 `bind-mount` 不重压 `system.img` 轻侵入复用原厂固件（受解锁 BL 与 `OUCS 631008` / `DCM 12000012` 约束）。 |
+
+当以下 3 项客观判据满足至少 2 项（`>= 2/3`）时重仓切向纯开源 `ohos-oss`：（1）开源兼容层覆盖主流日常生态应用（能稳定运行核心日常应用）；（2）开源 `window_scene_board` 与系统应用套件具备社区可持续维护能力；（3）本地合成路线因上游限制不再可持续（或开源方案已全面追平消费级体验）。
 
 ---
 
@@ -62,9 +64,9 @@
 
 ---
 
-## 4. 19 仓拓扑图与归仓速查表
+## 4. `16+1` 活跃公开仓拓扑与归仓速查表
 
-结合 `PaeoniaOS`（`8` 核仓）、`PaeoniaOS-Devices`（`5` 座公开芯片仓）与 `@Hi-Jiajun` 维护的跨操作系统中立开源 `K/U/F` 及生态伴生仓（`6` 座公开仓），整个开源生态共同组成 **19 座公开仓**：
+当前活跃公开生态包含 **`16+1` 座已导出公开仓**（`8` 座 `PaeoniaOS` + `3` 座已导出 `PaeoniaOS-Devices` + `5` 座已导出 `Hi-Jiajun` + `1` 座伴生 `Hi-Jiajun/mt6639-wifi7-dijun`；另含 `2` 座海思 Charlotte Stage 1 实码仓 `hisilicon-charlotte-{bsp,kernel}`，GitHub 公开总览合计 **19 座公开仓**；原 `PaeoniaOS/uniodeck` 已转为私有维护）：
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 19 仓拓扑图" />
@@ -87,8 +89,8 @@
 | **调整芯片分组织治理规范或团队准入规则** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | 芯片移植分组织首页与团队分工机制 |
 | **适配玄戒 XRING O1 HAL、`recovery-platform` 或 `dijun`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 共享子系统、10 个宿主联测恢复绑定源文件（目录共 25 文件）与 `dijun` Day-0 `Enforcing=1` |
 | **修改 XRING O1 Linux 6.18 鸿蒙补丁栈或 `.ko`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | 内核补丁序列、USB/DP 叠加层与自定义 `.ko` |
-| **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | Stage 1 笔记本启动与 DRM/KMS 适配 |
-| **修改麒麟 Kirin 9000C 内核补丁、设备树或 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | Kirin 9000C 内核栈与 DTS/ACPI |
+| **推进海思麒麟 Kirin 9000C / 擎云 L420x PC BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | Stage 1 CPU/DRM 实时帧（`drm-query`/splash/软件桌面）、SSH/SCP 为主、`/dev/sdd7` 数据盘；原生桌面受阻于 `SA10`；已按许可排除 GPL-3.0 衍生 HDI VDI |
+| **维护麒麟 Kirin 9000C 内核基线与可选 `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | 原厂 UOS `5.10.97-arm64-desktop-full` 未改内核（空补丁序列）、配置片段与可选 `ion_compat.c`；`GPU/HVGR` 未开始 |
 | **开发跨 OS 中立 XRING O1 K 轨内核模块** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 驱动模块、同源找回模块与 KUnit / L1-L3 门禁 |
 | **开发跨 OS 中立 XRING O1 U 轨用户态驱动** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT`（`modem-gpl2/` 独立 `GPL-2.0-only`） | VPU、NPU、BattSecret、CDI 与 IPC 隔离 `modem-gpl2/` |
 | **开发零原厂固件 F 轨校验器（`F-1`..`F-3`）** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`、`vdsp-xrp`、`isp-overlay`（零原厂二进制） |
@@ -117,4 +119,6 @@ PaeoniaOS 为独立开源实现，谨向以下上游开源项目与社区探索�
 - **Linux Kernel 与 AOSP**（`GPL-2.0-only` / `Apache-2.0`）：提供内核子系统、DRM/KMS、`DMA-BUF`、ConfigFS 与标准 UAPI 定义。
 - **Mesa 3D（`PanVK` / `Turnip` / `Zink`）**（`MIT`）：提供开源 Vulkan / OpenGL 图形驱动栈支持。
 - **`libhybris`**（`Apache-2.0`）：提供跨 C 库运行态桥接 Bionic 硬件驱动的架构参考。
+- **`ljlVink/haucet`**（`GPL-3.0-only`，[`github.com/ljlVink/haucet`](https://github.com/ljlVink/haucet)）：独立外部可选只读拆包工具鸣谢（不内嵌、不二次分发、不重授权）。
+- **`Waydroid 1.6.3` / `Lepton` / `Redroid` 与 `hapsigner-rs`（`MIT`）**：阶段二纯开源安卓容器与签名工具链参考方向。
 - **`AnyHarmonyOS` 与 `AnyHarmonyOSNext`**：在非侵入式多阶段引导与兼容层方向上的早期社区实践与启发。

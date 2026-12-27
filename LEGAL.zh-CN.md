@@ -19,6 +19,7 @@
 ### 2. `Apache-2.0`、`GPL-2.0-only` 与多协议插件的边界隔离
 - **内核与用户态物理分仓（`Linux-syscall-note`）**：Linux 内核补丁、纯文本设备树/ACPI 源码（`.dts`/`.dtsi`/`.asl`）与自定义树外内核模块 C 源码独立存放于 `PaeoniaOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）并保留上游版权声明；用户态 `VDI`/`HDI`、`Sidecar` 与 `Hybris` 桥接严格经由标准 Linux 系统调用交互，独立存放于 `Apache-2.0` 仓库（`PaeoniaOS/core`、`PaeoniaOS/recovery` 与 `PaeoniaOS-Devices/<厂商>-<芯片>-bsp`）。
 - **可选多协议插件（`PaeoniaOS/plugin`）**：采用强著佐权或混合上游协议的可选插件（如 `GPL-2.0-or-later` 的 `plugins/cb1-hdr`）独立归口于 [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)。在**仓库与分发介质层**，顶层 `Apache-2.0` 脚手架与各插件子目录遵循 `GPLv2 Section 2` 单纯聚合原则，不与 `PaeoniaOS/core` 或 `*-bsp` 静态链接；在**运行时层**，将 `GPL-2.0-or-later` 动态库载入 `Apache-2.0` 宿主进程时，组合整体按 `GPL-3.0-or-later` 兼容条款运行（`Apache-2.0` 与 `GPL-3.0` 兼容），若需宿主进程严格保持纯 `Apache-2.0`，须通过独立进程（CLI 或 IPC）调用。
+- **外部可选只读 CLI 工具（`ljlVink/haucet`，`GPL-3.0-only`）**：[`ljlVink/haucet`](https://github.com/ljlVink/haucet) 仅作为独立、可选、用户自装的外部只读拆包工具（`online`/`unpack`/`partition-info`/`oeminfo`/`entropy`）。PaeoniaOS（`Apache-2.0`）绝不内嵌、链接、二次分发或重授权 `haucet` 二进制或源码。
 
 ### 3. 合法设备与安全完整性底线
 社区工作面向用户本人合法持有并解锁的设备。禁止提交商业应用商店鉴权伪造、云端激活锁绕过或提取 DRM 私钥的代码；生物识别与硬件密钥库执行 **`Fail-Closed`（失败即拒绝）** 语义。
