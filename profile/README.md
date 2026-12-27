@@ -41,7 +41,9 @@ To keep core porting and tooling code separate from device-specific maintenance,
 | :--- | :--- | :--- |
 | **System Source** | Built directly on upstream open-source `OpenHarmony` (`Apache-2.0`) as a base system for early bring-up and open driver development. Specification CLI lives in [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder); automated build recipes and CI preview builds are tracked on the roadmap. | Synthesized **locally on the user's computer** by combining read-only firmware partitions from the user's own unlocked device (**BYOF**, Bring Your Own Firmware) with PaeoniaOS open-source adaptation layers via [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder). |
 | **Distribution Policy** | **100% Open Source (`Apache-2.0`)**, built from public sources with zero proprietary binaries. | **Zero proprietary firmware hosted by PaeoniaOS**. Only open-source tooling and declarative `device.yaml` manifests are published. |
-| **Target Use Case** | Early boot bring-up, kernel verification, DRM/KMS display, open-source Mesa graphics (`PanVK` / `Turnip`), and open firmware/driver development. | Full hardware enablement for `OpenHarmony / HarmonyOS` ports reusing local device firmware (GPU bridge, VPU/NPU/ISP/RIL Sidecar, and Android Container native runtime integration). |
+| **Target Use Case** | Early boot bring-up, kernel verification, DRM/KMS display, open-source Mesa graphics (`PanVK` / `Turnip`), and open firmware/driver development. Note: commercial HarmonyOS HAPs and closed-source HMS Core cannot run directly. | Full hardware enablement for `OpenHarmony / HarmonyOS` ports reusing local device firmware (`bind-mount` preferred over repacking `system.img`; bounded by unlocked BL and `OUCS 631008` / `DCM 12000012`). |
+
+Major effort pivots to pure-OSS `ohos-oss` once at least 2 of 3 objective criteria are met (`>= 2/3`): (1) open-source compatibility layer covers mainstream daily-driver apps (can stably run core daily apps), (2) open-source `window_scene_board` and system application suite reach community-sustainable maintainability, and (3) local BYOF synthesis becomes unsustainable due to upstream constraints (or the open-source stack reaches parity with consumer-grade experience).
 
 ---
 
@@ -62,9 +64,9 @@ Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`
 
 ---
 
-## 4. 19-Repository Layout & PR Routing Quick Reference
+## 4. `16+1` Active Public Repositories & PR Routing Quick Reference
 
-Combining `PaeoniaOS` (`8` core repos), `PaeoniaOS-Devices` (`5` public silicon repos), and `@Hi-Jiajun`'s OS-neutral open-silicon `K/U/F` & companion track (`6` public repos), the complete open ecosystem spans **19 public repositories**:
+Combining **`16+1` active exported public repositories** (`8` `PaeoniaOS` + `3` exported `PaeoniaOS-Devices` + `5` exported `Hi-Jiajun` + `1` companion `Hi-Jiajun/mt6639-wifi7-dijun`, plus `2` HiSilicon Charlotte Stage 1 source repositories `hisilicon-charlotte-{bsp,kernel}` totaling **19 GitHub public repositories**; former `PaeoniaOS/uniodeck` transitioned to private maintenance):
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 19-Repository Architecture" />
@@ -87,8 +89,8 @@ Combining `PaeoniaOS` (`8` core repos), `PaeoniaOS-Devices` (`5` public silicon 
 | **Silicon org governance & team rules** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | Per-SoC team onboarding & repo conventions |
 | **XRING O1 HALs, `recovery-platform`, `dijun` profile** | [`PaeoniaOS-Devices/xiaomi-xring-o1-bsp`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp) | `Apache-2.0` | 12 shared HALs, 10 host-tested recovery bindings (25 files), `dijun` Day-0 `Enforcing=1` |
 | **XRING O1 Linux 6.18 OpenHarmony patches & `.ko`** | [`PaeoniaOS-Devices/xiaomi-xring-o1-kernel`](https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-kernel) | `GPL-2.0-only` | Kernel patch stacks, USB/DP overlays, custom `.ko` |
-| **Kirin 9000C / Qingyun L420x PC userspace BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | Stage 1 laptop/PC bring-up & DRM/KMS adaptation |
-| **Kirin 9000C kernel patches, DTS/ACPI, `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | Stage 1 kernel baseline for Kirin 9000C |
+| **Kirin 9000C / Qingyun L420x PC userspace BSP** | [`PaeoniaOS-Devices/hisilicon-charlotte-bsp`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-bsp) | `Apache-2.0` | Stage 1 CPU/DRM live frames (`drm-query`/splash/sw-desktop), SSH/SCP primary, `/dev/sdd7`; native OHOS desktop blocked at `SA10`; GPL-3.0 HDI VDI excluded |
+| **Kirin 9000C kernel baseline & optional `ION` `.ko`** | [`PaeoniaOS-Devices/hisilicon-charlotte-kernel`](https://github.com/PaeoniaOS-Devices/hisilicon-charlotte-kernel) | `GPL-2.0-only` | Unmodified stock UOS `5.10.97-arm64-desktop-full` (empty patch series), config fragment & optional `ion_compat.c`; `GPU/HVGR: Not started` |
 | **OS-neutral XRING O1 K-track kernel modules** | [`Hi-Jiajun/xiaomi-xring-o1-kernel-modules`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-kernel-modules) | `GPL-2.0-only` | 6.18 modules, sibling modules, KUnit & L1-L3 gates |
 | **OS-neutral XRING O1 U-track userspace drivers** | [`Hi-Jiajun/xiaomi-xring-o1-user-drivers`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-user-drivers) | `Apache-2.0` / `Apache-2.0 OR MIT` (`modem-gpl2/` `GPL-2.0-only`) | VPU, NPU, BattSecret, CDI & IPC-isolated `modem-gpl2/` |
 | **Zero-blob F-track firmware safety tools (`F-1`..`F-3`)** | [`Hi-Jiajun/xiaomi-xring-o1-firmware`](https://github.com/Hi-Jiajun/xiaomi-xring-o1-firmware) | `Apache-2.0 OR MIT` | `cirrus-csdsp`, `vdsp-xrp`, `isp-overlay` (zero OEM blobs) |
@@ -117,4 +119,6 @@ PaeoniaOS builds on and acknowledges the following open-source projects and comm
 - **Linux Kernel & AOSP** (`GPL-2.0-only` / `Apache-2.0`) — kernel subsystems, DRM/KMS, `DMA-BUF`, ConfigFS, and UAPI contracts.
 - **Mesa 3D (`PanVK` / `Turnip` / `Zink`)** (`MIT`) — open-source Vulkan and OpenGL graphics drivers.
 - **`libhybris`** (`Apache-2.0`) — foundational design inspiration for bridging Bionic libraries across C runtimes.
+- **`ljlVink/haucet`** (`GPL-3.0-only`, [`github.com/ljlVink/haucet`](https://github.com/ljlVink/haucet)) — external optional read-only unpacker tool (never bundled, redistributed, or relicensed by PaeoniaOS).
+- **`Waydroid 1.6.3` / `Lepton` / `Redroid` & `hapsigner-rs` (`MIT`)** — Phase-2 open-source container and signing references.
 - **`AnyHarmonyOS` & `AnyHarmonyOSNext`** — early community porting explorations in non-invasive multi-stage boot and compatibility layers.

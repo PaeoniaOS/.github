@@ -70,6 +70,29 @@ jobs:
               + r"\b(?:paid\s+rom|paid\s+download|paid\s+firmware)\b",
               re.I,
           )
+          _UNISU_SLUG = "Hi-Jiajun/" + "uni" + "su"
+          ARCHIVED_UNISU_URL_RE = re.compile(
+              r"(?:https?://(?:www\.)?|//)?(?:github\.com|raw\.githubusercontent\.com|api\.github\.com/repos|img\.shields\.io/[^\s\"'<>)]*)/" + re.escape(_UNISU_SLUG) + r"(?![A-Za-z0-9_-])|"
+              r"git@github\.com:" + re.escape(_UNISU_SLUG) + r"(?![A-Za-z0-9_-])|"
+              r"remains\s+`?" + re.escape(_UNISU_SLUG) + r"`?|"
+              r"保持\s+`?" + re.escape(_UNISU_SLUG) + r"`?",
+              re.I,
+          )
+          ARCHIVED_UNISU_SLUG_RE = re.compile(
+              r"(?<![A-Za-z0-9_-])" + re.escape(_UNISU_SLUG) + r"(?![A-Za-z0-9_-])",
+              re.I,
+          )
+          UNISU_HISTORICAL_FILES = (
+              "docs/community/changelog.md",
+              "docs/zh/community/changelog.md",
+              "CHANGELOG.md",
+              "CHANGELOG.zh-CN.md",
+              "NOTICE",
+          )
+          DEAD_SPONSOR_MD_RE = re.compile(
+              r"Hi-Jiajun/Hi-Jiajun/(?:(?:blob|raw|tree|blame)/)?[^\s\"'<>)]*" + r"SPONSOR(?:\.zh-CN)?\.md(?![A-Za-z0-9_-])",
+              re.I,
+          )
 
           errs = []
           for dp, dn, fn in os.walk("."):
@@ -107,6 +130,12 @@ jobs:
                           errs.append(f"legacy_github_io_docs_url:{rel}")
                       if PRIVATE_LEAK_RE.search(txt):
                           errs.append(f"private_domain_or_paid_rom_leak:{rel}")
+                      if ARCHIVED_UNISU_URL_RE.search(txt):
+                          errs.append(f"archived_unisu_url_regression:{rel}")
+                      elif rel not in UNISU_HISTORICAL_FILES and ARCHIVED_UNISU_SLUG_RE.search(txt):
+                          errs.append(f"archived_unisu_slug_regression:{rel}")
+                      if DEAD_SPONSOR_MD_RE.search(txt):
+                          errs.append(f"dead_sponsor_md_link:{rel}")
 
           def git_ok(*args):
               return (
