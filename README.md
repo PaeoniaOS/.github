@@ -1,28 +1,71 @@
 **English** | [简体中文](README.zh-CN.md)
 
-# PaeoniaOS/.github
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/paeonia-icon.svg" width="68" height="68" alt="PaeoniaOS Emblem" />
+</p>
 
-[![CI](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg)](https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-23644C)](LICENSE) [![Docs](https://img.shields.io/badge/Docs-paeoniaos.com-D62846)](https://paeoniaos.com/)
+<h1 align="center">PaeoniaOS/.github</h1>
 
-Organization profile, legal and device guidelines, brand assets, issue templates, and shared GitHub Actions workflows for `PaeoniaOS` and `PaeoniaOS-Devices`. PaeoniaOS is not a standalone OS distribution and hosts zero vendor firmware or commercial images; see [`LEGAL.md`](LEGAL.md).
+<p align="center">
+  Organization policies, brand assets, dual-theme architecture diagrams, and reusable CI gates for PaeoniaOS
+</p>
+
+<p align="center">
+  <a href="https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml"><img alt="CI" src="https://github.com/PaeoniaOS/.github/actions/workflows/hygiene-selfcheck.yml/badge.svg" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-23644C" /></a>
+  <a href="https://paeoniaos.com/"><img alt="Docs" src="https://img.shields.io/badge/Docs-paeoniaos.com-D62846" /></a>
+</p>
+
+<p align="center">
+  <a href="profile/README.md">Org Profile</a> |
+  <a href="LEGAL.md">Legal</a> |
+  <a href="DEVICE-GUIDELINES.md">Device Guidelines</a> |
+  <a href="CONTRIBUTING.md">Contributing</a> |
+  <a href="brand/BRAND.md">Brand Kit</a>
+</p>
+
+> [!NOTE]
+> PaeoniaOS is **not a standalone operating system** or distribution, and hosts zero vendor firmware or commercial images. See [`LEGAL.md`](LEGAL.md).
+
+## Dual-Organization Ecosystem
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/diagrams/ecosystem-map-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="brand/diagrams/ecosystem-map-light.svg" />
+    <img src="brand/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 22-Repository Dual-Organization Ecosystem" width="100%" />
+  </picture>
+</p>
 
 ## Contents
 
 | Path | Purpose |
 | :--- | :--- |
-| [`profile/README.md`](profile/README.md) ([中文](profile/README.zh-CN.md)) | GitHub organization frontpage for [`PaeoniaOS`](https://github.com/PaeoniaOS). |
-| [`LEGAL.md`](LEGAL.md) ([中文](LEGAL.zh-CN.md)) | Open-source compliance, license boundaries, and IP policy. |
-| [`DEVICE-GUIDELINES.md`](DEVICE-GUIDELINES.md) ([中文](DEVICE-GUIDELINES.zh-CN.md)) | Porting prerequisites, `Stage 0`..`Stage 4` criteria, and archival policy. |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md) ([中文](CONTRIBUTING.zh-CN.md)) | DCO 1.1 (`git commit -s`), SPDX headers, repo routing, and visibility fuse rules. |
-| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) ([中文](CODE_OF_CONDUCT.zh-CN.md)) & [`SECURITY.md`](SECURITY.md) ([中文](SECURITY.zh-CN.md)) | Conduct guidelines and vulnerability reporting. |
-| [`brand/BRAND.md`](brand/BRAND.md) ([中文](brand/BRAND.zh-CN.md)) & [`brand/`](brand/) | Flat vector SVG marks (`paeonia-icon.svg`, `logo.svg`, `paeonia-lockup-{light,dark}.svg`), PNG icons (`64`/`512`), and `ecosystem-map.svg`. |
-| [`.github/FUNDING.yml`](.github/FUNDING.yml), [`.github/CODEOWNERS`](.github/CODEOWNERS), [`.github/dependabot.yml`](.github/dependabot.yml) | Default sponsor link (`@Hi-Jiajun`), `* @Hi-Jiajun` default code owner routing (`team-core-maintainers` keeps `maintain` access; request review via `@` on demand), weekly Actions updates. |
-| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared visibility fuse, zero-blob, secret, and DCO 1.1 CI gate across both orgs. |
-| [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) & [`reusable-stale.yml`](.github/workflows/reusable-stale.yml) | Zero-checkout (`pull_request_target`, REST-only) PR triage/DCO hints and 60-day stale workflow (exempts `pinned`, `roadmap`, `device-intake`, `security`, `keep-open`). |
+| [`profile/README.md`](profile/README.md) ([简体中文](profile/README.zh-CN.md)) | Public organization frontpage for [`PaeoniaOS`](https://github.com/PaeoniaOS). |
+| [`LEGAL.md`](LEGAL.md) ([简体中文](LEGAL.zh-CN.md)) | Open-source compliance, license boundaries, and IP policy. |
+| [`DEVICE-GUIDELINES.md`](DEVICE-GUIDELINES.md) ([简体中文](DEVICE-GUIDELINES.zh-CN.md)) | Porting prerequisites, `Stage 0`..`Stage 4` verification criteria, and archival rules. |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) ([简体中文](CONTRIBUTING.zh-CN.md)) | DCO 1.1 sign-off, SPDX headers, repository routing, and visibility fuse rules. |
+| [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) & [`SECURITY.md`](SECURITY.md) | Community conduct guidelines and private vulnerability reporting. |
+| [`brand/BRAND.md`](brand/BRAND.md) & [`brand/diagrams/`](brand/diagrams/) | Flat vector marks, PNG icons, and 5 dual-theme SVG 1.1 architecture diagrams. |
+| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared visibility fuse, zero-blob, secret, and DCO 1.1 CI gate across both organizations. |
+| [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) & [`reusable-stale.yml`](.github/workflows/reusable-stale.yml) | Zero-checkout PR triage/DCO hints and 60-day stale lifecycle automation. |
 
-## Usage
+<details>
+<summary>Dual-theme SVG diagram catalog (<code>brand/diagrams/</code>)</summary>
 
-Call the shared gate from `.github/workflows/ci.yml` in any `PaeoniaOS` or `PaeoniaOS-Devices` repo (all 16 public dual-org repos run it with `incubation_mode: false`):
+| Diagram Set | Light &amp; Dark Files | Used Across |
+| :--- | :--- | :--- |
+| Ecosystem Map | `ecosystem-map-{light,dark}.svg` | `PaeoniaOS/.github`, `PaeoniaOS/PaeoniaOS`, `ohos-kernel-drivers`, `docs` |
+| `2+2` Porting &amp; Sync | `porting-2plus2-{light,dark}.svg` | `PaeoniaOS/PaeoniaOS`, `PaeoniaOS-Devices/.github`, `devices`, `docs` |
+| Core Runtime Stack | `core-runtime-stack-{light,dark}.svg` | `mesa-ohos`, `docs` (`core`, graphics &amp; Sidecar) |
+| Dual-Route Build Flow | `byof-build-flow-{light,dark}.svg` | `gki-sdk`, `docs` (`byof-workflow`, `ci-and-building`, `builder`) |
+| Recovery Architecture | `recovery-architecture-{light,dark}.svg` | `docs` (`recovery`, `recovery-and-plugins`) |
+
+</details>
+
+## Reusable CI Gate Usage
+
+Call the shared gate from `.github/workflows/ci.yml` in any `PaeoniaOS` or `PaeoniaOS-Devices` repository:
 
 ```yaml
 jobs:
@@ -30,13 +73,12 @@ jobs:
     uses: PaeoniaOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
 ```
 
-Sign commits locally with DCO 1.1 before opening a PR:
-
 ```bash
+# Sign commits with DCO 1.1 before opening a PR
 git commit -s -m "docs: update porting notes"
 ```
 
 ## Links & License
 
 - Entry hub & docs: [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS) | [`paeoniaos.com`](https://paeoniaos.com/) | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)
-- License: [MIT](LICENSE). Independent open-source project; not affiliated with any silicon or device vendor.
+- License: [MIT](LICENSE). Independent open-source project, unaffiliated with any silicon or device vendor.
