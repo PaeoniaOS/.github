@@ -49,3 +49,14 @@ Before opening a Pull Request, check these items locally:
    - Per-device proprietary vendor firmware quarantine (permanently private, never flip public) -> `PaeoniaOS-Devices/<brand>-<codename>-firmware` (no OSS redistribution license)
 
 > **Private Incubation Lightweight CI**: Private incubation repositories under `PaeoniaOS-Devices` may call `reusable-hygiene-gate.yml@main` with `incubation_mode: true`, which keeps hard blocks on private keys, private leaks, broken symlinks, and non-UTF-8 files while relaxing DCO, workstation paths, and draft binaries to non-blocking `::warning::` annotations. Before graduating to public visibility, every repository must undergo a zero-binary clean-history export and pass strict public mode (`incubation_mode: false`). Before starting a new cross-silicon shared module, file a quick [Shared Module Claim / RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml).
+
+---
+
+## 3. Public/Private Repository Suffixes & CI Visibility Fuse
+
+Across the three organizations (`PaeoniaOS`, `PaeoniaOS-Devices`, and `KiLiminal-Lab`), repository suffixes define visibility boundaries and are enforced automatically by CI:
+
+1. **Permanent-Private Suffixes (`-firmware`, `-dev`, `-private`)**: Repositories ending in `-firmware`, `-dev`, or `-private` must remain `Private` permanently and must never be flipped to `Public`. Pure open-source, zero-binary firmware parsing toolchains must use `*-fw-tools` instead of `-firmware`.
+2. **Private Incubation Standard Repos (`*-bsp`, `*-kernel`, `*-overlay`, `<vendor>-common`)**: Stay `Private` with `incubation_mode: true` during development (use Git branches and local `git worktree` rather than duplicating `-dev` repos). At Stage 3+, export only a sanitized zero-binary clean-history snapshot to `Public` with `incubation_mode: false`.
+3. **On-Demand `*-dev` Companion**: Open a permanently `Private` `*-dev` repository only after a standard-named repository is already `Public` and the team needs multi-developer pushes for non-public or unsanitized debugging work (every branch inside a `Public` repository is publicly visible on GitHub).
+4. **CI Visibility Fuse (`reusable-hygiene-gate.yml`)**: The first step (`Private-Only Visibility & Incubation Fuse`) fails fast (`exit 1`) whenever a `Public` repository matches `(-firmware|-dev|-private)$` (case-insensitive) or runs with `incubation_mode: true`. See [`PaeoniaOS-Devices/.github/TEAM-GOVERNANCE.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) for the full governance policy.

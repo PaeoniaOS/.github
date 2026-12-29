@@ -17,6 +17,75 @@ jobs:
     name: Zero-Blob, Secret & DCO 1.1 Gate
     runs-on: ubuntu-latest
     steps:
+      - name: Private-Only Visibility & Incubation Fuse
+        shell: python3 {0}
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          REPO_FULL_NAME: ${{ github.repository }}
+          REPO_PRIVATE: ${{ github.event.repository.private }}
+          INCUBATION_MODE: ${{ inputs.incubation_mode }}
+        run: |
+          import os
+          import re
+          import sys
+
+          PRIVATE_SUFFIX_RE = re.compile(r"(?:-firmware|-dev|-private)$", re.IGNORECASE)
+
+
+          def evaluate_visibility_fuse(
+              repo_name: str,
+              repo_full_name: str,
+              repo_private: str,
+              incubation_mode: str,
+          ) -> tuple[int, list[str]]:
+              full_name = (repo_full_name or "").strip()
+              name = (repo_name or "").strip()
+              if not name and "/" in full_name:
+                  name = full_name.rsplit("/", 1)[1]
+              repo_label = full_name or name or "<unknown-repo>"
+
+              is_private = (repo_private or "").strip().lower() == "true"
+              is_incubation = (incubation_mode or "false").strip().lower() == "true"
+
+              errors: list[str] = []
+              if not is_private:
+                  if PRIVATE_SUFFIX_RE.search(name):
+                      errors.append(
+                          f"::error::[VISIBILITY FUSE] {repo_label} carries a permanent-private suffix "
+                          "(-firmware/-dev/-private) but is PUBLIC! "
+                          "Switch repository visibility back to Private immediately."
+                      )
+                  if is_incubation:
+                      errors.append(
+                          f"::error::[VISIBILITY FUSE] {repo_label} has incubation_mode=true while PUBLIC! "
+                          "Public repositories must disable incubation_mode or remain Private."
+                      )
+
+              if errors:
+                  return 1, errors
+
+              visibility = "private" if is_private else "public"
+              inc_str = "true" if is_incubation else "false"
+              return 0, [
+                  f"VISIBILITY_FUSE_PASS (repo={repo_label}, visibility={visibility}, incubation_mode={inc_str})"
+              ]
+
+
+          def main() -> int:
+              rc, lines = evaluate_visibility_fuse(
+                  os.environ.get("REPO_NAME", ""),
+                  os.environ.get("REPO_FULL_NAME", ""),
+                  os.environ.get("REPO_PRIVATE", ""),
+                  os.environ.get("INCUBATION_MODE", "false"),
+              )
+              for line in lines:
+                  print(line)
+              return rc
+
+
+          if __name__ == "__main__":
+              sys.exit(main())
+
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
