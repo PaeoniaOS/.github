@@ -91,3 +91,186 @@ jobs:
           assert parsed["stale.yml"]["jobs"]["stale"]["uses"] == "./.github/workflows/reusable-stale.yml"
           print(f"GOVERNANCE_SELFCHECK_PASS (workflows={len(wfs)})")
           PY
+
+      - name: Test Private-Only Visibility & Incubation Fuse
+        run: |
+          python3 -B - <<'PY'
+          import json
+          import os
+          import pathlib
+          import shutil
+          import subprocess
+          import sys
+
+          root = pathlib.Path(".").resolve()
+          wf_path = root / ".github/workflows/reusable-hygiene-gate.yml"
+
+          def load_yaml(path: pathlib.Path):
+              try:
+                  import yaml
+                  return yaml.safe_load(path.read_text(encoding="utf-8"))
+              except ImportError:
+                  if shutil.which("ruby"):
+                      raw_json = subprocess.check_output(
+                          [
+                              "ruby",
+                              "-ryaml",
+                              "-rjson",
+                              "-e",
+                              "puts JSON.generate(YAML.load_file(ARGV[0], aliases: true))",
+                              str(path),
+                          ],
+                          text=True,
+                      )
+                      return json.loads(raw_json)
+                  raise
+
+          wf = load_yaml(wf_path)
+          steps = wf["jobs"]["hygiene-and-dco"]["steps"]
+          assert steps, "Expected steps in hygiene-and-dco"
+          fuse_step = steps[0]
+          assert fuse_step.get("name") == "Private-Only Visibility & Incubation Fuse", (
+              f"Visibility fuse must be first step, got {fuse_step.get('name')!r}"
+          )
+          assert fuse_step.get("shell") == "python3 {0}", "Visibility fuse must use python3 shell"
+
+          expr_open = "$" + "{{"
+          expr_close = "}}"
+
+          def gh_expr(inner: str) -> str:
+              return f"{expr_open} {inner} {expr_close}"
+
+          expected_env = {
+              "REPO_NAME": gh_expr("github.event.repository.name"),
+              "REPO_FULL_NAME": gh_expr("github.repository"),
+              "REPO_PRIVATE": gh_expr("github.event.repository.private"),
+              "INCUBATION_MODE": gh_expr("inputs.incubation_mode"),
+          }
+          assert fuse_step.get("env") == expected_env, f"Unexpected env mapping: {fuse_step.get('env')!r}"
+
+          fuse_script = fuse_step.get("run", "")
+          assert expr_open not in fuse_script, "Expressions must not be interpolated directly into run script"
+
+          base_env = {
+              k: v
+              for k, v in os.environ.items()
+              if k not in ("REPO_NAME", "REPO_FULL_NAME", "REPO_PRIVATE", "INCUBATION_MODE")
+          }
+
+          def run_case(repo_name: str, repo_full_name: str, repo_private: str, incubation_mode: str):
+              case_env = dict(base_env)
+              case_env.update(
+                  {
+                      "REPO_NAME": repo_name,
+                      "REPO_FULL_NAME": repo_full_name,
+                      "REPO_PRIVATE": repo_private,
+                      "INCUBATION_MODE": incubation_mode,
+                  }
+              )
+              return subprocess.run(
+                  [sys.executable, "-c", fuse_script],
+                  env=case_env,
+                  capture_output=True,
+                  text=True,
+              )
+
+          negative_cases = [
+              (
+                  "xiaomi-dijun-firmware",
+                  "PaeoniaOS-Devices/xiaomi-dijun-firmware",
+                  "false",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+              (
+                  "xiaomi-xring-o1-bsp-dev",
+                  "PaeoniaOS-Devices/xiaomi-xring-o1-bsp-dev",
+                  "false",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+              (
+                  "internal-staging-private",
+                  "PaeoniaOS-Devices/internal-staging-private",
+                  "false",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+              (
+                  "XIAOMI-DIJUN-FIRMWARE",
+                  "PaeoniaOS-Devices/XIAOMI-DIJUN-FIRMWARE",
+                  "false",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+              (
+                  "Xiaomi-Xring-O1-BSP-Dev",
+                  "PaeoniaOS-Devices/Xiaomi-Xring-O1-BSP-Dev",
+                  "false",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+              (
+                  "qualcomm-sm8850-bsp",
+                  "PaeoniaOS-Devices/qualcomm-sm8850-bsp",
+                  "false",
+                  "true",
+                  ["has incubation_mode=true while PUBLIC!"],
+              ),
+              (
+                  "xiaomi-dijun-firmware",
+                  "PaeoniaOS-Devices/xiaomi-dijun-firmware",
+                  "false",
+                  "true",
+                  [
+                      "carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!",
+                      "has incubation_mode=true while PUBLIC!",
+                  ],
+              ),
+              (
+                  "xiaomi-dijun-firmware",
+                  "PaeoniaOS-Devices/xiaomi-dijun-firmware",
+                  "",
+                  "false",
+                  ["carries a permanent-private suffix (-firmware/-dev/-private) but is PUBLIC!"],
+              ),
+          ]
+
+          for repo_name, repo_full_name, repo_private, incubation_mode, expected_snippets in negative_cases:
+              proc = run_case(repo_name, repo_full_name, repo_private, incubation_mode)
+              assert proc.returncode != 0, (
+                  f"Expected non-zero exit for ({repo_name}, private={repo_private}, inc={incubation_mode}), "
+                  f"got {proc.returncode}, stdout={proc.stdout!r}, stderr={proc.stderr!r}"
+              )
+              assert "::error::[VISIBILITY FUSE]" in proc.stdout, (
+                  f"Missing ::error::[VISIBILITY FUSE] annotation for {repo_name}: {proc.stdout!r}"
+              )
+              for snippet in expected_snippets:
+                  assert snippet in proc.stdout, (
+                      f"Missing expected message {snippet!r} for {repo_name}: {proc.stdout!r}"
+                  )
+
+          positive_cases = [
+              ("xiaomi-dijun-firmware", "PaeoniaOS-Devices/xiaomi-dijun-firmware", "true", "false"),
+              ("xiaomi-xring-o1-bsp-dev", "PaeoniaOS-Devices/xiaomi-xring-o1-bsp-dev", "true", "true"),
+              ("qualcomm-sm8850-bsp", "PaeoniaOS-Devices/qualcomm-sm8850-bsp", "true", "true"),
+              ("internal-staging-private", "PaeoniaOS-Devices/internal-staging-private", "true", "false"),
+              ("core", "PaeoniaOS/core", "false", "false"),
+              ("xiaomi-xring-o1-bsp", "PaeoniaOS-Devices/xiaomi-xring-o1-bsp", "false", "false"),
+              ("xiaomi-dijun-fw-tools", "PaeoniaOS-Devices/xiaomi-dijun-fw-tools", "false", "false"),
+              (".github", "PaeoniaOS/.github", "false", "false"),
+          ]
+
+          for repo_name, repo_full_name, repo_private, incubation_mode in positive_cases:
+              proc = run_case(repo_name, repo_full_name, repo_private, incubation_mode)
+              assert proc.returncode == 0, (
+                  f"Expected exit 0 for ({repo_name}, private={repo_private}, inc={incubation_mode}), "
+                  f"got {proc.returncode}, stdout={proc.stdout!r}, stderr={proc.stderr!r}"
+              )
+              assert "VISIBILITY_FUSE_PASS" in proc.stdout, (
+                  f"Missing pass summary for {repo_name}: {proc.stdout!r}"
+              )
+
+          total = len(negative_cases) + len(positive_cases)
+          print(f"VISIBILITY_FUSE_SELFCHECK_PASS (negative={len(negative_cases)}, positive={len(positive_cases)}, total={total})")
+          PY

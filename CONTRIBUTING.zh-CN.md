@@ -49,3 +49,14 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
    - 每台具体机型标配闭源厂商固件隔离仓（永久私有，严禁翻公）-> `PaeoniaOS-Devices/<品牌>-<代号>-firmware`（无开源再分发许可）
 
 > **私有孵化期轻量 CI 说明**：`PaeoniaOS-Devices` 下的私有孵化仓可在调用 `reusable-hygiene-gate.yml@main` 时显式开启 `incubation_mode: true`，继续硬拦截明文私钥、私域敏感词、断链软链与非 UTF-8 文件，同时将 DCO、宿主机路径、图片目录与草稿期非私钥二进制降级为 `::warning::` 非阻断提示；正式毕业公开前必须经零二进制干净历史脱敏导出并通过严格公开模式（`incubation_mode: false`）。开发跨芯片公共模块前，建议先提交极简 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml)。
+
+---
+
+## 3. 公私仓库后缀命名与 CI 防误公开保险丝
+
+在现有三组织（`PaeoniaOS`、`PaeoniaOS-Devices`、`KiLiminal-Lab`）内，仓库后缀直接标识公私边界，并由通用 CI 保险丝自动硬锁校验：
+
+1. **永久私有后缀（`-firmware`、`-dev`、`-private`）**：凡以 `-firmware`、`-dev` 或 `-private` 结尾的仓库均永久保持 `Private`，严禁翻公。如需公开纯开源零二进制固件解析工具链，统一使用 `*-fw-tools` 命名，不得占用 `-firmware` 后缀。
+2. **孵化期标准名私仓（`*-bsp`、`*-kernel`、`*-overlay`、`<厂商>-common`）**：研发期保持 `Private` + `incubation_mode: true`，直接通过 Git 分支与本地 `git worktree` 并行开发，不重复建立 `-dev` 仓；成熟达 Stage 3 后仅将洗净的零历史包袱快照导出至 `Public` 并关闭 `incubation_mode`。
+3. **按需开启 `*-dev`（永久 `Private`）**：仅在标准名仓库已对外 `Public`、且团队确需多人远程推送不可公开的未脱敏或逆向调试代码时按需开启（因 GitHub 同一 `Public` 仓库下所有分支均全网可见）。
+4. **CI 防误公开保险丝（`reusable-hygiene-gate.yml`）**：首步 `Private-Only Visibility & Incubation Fuse` 会自动校验仓库可见性，一旦 `Public` 仓命中 `(-firmware|-dev|-private)$`（大小写不敏感）或仍开启 `incubation_mode: true`，立即报错并 `exit 1` 阻断。详见 [`PaeoniaOS-Devices/.github/TEAM-GOVERNANCE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md)。
