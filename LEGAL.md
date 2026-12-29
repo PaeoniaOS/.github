@@ -8,8 +8,6 @@
 > 1. **Non-Affiliation**: PaeoniaOS is **not** affiliated with, endorsed by, sponsored by, or authorized by Huawei Technologies Co., Ltd., HiSilicon, the OpenAtom Foundation, Xiaomi Corporation, Qualcomm Incorporated, MediaTek Inc., Arm Limited, or any device manufacturer. Names such as `OpenHarmony`, `HarmonyOS`, `HiSilicon`, `Kirin`, `Qingyun`, `Xiaomi`, `HyperOS`, `XRING`, `Snapdragon`, `Dimensity`, and `Arm` are trademarks of their respective owners and are used solely for hardware compatibility identification.
 > 2. **Zero Proprietary Binary Hosting**: PaeoniaOS and PaeoniaOS-Devices Git repositories contain only open-source code, build recipes, and documentation. No proprietary system images, closed-source libraries, firmware blobs, trusted applications, or commercial packages are stored or redistributed.
 
----
-
 ## Core Compliance Principles
 
 ### 1. Zero Proprietary Binary Hosting (Git Repositories vs GitHub Releases)
@@ -32,14 +30,12 @@ Official `PaeoniaOS` and `PaeoniaOS-Devices` branches do not embed kernel root f
 
 ### 6. Mandatory DCO 1.1 & Automated Hygiene Checks
 Every non-merge commit across `PaeoniaOS` and `PaeoniaOS-Devices` must carry `Signed-off-by: Name <user@domain.tld>` under **Developer Certificate of Origin (DCO 1.1)** (`git commit -s`) and pass automated zero-blob, secret, and DCO checks before merge:
-- **Coverage**: All `13` public dual-org repositories call `reusable-hygiene-gate.yml`.
+- **Coverage**: All `16` public dual-org repositories (`11` in `PaeoniaOS`, `5` in `PaeoniaOS-Devices`) call `reusable-hygiene-gate.yml`.
 - **Commit-range rules**:
   - `pull_request`: every non-merge commit in `base..head` (fallback `origin/<base>..HEAD`).
   - `push`: every non-merge commit in valid `before..HEAD`.
   - No valid `push` base or `workflow_dispatch`: latest non-merge commit (`git rev-list --no-merges -n 1 HEAD`).
 - **Trailer format**: strict dotted-domain `Signed-off-by: Name <user@domain.tld>`.
-
----
 
 ## Intellectual Property & Trademark Inquiries
 
