@@ -31,9 +31,9 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="brand/diagrams/ecosystem-map-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="brand/diagrams/ecosystem-map-light.svg" />
-    <img src="brand/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="brand/diagrams/ecosystem-map-zh-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="brand/diagrams/ecosystem-map-zh-light.svg" />
+    <img src="brand/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" width="100%" />
   </picture>
 </p>
 
@@ -46,20 +46,20 @@
 | [`DEVICE-GUIDELINES.zh-CN.md`](DEVICE-GUIDELINES.zh-CN.md)（[English](DEVICE-GUIDELINES.md)） | 移植前提、`Stage 0`..`Stage 4` 验收判据与停更归档规则。 |
 | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | DCO 1.1 签名、SPDX 头、归仓路由与可见性保险丝说明。 |
 | [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md) 与 [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md) | 行为准则与安全漏洞私密披露通道。 |
-| [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md) 与 [`brand/diagrams/`](brand/diagrams/) | 纯平牡丹徽标、PNG 图标及 5 套明暗双主题 SVG 1.1 架构图。 |
+| [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md) 与 [`brand/diagrams/`](brand/diagrams/) | 纯平牡丹徽标、PNG 图标及 5 套中英文明暗双主题 SVG 1.1 架构图（共 20 张）。 |
 | [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | 双组织复用的可见性保险丝、零二进制、防私钥与 DCO 1.1 门禁。 |
 | [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) 与 [`reusable-stale.yml`](.github/workflows/reusable-stale.yml) | 零检出 PR 分类/DCO 指引与 60 天陈旧议题清理工作流。 |
 
 <details>
 <summary>明暗双主题 SVG 架构图清单（<code>brand/diagrams/</code>）</summary>
 
-| 图组 | 明暗文件 | 主要复用位置 |
+| 图组 | 英文版 / 中文版明暗文件 | 主要复用位置 |
 | :--- | :--- | :--- |
-| 生态全景图 | `ecosystem-map-{light,dark}.svg` | `PaeoniaOS/.github`、`PaeoniaOS/PaeoniaOS`、`ohos-kernel-drivers`、`docs` |
-| `2+2` 移植与同步流 | `porting-2plus2-{light,dark}.svg` | `PaeoniaOS/PaeoniaOS`、`PaeoniaOS-Devices/.github`、`devices`、`docs` |
-| 核心运行时栈 | `core-runtime-stack-{light,dark}.svg` | `mesa-ohos`、`docs`（`core`、图形与 Sidecar） |
-| 双轨构建流水线 | `byof-build-flow-{light,dark}.svg` | `gki-sdk`、`docs`（`byof-workflow`、`ci-and-building`、`builder`） |
-| 图形恢复架构 | `recovery-architecture-{light,dark}.svg` | `docs`（`recovery`、`recovery-and-plugins`） |
+| 生态全景图 | `ecosystem-map-{light,dark}.svg` / `ecosystem-map-zh-{light,dark}.svg` | `PaeoniaOS/.github`、`PaeoniaOS/PaeoniaOS`、`ohos-kernel-drivers`、`docs` |
+| `2+2` 移植与同步流 | `porting-2plus2-{light,dark}.svg` / `porting-2plus2-zh-{light,dark}.svg` | `PaeoniaOS/PaeoniaOS`、`PaeoniaOS-Devices/.github`、`devices`、`docs` |
+| 核心运行时栈 | `core-runtime-stack-{light,dark}.svg` / `core-runtime-stack-zh-{light,dark}.svg` | `mesa-ohos`、`docs`（`core`、图形与 Sidecar） |
+| 双轨构建流水线 | `byof-build-flow-{light,dark}.svg` / `byof-build-flow-zh-{light,dark}.svg` | `gki-sdk`、`docs`（`byof-workflow`、`ci-and-building`、`builder`） |
+| 图形恢复架构 | `recovery-architecture-{light,dark}.svg` / `recovery-architecture-zh-{light,dark}.svg` | `docs`（`recovery`、`recovery-and-plugins`） |
 
 </details>
 
