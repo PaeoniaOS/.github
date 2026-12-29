@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PaeoniaOS/PaeoniaOS"><strong>Flagship Hub (PaeoniaOS)</strong></a> |
   <a href="https://paeoniaos.com/">Documentation</a> |
   <a href="https://github.com/PaeoniaOS/devices">Supported Devices</a> |
   <a href="https://github.com/PaeoniaOS-Devices">PaeoniaOS-Devices</a> |
@@ -30,8 +31,8 @@
 
 To keep core porting and tooling code separate from device-specific maintenance, repositories are split across two GitHub organizations:
 
-1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Porting Core & Tooling — 8 Repositories)**: Cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, device registry, optional multi-license plugin collection, documentation portal, and community policies.
-2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) (Silicon & Device Porting)**: Per-silicon userspace hardware adaptation (`<vendor>-<soc>-bsp`, `Apache-2.0`) and pure-source kernel/DeviceTree (`<vendor>-<soc>-kernel`, `GPL-2.0-only`) repositories managed by dedicated silicon teams. Multiple devices sharing one SoC share a single `bsp` (using `profiles/<vendor>/<codename>/`) and a single `kernel` repository on `main`.
+1. **[`PaeoniaOS`](https://github.com/PaeoniaOS) (Porting Core & Tooling — 11 Public Repositories)**: Flagship manifest hub ([`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS)), cross-silicon runtime, graphical recovery engine, declarative build tooling, GKI kernel verification SDK, cross-silicon OHOS kernel & Mesa 3D shared driver pools, device registry, optional multi-license plugin collection, documentation portal, and community policies.
+2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices) (Silicon & Device Porting — 9 SoCs / 13 Confirmed Devices)**: Standard `2+2` architecture pairing shared per-silicon repositories (`<vendor>-<soc>-bsp`, `Apache-2.0`; `<vendor>-<soc>-kernel`, `GPL-2.0-only`) with per-device repositories (`<brand>-<codename>-overlay`, `<brand>-<codename>-firmware`), plus the shared `qualcomm-common` userspace pool, managed by dedicated silicon teams.
 
 ---
 
@@ -51,25 +52,28 @@ Major effort pivots to pure-OSS `ohos-oss` once at least 2 of 3 objective criter
 
 | Repository | License | Role |
 | :--- | :--- | :--- |
+| [**`PaeoniaOS/PaeoniaOS`**](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` | **Flagship Hub, Manifest Bootstrapper & Star Entry** — One-command `./paeonia` workspace CLI, declarative `components.toml` / `devices.toml` / `default.xml`, hardware status matrix, and Discussions. |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | Organization frontpage, compliance policy, porting guidelines, brand assets, templates, and shared CI. |
 | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | Bilingual VitePress documentation portal, porting guide, and architecture docs. |
 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | Cross-platform core runtime, graphics bridges, and common system components. |
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | Declarative device schema, validator, BYOF synthesis planner, and `fs-tools`. |
 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | Pure-Python GKI 6.x kernel ABI, KMI, KCFI, BTF, and DeviceTree verification toolkit. |
-| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | Supported device registry and declarative device manifests. |
-| [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | Optional standalone feature plugins with per-plugin license isolation. |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | Cross-silicon graphical recovery engine, `HDC Sideload`, `Fastbootd`, and boot control core. |
+| [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | Cross-silicon OpenHarmony/HarmonyOS kernel drivers & Kconfig fragments (`accesstokenid`, `ashmem`, `ion-compat`). |
+| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | Cross-silicon Mesa 3D OpenHarmony WSI, Vulkan ICD templates, and `Turnip`/`Freedreno`/`PowerVR`/`PanVK`/`Venus` recipes. |
+| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | Supported device registry, declarative device manifests, and active `PORTING-MATRIX.md` (9 SoCs / 13 Devices). |
+| [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | Optional standalone feature plugins with per-plugin license isolation. |
 
 Silicon-specific hardware adaptation (`*-bsp`) and kernel/DeviceTree (`*-kernel`) repositories live in **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)**, with device status indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices). To propose a new silicon family or device port, review [`DEVICE-GUIDELINES.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.md) and open a **New Device Intake** issue in [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues).
 
 ---
 
-## 4. `16+1` Active Public Repositories & PR Routing Quick Reference
+## 4. `22` Active Public Repositories & PR Routing Quick Reference
 
-Combining **`16+1` active exported public repositories** (`8` `PaeoniaOS` + `3` exported `PaeoniaOS-Devices` + `5` exported `Hi-Jiajun` + `1` companion `Hi-Jiajun/mt6639-wifi7-dijun`, plus `2` HiSilicon Charlotte Stage 1 source repositories `hisilicon-charlotte-{bsp,kernel}` totaling **19 GitHub public repositories**; former `PaeoniaOS/uniodeck` transitioned to private maintenance):
+Across the public ecosystem there are **`22` active public repositories** (`11` `PaeoniaOS` + `5` `PaeoniaOS-Devices` + `6` `Hi-Jiajun` open-silicon K/U/F and companion repositories), with additional incubating silicon/device workspaces organized under `PaeoniaOS-Devices` in `2+2` layout:
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 19-Repository Architecture" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS Public Repository Architecture" />
 </p>
 
 <p align="center">
@@ -78,12 +82,15 @@ Combining **`16+1` active exported public repositories** (`8` `PaeoniaOS` + `3` 
 
 | What You Want to Do | Target Public Repository | License | Primary Focus |
 | :--- | :--- | :--- | :--- |
+| **Star the project, sync workspaces (`./paeonia` / `repo`), or join Discussions** | [**`PaeoniaOS/PaeoniaOS`**](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` | **Flagship Hub**, `manifests/{components,devices}.toml`, `default.xml`, one-page porting checklist |
 | **Org policies, shared CI, or brand assets** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | Frontpage, compliance rules, reusable gates |
 | **Bilingual docs, guides, diagrams, or `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 32 EN/ZH topic pairs, [Changelog](https://paeoniaos.com/community/changelog), [Roadmap](https://paeoniaos.com/community/roadmap) |
 | **Cross-silicon PID1, Sidecar, GPU bridge, Container** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup`, `sidecar-runtime`, `hybris-bridge`, `device-parts` |
 | **`paeonia-builder` CLI, schema, `fs-tools`, `hotbind`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | Device validation, Approach A/B planning, unified 16-worker EROFS |
 | **Pure-Python GKI 6.x ABI/KMI/KCFI/BTF/DTBO checks** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 standalone verification CLI tools |
-| **Register a supported device (`device.yaml`)** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` board manifests |
+| **Cross-silicon OHOS kernel drivers & Kconfig pools** | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | `accesstokenid/`, `ashmem/`, `ion-compat/`, multi-LTS `configs/` |
+| **Cross-silicon Mesa 3D WSI & open GPU recipes** | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | `wsi-ohos/`, `Turnip`/`Freedreno`/`PowerVR`/`PanVK`/`Venus`, `icd/` |
+| **Register a supported device (`device.yaml`)** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<vendor>/<codename>/` board manifests & `PORTING-MATRIX.md` |
 | **Chipset-agnostic graphical recovery (`20` modules)** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI, `rec_charger`, `rec_boot_ctrl`, `Fastbootd`, `HDC` |
 | **Optional copyleft / mixed-license plugins** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Multi-license | Mere-aggregation plugins (such as `cb1-hdr`) |
 | **Silicon org governance & team rules** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | Per-SoC team onboarding & repo conventions |
@@ -104,7 +111,7 @@ See the dedicated [Open-Silicon K/U/F Tracks](https://paeoniaos.com/architecture
 
 ## 5. Community Channels
 
-- **GitHub Discussions**: [`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions)
+- **Flagship Hub & GitHub Discussions**: [`PaeoniaOS/PaeoniaOS/discussions`](https://github.com/PaeoniaOS/PaeoniaOS/discussions) (Org-wide: [`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions))
 - **QQ Group**: `913205784`
 - **Brand Assets**: [`brand/BRAND.md`](https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.md) (Wordmark set in HarmonyOS Sans, Huawei Free Commercial License; zero `.ttf` files redistributed)
 - **Sponsorship**: [Voluntary personal tip to maintainer `@Hi-Jiajun` (`KiLiminal`)](https://github.com/Hi-Jiajun/Hi-Jiajun) (under the profile README sponsorship dropdown; non-org personal account)

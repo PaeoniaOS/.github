@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/PaeoniaOS/PaeoniaOS"><strong>旗舰总仓 (PaeoniaOS)</strong></a> |
   <a href="https://paeoniaos.com/zh/">文档站点</a> |
   <a href="https://github.com/PaeoniaOS/devices">支持机型索引</a> |
   <a href="https://github.com/PaeoniaOS-Devices">设备移植分组织</a> |
@@ -30,8 +31,8 @@
 
 为将跨平台核心适配代码与具体机型维护分离，社区采用 **双组织结构**：
 
-1. **[`PaeoniaOS`](https://github.com/PaeoniaOS)（核心适配与工具链组织，8 个仓库）**：承载跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、机型总索引、可选多协议插件集、双语文档站与社区规范。
-2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)（芯片与设备移植组织）**：承载具体芯片平台的用户态硬件适配仓（`<厂商>-<芯片>-bsp`，`Apache-2.0`）与纯源码内核/设备树仓（`<厂商>-<芯片>-kernel`，`GPL-2.0-only`），按芯片族独立授权维护团队。同款芯片下的多台设备共享同一份 `bsp`（通过 `profiles/<厂商>/<代号>/` 隔离板级配置）与同一份 `kernel` 仓库，在单一 `main` 分支演进。
+1. **[`PaeoniaOS`](https://github.com/PaeoniaOS)（核心适配与工具链组织，11 座公开仓库）**：承载旗舰主仓（[`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS)）、跨芯片通用运行态、跨芯片图形恢复核心、构建与校验工具、GKI 内核校验工具箱、跨芯片 OHOS 内核与 Mesa 3D 公共驱动池、机型总索引、可选多协议插件集、双语文档站与社区规范。
+2. **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)（芯片与设备移植组织，9 大芯片系 / 13 台确认在研机型）**：采用标准 `2+2` 架构，将芯片共享仓（`<厂商>-<芯片>-bsp`、`Apache-2.0` 与 `<厂商>-<芯片>-kernel`、`GPL-2.0-only`）与单机配对仓（`<品牌>-<代号>-overlay`、永久私有 `<品牌>-<代号>-firmware`）彻底解耦，并配跨代高通共享池 `qualcomm-common`，由对应芯片团队独立维护。
 
 ---
 
@@ -51,25 +52,28 @@
 
 | 仓库 | 许可证 | 核心职责 |
 | :--- | :--- | :--- |
+| [**`PaeoniaOS/PaeoniaOS`**](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` | **项目旗舰总仓 / 一键清单引导与 Star 主入口** — 零依赖 `./paeonia` 引导器、声明式清单（`components.toml` / `devices.toml` / `default.xml`）、真机工程状态表与总仓讨论区。 |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | 组织主页、开源合规准则、设备移植指南、品牌规范与跨组织 CI。 |
 | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 中英双语文档站点源码、移植指南与架构说明。 |
 | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | 跨芯片通用核心运行态、图形桥接与系统基础组件。 |
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | 声明式机型 Schema、校验器、本地 BYOF 规划器与 `fs-tools`。 |
 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 纯 Python GKI 6.x 内核 ABI/KMI/KCFI/BTF/DTB 离线校验工具箱。 |
-| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | 支持机型登记索引与声明式机型档案清单。 |
-| [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | 按子目录独立授权与编译的可选扩展插件集合。 |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | 跨芯片通用图形恢复核心引擎、`HDC Sideload`、`Fastbootd` 与启动控制核心。 |
+| [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | 跨芯片 OHOS 通用内核驱动与多版本 Kconfig 片段（`accesstokenid`、`ashmem`、`ion-compat`）。 |
+| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | 跨芯片 Mesa 3D OpenHarmony WSI、Vulkan ICD 模板与 `Turnip`/`Freedreno`/`PowerVR`/`PanVK`/`Venus` 配方。 |
+| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | 支持机型登记索引、声明式机型档案清单与全员在研花名册（9 大芯片系 / 13 台机型）。 |
+| [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | 按子目录独立授权与编译的可选扩展插件集合。 |
 
 各具体芯片平台的硬件适配仓（`*-bsp`）与内核/设备树仓（`*-kernel`）托管于 **[`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)**，已登记机型的状态清单见 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)。如需接入新芯片族或新机型，请阅读 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md) 并在 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues) 提交 **New Device Intake** Issue。
 
 ---
 
-## 4. `16+1` 活跃公开仓拓扑与归仓速查表
+## 4. `22` 座活跃公开仓拓扑与归仓速查表
 
-当前活跃公开生态包含 **`16+1` 座已导出公开仓**（`8` 座 `PaeoniaOS` + `3` 座已导出 `PaeoniaOS-Devices` + `5` 座已导出 `Hi-Jiajun` + `1` 座伴生 `Hi-Jiajun/mt6639-wifi7-dijun`；另含 `2` 座海思 Charlotte Stage 1 实码仓 `hisilicon-charlotte-{bsp,kernel}`，GitHub 公开总览合计 **19 座公开仓**；原 `PaeoniaOS/uniodeck` 已转为私有维护）：
+当前活跃公开生态包含 **`22` 座公开仓**（`11` 座 `PaeoniaOS` + `5` 座 `PaeoniaOS-Devices` + `6` 座 `Hi-Jiajun` 开源 K/U/F 与伴生公开仓），其余多款在研芯片与机型工作区按 `2+2` 体系托管于 `PaeoniaOS-Devices` 私有孵化：
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 19 仓拓扑图" />
+  <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/ecosystem-map.svg" width="960" alt="PaeoniaOS 公开仓拓扑图" />
 </p>
 
 <p align="center">
@@ -78,12 +82,15 @@
 
 | 你想做什么（贡献或查阅场景） | 该提 PR 的目标仓库 | 开源协议 | 主要目录与职责边界 |
 | :--- | :--- | :--- | :--- |
+| **Star 关注项目、一键拉齐工作区（`./paeonia` / `repo`）或参与讨论** | [**`PaeoniaOS/PaeoniaOS`**](https://github.com/PaeoniaOS/PaeoniaOS) | `Apache-2.0` | **项目旗舰总仓**、`manifests/{components,devices}.toml`、`default.xml` 与一页纸开荒清单 |
 | **修改组织主页、合规准则、可复用 CI 或品牌资产** | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | 组织介绍、开源合规、跨仓 CI 与品牌规范 |
 | **完善双语官方文档、架构图或 `llms.txt`** | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 32 组双语专题、[版本日志](https://paeoniaos.com/zh/community/changelog)、[公开路线图](https://paeoniaos.com/zh/community/roadmap) |
 | **演进跨芯片 PID1、Sidecar、GPU 跳板或容器** | [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) | `Apache-2.0` | `early-bringup`、`sidecar-runtime`、`hybris-bridge`、`device-parts` |
 | **更新 `paeonia-builder` CLI、Schema 或 `fs-tools`** | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | 设备校验、方式 A/B 规划、统一 EROFS 与 `hotbind` |
 | **增强纯 Python GKI 6.x ABI/KMI/KCFI/BTF 校验** | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 9 个零外部依赖离线命令行工具 |
-| **登记新支持机型声明式清单（`device.yaml`）** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/` 机型档案总索引 |
+| **共建跨芯片 OHOS 通用内核驱动与 Kconfig 池** | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | `accesstokenid/`、`ashmem/`、`ion-compat/` 与多版本 `configs/` |
+| **共建跨芯片 Mesa 3D WSI 与开源 GPU 驱动配方** | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | `wsi-ohos/`、`Turnip`/`Freedreno`/`PowerVR`/`PanVK`/`Venus`、`icd/` |
+| **登记新支持机型声明式清单（`device.yaml`）** | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | `devices/<厂商>/<代号>/` 机型档案总索引与 `PORTING-MATRIX.zh-CN.md` |
 | **改进跨芯片图形恢复核心（`20` 模块）** | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` + `MIT` | LVGL v9.2 UI、`rec_charger`、`rec_boot_ctrl`、`Fastbootd`、`HDC` |
 | **提交可选强著佐权或混合协议扩展插件** | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 多协议独立授权 | 单纯聚合扩展插件（如 `cb1-hdr`） |
 | **调整芯片分组织治理规范或团队准入规则** | [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github) | `MIT` | 芯片移植分组织首页与团队分工机制 |
@@ -104,7 +111,7 @@
 
 ## 5. 社区交流渠道
 
-- **GitHub Discussions**：[`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions)
+- **旗舰总仓与 GitHub Discussions**：[`PaeoniaOS/PaeoniaOS/discussions`](https://github.com/PaeoniaOS/PaeoniaOS/discussions)（组织级讨论区：[`PaeoniaOS/.github/discussions`](https://github.com/PaeoniaOS/.github/discussions)）
 - **QQ 群**：`913205784`
 - **官方品牌资产**：[`brand/BRAND.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.zh-CN.md)（字标署名：`Wordmark set in HarmonyOS Sans (Huawei Free Commercial License)`，仓内零 `.ttf` 字体原文件）
 - **赞助支持**：[向维护者 `@Hi-Jiajun`（`KiLiminal`）个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun)（见个人主页 README 赞赏折叠栏，非组织公账）
