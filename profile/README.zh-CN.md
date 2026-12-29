@@ -29,13 +29,15 @@
 > [!NOTE]
 > PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统。本社区提供跨芯片硬件适配层（BSP）、主线与 GKI 内核工具、图形恢复环境（PaeoniaOS Recovery）以及多芯片工作区清单，不托管厂商闭源固件或商业镜像；构建支持 **路线 A（纯开源）**（`OpenHarmony` + `Mesa 3D`）与 **路线 B（本地 BYOF）**（基于本人已解锁设备本地只读分区合成）。详见 [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md)。
 
-## 双组织 22 座活跃公开仓生态全景
+## 双组织 16 座公开仓与 6 座个人伴生仓生态全景
+
+公开表面明确区分 **双组织 16 座公开仓**（`PaeoniaOS` `11` 座 + `PaeoniaOS-Devices` `5` 座）与维护者个人账号下的 **6 座伴生仓**（`Hi-Jiajun` 维护的 `xiaomi-xring-o1-{kernel-modules,user-drivers,firmware}`、`xiaomi-dijun-devicetree`、`OmniSU`、`mt6639-wifi7-dijun`）。其中 `PaeoniaOS/ohos-kernel-drivers` 与 `PaeoniaOS/mesa-ohos` 当前状态为 **RFC 与目录骨架（源码待合入）**。
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/ecosystem-map-zh-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/ecosystem-map-zh-light.svg" />
-    <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" width="100%" />
+    <img src="https://raw.githubusercontent.com/PaeoniaOS/.github/main/brand/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织生态全景图" width="100%" />
   </picture>
 </p>
 
@@ -48,8 +50,8 @@
 | [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) | `Apache-2.0` | `device.yaml` Schema、路线 A/B BYOF 规划器、EROFS 工具与 `MS_BIND` 热挂载调试工具。 |
 | [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) | `MIT` | 纯 Python 离线 GKI 6.x ABI、KMI、KCFI、BTF 与 DTBO 校验工具。 |
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | 跨芯片图形恢复环境（PaeoniaOS Recovery），内置 LVGL、Fastbootd 与 HDC Sideload。 |
-| [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | 跨芯片 OHOS 通用内核驱动（`accesstokenid`、`ashmem`、`ion-compat`）与 LTS Kconfig。 |
-| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与开源 GPU 驱动配方。 |
+| [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | **RFC 与目录骨架（源码待合入）**：规划承载跨芯片 OHOS 通用内核驱动与 LTS Kconfig。 |
+| [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | **RFC 与目录骨架（源码待合入）**：规划承载 OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与开源 GPU 配方。 |
 | [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | 机型档案索引与全员在研矩阵，覆盖 9 芯片平台与 13 台机型。 |
 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 按插件独立 | 按插件目录独立隔离的可选扩展插件（不与核心层静态链接）。 |
 | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 双语 VitePress 文档站源码，托管于 [`paeoniaos.com/zh/`](https://paeoniaos.com/zh/)。 |
@@ -58,9 +60,15 @@
 > [!TIP]
 > 各芯片平台与机型仓库位于 [`PaeoniaOS-Devices`](https://github.com/PaeoniaOS-Devices)，采用 `2+2` 分层（`<厂商>-<芯片>-{bsp,kernel}` + `<品牌>-<代号>-{overlay,firmware}` 及 `qualcomm-common`），目前 `xiaomi-xring-o1-{bsp,kernel}` 与 `hisilicon-charlotte-{bsp,kernel}` 已公开。芯片级开源驱动轨见 [文档站 K/U/F 专题](https://paeoniaos.com/zh/architecture/open-silicon-tracks)。
 
+## 参考资料与致谢
+
+- 核心上游平台：[OpenHarmony 官网](https://www.openharmony.cn/)（[GitCode](https://gitcode.com/openharmony)）、[Linux 内核](https://www.kernel.org/)（[文档](https://docs.kernel.org/)）、[AOSP](https://source.android.com/) 与 [Android GKI](https://source.android.com/docs/core/architecture/kernel/generic-kernel-image)
+- 图形栈、界面与规范：[Mesa 3D](https://www.mesa3d.org/)、[LVGL](https://github.com/lvgl/lvgl)、[`libhybris`](https://github.com/libhybris/libhybris)、[SPDX 协议清单](https://spdx.org/licenses/) 与 [DCO 1.1](https://developercertificate.org/)
+- 完整 52 条上游参考资料目录：[paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
+
 ## 社区与规范
 
 - **讨论与交流**：[`PaeoniaOS/PaeoniaOS/discussions`](https://github.com/PaeoniaOS/PaeoniaOS/discussions) | QQ 群 `913205784`
 - **新机型接入 / 公共模块认领**：先看 [`DEVICE-GUIDELINES.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/DEVICE-GUIDELINES.zh-CN.md)，再到 [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github/issues/new/choose) 提 Issue
 - **贡献与合规**：[`CONTRIBUTING.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/CONTRIBUTING.zh-CN.md)（DCO 1.1 `git commit -s`）| [`LEGAL.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/LEGAL.zh-CN.md) | [`brand/BRAND.zh-CN.md`](https://github.com/PaeoniaOS/.github/blob/main/brand/BRAND.zh-CN.md)
-- **致谢与支持**：[上游项目致谢](https://paeoniaos.com/zh/community/acknowledgements) | [向 `@Hi-Jiajun` 个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun)（非组织公账）
+- **致谢与支持**：[上游项目致谢](https://paeoniaos.com/zh/community/acknowledgements#acknowledgements) | [向 `@Hi-Jiajun` 个人自愿赞赏](https://github.com/Hi-Jiajun/Hi-Jiajun)（非组织公账）

@@ -33,7 +33,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/diagrams/ecosystem-map-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="brand/diagrams/ecosystem-map-light.svg" />
-    <img src="brand/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS 22-Repository Dual-Organization Ecosystem" width="100%" />
+    <img src="brand/diagrams/ecosystem-map-light.svg" alt="PaeoniaOS Dual-Organization Ecosystem" width="100%" />
   </picture>
 </p>
 
@@ -77,6 +77,11 @@ jobs:
 # Sign commits with DCO 1.1 before opening a PR
 git commit -s -m "docs: update porting notes"
 ```
+
+## References & Credits
+
+- Compliance & contribution standards: [SPDX License List](https://spdx.org/licenses/), [`Linux-syscall-note`](https://spdx.org/licenses/Linux-syscall-note.html), and [DCO 1.1](https://developercertificate.org/)
+- Upstream projects & full 52-link reference catalog: [OpenHarmony](https://www.openharmony.cn/), [Linux Kernel](https://www.kernel.org/), and [paeoniaos.com/community/references](https://paeoniaos.com/community/references)
 
 ## Links & License
 

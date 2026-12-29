@@ -175,6 +175,100 @@ jobs:
               r"Hi-Jiajun/Hi-Jiajun/(?:(?:blob|raw|tree|blame)/)?[^\s\"'<>)]*" + r"SPONSOR(?:\.zh-CN)?\.md(?![A-Za-z0-9_-])",
               re.I,
           )
+          DOC_EXTS = (".md", ".mdx", ".txt", ".html", ".vue")
+          _RESTRICTED_PRIVATE_REPO = "paeonia-" + "store"
+          RESTRICTED_PRIVATE_MENTION_RE = re.compile(
+              r"(?<![A-Za-z0-9_-])" + re.escape(_RESTRICTED_PRIVATE_REPO) + r"(?![A-Za-z0-9_-])",
+              re.I,
+          )
+          PRIVATE_REPO_URL_IN_DOCS_RE = re.compile(
+              r"https?://(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)/"
+              r"(?:PaeoniaOS|PaeoniaOS-Devices)/"
+              r"(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private)|"
+              + re.escape(_RESTRICTED_PRIVATE_REPO)
+              + r")(?![A-Za-z0-9._-])",
+              re.I,
+          )
+          MD_FENCE_RE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
+          MD_TABLE_SEP_RE = re.compile(
+              r"^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+\|?[ \t]*$"
+          )
+
+          def _unescaped_pipe_positions(line: str) -> list[int]:
+              pos: list[int] = []
+              idx = 0
+              n = len(line)
+              while idx < n:
+                  if line[idx] == "|":
+                      bs = 0
+                      k = idx - 1
+                      while k >= 0 and line[k] == "\\":
+                          bs += 1
+                          k -= 1
+                      if bs % 2 == 0:
+                          pos.append(idx)
+                  idx += 1
+              return pos
+
+          def _count_md_table_cols(line: str) -> int:
+              s = line.strip()
+              pipes = _unescaped_pipe_positions(s)
+              if not pipes:
+                  return 0
+              start = 1 if pipes[0] == 0 else 0
+              end = len(pipes) - 1 if pipes[-1] == len(s) - 1 and len(pipes) > start else len(pipes)
+              inner = pipes[start:end]
+              return len(inner) + 1
+
+          def check_markdown_table_columns(rel_path: str, content: str) -> list[str]:
+              issues: list[str] = []
+              lines = content.splitlines()
+              in_fence = False
+              fence_char = ""
+              fence_len = 0
+              i = 0
+              total = len(lines)
+              while i < total:
+                  ln = lines[i]
+                  fm = MD_FENCE_RE.match(ln)
+                  if fm:
+                      token = fm.group(1)
+                      if not in_fence:
+                          in_fence = True
+                          fence_char = token[0]
+                          fence_len = len(token)
+                      elif token[0] == fence_char and len(token) >= fence_len and ln.strip() == token:
+                          in_fence = False
+                      i += 1
+                      continue
+                  if in_fence:
+                      i += 1
+                      continue
+                  if i + 1 < total and MD_TABLE_SEP_RE.match(lines[i + 1]) and _unescaped_pipe_positions(ln):
+                      expected = _count_md_table_cols(lines[i + 1])
+                      header_cols = _count_md_table_cols(ln)
+                      if header_cols != expected:
+                          issues.append(
+                              f"md_table_col_collapse:{rel_path}:{i + 1}:expected={expected},got={header_cols}"
+                          )
+                      j = i + 2
+                      while j < total:
+                          row = lines[j]
+                          if not row.strip() or MD_FENCE_RE.match(row):
+                              break
+                          if not _unescaped_pipe_positions(row):
+                              break
+                          got = _count_md_table_cols(row)
+                          if got != expected:
+                              issues.append(
+                                  f"md_table_col_collapse:{rel_path}:{j + 1}:expected={expected},got={got}"
+                              )
+                          j += 1
+                      i = j
+                      continue
+                  i += 1
+              return issues
+
           INCUBATION_BLOB_HINT = (
               "proprietary firmware belongs in the paired *-firmware private repo, "
               "and graduating to public requires a zero-binary clean-history export"
@@ -252,6 +346,19 @@ jobs:
                           add_soft_or_hard(f"archived_unisu_slug_regression:{rel}")
                       if DEAD_SPONSOR_MD_RE.search(txt):
                           add_soft_or_hard(f"dead_sponsor_md_link:{rel}")
+                      if RESTRICTED_PRIVATE_MENTION_RE.search(txt):
+                          errs.append(f"restricted_private_repo_leak:{rel}")
+                      if low.endswith(DOC_EXTS) and PRIVATE_REPO_URL_IN_DOCS_RE.search(txt):
+                          add_soft_or_hard(
+                              f"private_repo_url_in_docs:{rel}",
+                              "downgrade clickable private GitHub URL to inline code before public graduation",
+                          )
+                      if low.endswith(".md"):
+                          for tbl_issue in check_markdown_table_columns(rel, txt):
+                              add_soft_or_hard(
+                                  tbl_issue,
+                                  "escape literal pipe as \\| inside Markdown table cells",
+                              )
 
           def git_ok(*args):
               return (
