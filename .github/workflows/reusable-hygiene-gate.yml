@@ -1,3 +1,5 @@
+# CI Scope — Verifies: permanent-private visibility & incubation fuse, zero forbidden binary blobs, zero private keys/personal paths, canonical public doc URLs, Markdown table column balance, and DCO 1.1 sign-off.
+# CI Scope — Does NOT verify: code compilation, unit tests, external URL reachability, or hardware/firmware functionality (each consumer repo defines its own build/test jobs).
 name: Reusable Hygiene & DCO Gate
 
 on:

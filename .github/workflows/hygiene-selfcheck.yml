@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable hygiene & DCO 1.1 gate, CODEOWNERS, dependabot/workflow YAML schemas, PR assistant JS syntax & zero-code-execution rule, and 16-case visibility fuse unit tests.
+# CI Scope — Does NOT verify: downstream repository callers, GitHub org ACLs, or SVG visual layout rendering.
 name: Organization Hygiene Self-Check
 
 on:

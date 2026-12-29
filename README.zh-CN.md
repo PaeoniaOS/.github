@@ -78,6 +78,8 @@ jobs:
 git commit -s -m "docs: update porting notes"
 ```
 
+> **CI 校验边界**：`hygiene-selfcheck.yml` 校验 `CODEOWNERS`、工作流与 Dependabot YAML 语法、PR 助手 JS 语法、16 项可见性保险丝单测与复用卫生/DCO 1.1 门禁；**不**校验下游各仓编译、组织权限配置或 SVG 渲染效果。
+
 ## 参考资料与致谢
 
 - 合规与提交标准：[SPDX 协议清单](https://spdx.org/licenses/)、[`Linux-syscall-note`](https://spdx.org/licenses/Linux-syscall-note.html) 与 [DCO 1.1](https://developercertificate.org/)
