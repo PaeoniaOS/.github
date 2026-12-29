@@ -27,13 +27,13 @@
 > [!NOTE]
 > PaeoniaOS **并非独立操作系统**或发行版，不开发新操作系统，公开仓库不托管厂商闭源固件或商业镜像，详见 [`LEGAL.zh-CN.md`](LEGAL.zh-CN.md)。
 
-## 双组织 22 座活跃公开仓生态全景
+## 双组织 16 座公开仓与 6 座个人伴生仓生态全景
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="brand/diagrams/ecosystem-map-zh-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="brand/diagrams/ecosystem-map-zh-light.svg" />
-    <img src="brand/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织 22 仓生态全景图" width="100%" />
+    <img src="brand/diagrams/ecosystem-map-zh-light.svg" alt="PaeoniaOS 双组织生态全景图" width="100%" />
   </picture>
 </p>
 
@@ -77,6 +77,11 @@ jobs:
 # 提 PR 前本地使用 DCO 1.1 签名
 git commit -s -m "docs: update porting notes"
 ```
+
+## 参考资料与致谢
+
+- 合规与提交标准：[SPDX 协议清单](https://spdx.org/licenses/)、[`Linux-syscall-note`](https://spdx.org/licenses/Linux-syscall-note.html) 与 [DCO 1.1](https://developercertificate.org/)
+- 上游项目与完整 52 条参考资料目录：[OpenHarmony 官网](https://www.openharmony.cn/)、[Linux 内核](https://www.kernel.org/) 与 [paeoniaos.com/zh/community/references](https://paeoniaos.com/zh/community/references)
 
 ## 相关链接与协议
 
