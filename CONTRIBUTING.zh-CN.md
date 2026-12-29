@@ -34,11 +34,18 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
 5. **脚本可移植性**：避免写死本机路径，妥善引用变量并使用受控临时目录（`mktemp -d` / Python `tempfile`）。
 6. **双组织归仓路由（避免跨仓复制）**：
    - 跨芯片通用 C/C++/ArkTS 核心运行态 -> [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core)（`Apache-2.0`）
+   - 跨芯片 OHOS 通用内核驱动与配置片段（`accesstokenid`、`ashmem`、`ion-compat`）-> [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers)（`GPL-2.0-only`）
+   - 跨芯片 Mesa OpenHarmony WSI 与开源 GPU 驱动配方（`wsi-ohos`、`turnip`、`panvk`、`venus`）-> [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos)（`MIT`）
    - 跨芯片通用图形恢复核心引擎 -> [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery)（`Apache-2.0`）
    - 纯 Python 内核 ELF/DTB/KMI/BTF 离线校验工具 -> [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk)（`MIT`）
-   - 构建 CLI、Schema、`fs-tools` 与热调夹具 -> [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`）
-   - 机型登记档案（`devices/<厂商>/<代号>/device.yaml`）-> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)（`Apache-2.0`）
+   - 构建 CLI、Schema、`fs-tools`、热调夹具与内置 OHOS 通用构建/启动补丁 -> [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder)（`Apache-2.0`）
+   - 机型登记档案（`devices/<厂商>/<代号>/device.yaml`）与全员在研花名册（`PORTING-MATRIX.zh-CN.md`）-> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)（`Apache-2.0`）
    - 可选独立扩展插件（`plugins/<id>/`）-> [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin)（按各插件独立 `LICENSE`）
    - 中英双语 VitePress 文档站与架构说明 -> [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)（`CC-BY-4.0`）
+   - 跨代高通通用用户态共享仓（`qrtr-glink`、`audio-spf`、`fastrpc`、`wcn-connectivity`）-> [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common)（`Apache-2.0`，私有孵化）
    - 特定芯片用户态硬件适配与板级配置 `profiles/<厂商>/<代号>/` -> `PaeoniaOS-Devices/<厂商>-<芯片>-bsp`（`Apache-2.0`）
    - 纯文本 `.dts`/`.dtsi`/`.asl`、内核补丁与树外内核模块 C 源码 -> `PaeoniaOS-Devices/<厂商>-<芯片>-kernel`（`GPL-2.0-only`）
+   - 每台具体机型标配板级覆盖仓 -> `PaeoniaOS-Devices/<品牌>-<代号>-overlay`（`Apache-2.0`）
+   - 每台具体机型标配闭源厂商固件隔离仓（永久私有，严禁翻公）-> `PaeoniaOS-Devices/<品牌>-<代号>-firmware`（无开源再分发许可）
+
+> **私有孵化期轻量 CI 说明**：`PaeoniaOS-Devices` 下的私有孵化仓可在调用 `reusable-hygiene-gate.yml@main` 时显式开启 `incubation_mode: true`，继续硬拦截明文私钥、私域敏感词、断链软链与非 UTF-8 文件，同时将 DCO、宿主机路径、图片目录与草稿期非私钥二进制降级为 `::warning::` 非阻断提示；正式毕业公开前必须经零二进制干净历史脱敏导出并通过严格公开模式（`incubation_mode: false`）。开发跨芯片公共模块前，建议先提交极简 [跨芯片公共模块认领防撞卡](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml)。

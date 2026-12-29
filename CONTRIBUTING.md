@@ -34,11 +34,18 @@ Before opening a Pull Request, check these items locally:
 5. **Portable Shell & Python Scripts**: Quote variables properly, avoid hardcoded workstation paths, and use controlled temporary directories (`mktemp -d` / Python `tempfile`).
 6. **Dual-Org Repository Routing (Zero Duplication)**:
    - Cross-silicon C/C++/ArkTS runtime code -> [`PaeoniaOS/core`](https://github.com/PaeoniaOS/core) (`Apache-2.0`)
+   - Cross-silicon OHOS kernel drivers & configs (`accesstokenid`, `ashmem`, `ion-compat`) -> [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) (`GPL-2.0-only`)
+   - Cross-silicon Mesa OpenHarmony WSI & GPU driver recipes (`wsi-ohos`, `turnip`, `panvk`, `venus`) -> [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) (`MIT`)
    - Cross-silicon graphical recovery engine -> [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) (`Apache-2.0`)
    - Pure-Python kernel ELF/DTB/KMI/BTF analysis tools -> [`PaeoniaOS/gki-sdk`](https://github.com/PaeoniaOS/gki-sdk) (`MIT`)
-   - Build CLI, JSON Schema, `fs-tools`, and `hotbind` harness -> [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`)
-   - Device manifest (`devices/<vendor>/<codename>/device.yaml`) -> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`Apache-2.0`)
+   - Build CLI, JSON Schema, `fs-tools`, `hotbind` harness, and generic OHOS build/init patches -> [`PaeoniaOS/builder`](https://github.com/PaeoniaOS/builder) (`Apache-2.0`)
+   - Device manifest (`devices/<vendor>/<codename>/device.yaml`) & full porting matrix (`PORTING-MATRIX.md`) -> [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (`Apache-2.0`)
    - Optional standalone feature plugins (`plugins/<id>/`) -> [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) (per-plugin `LICENSE`)
    - Bilingual VitePress documentation portal -> [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) (`CC-BY-4.0`)
+   - Cross-generation Qualcomm shared userspace adaptation (`qrtr-glink`, `audio-spf`, `fastrpc`, `wcn-connectivity`) -> [`PaeoniaOS-Devices/qualcomm-common`](https://github.com/PaeoniaOS-Devices/qualcomm-common) (`Apache-2.0`, private incubation)
    - SoC-specific userland hardware adaptation & `profiles/<vendor>/<codename>/` -> `PaeoniaOS-Devices/<vendor>-<soc>-bsp` (`Apache-2.0`)
    - Pure-text `.dts`/`.dtsi`/`.asl`, kernel patches, and out-of-tree kernel module C sources -> `PaeoniaOS-Devices/<vendor>-<soc>-kernel` (`GPL-2.0-only`)
+   - Per-device board overlay (standard paired repo per concrete device) -> `PaeoniaOS-Devices/<brand>-<codename>-overlay` (`Apache-2.0`)
+   - Per-device proprietary vendor firmware quarantine (permanently private, never flip public) -> `PaeoniaOS-Devices/<brand>-<codename>-firmware` (no OSS redistribution license)
+
+> **Private Incubation Lightweight CI**: Private incubation repositories under `PaeoniaOS-Devices` may call `reusable-hygiene-gate.yml@main` with `incubation_mode: true`, which keeps hard blocks on private keys, private leaks, broken symlinks, and non-UTF-8 files while relaxing DCO, workstation paths, and draft binaries to non-blocking `::warning::` annotations. Before graduating to public visibility, every repository must undergo a zero-binary clean-history export and pass strict public mode (`incubation_mode: false`). Before starting a new cross-silicon shared module, file a quick [Shared Module Claim / RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml).

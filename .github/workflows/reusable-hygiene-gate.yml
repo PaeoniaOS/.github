@@ -2,6 +2,12 @@ name: Reusable Hygiene & DCO Gate
 
 on:
   workflow_call:
+    inputs:
+      incubation_mode:
+        description: "Relax non-secret hygiene checks to warnings during private incubation"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -24,21 +30,28 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
+          INCUBATION_MODE: ${{ inputs.incubation_mode }}
         run: |
           import os
           import re
           import subprocess
           import sys
 
-          FORBIDDEN_EXTS = (
+          incubation_mode = os.environ.get("INCUBATION_MODE", "false").strip().lower() == "true"
+
+          SECRET_KEY_EXTS = (".key", ".pem", ".der", ".p12")
+          NON_SECRET_FORBIDDEN_EXTS = (
               ".so", ".ko", ".img", ".erofs", ".hap", ".apk",
               ".ta", ".bin", ".fw", ".dtb", ".dtbo", ".aml",
-              ".o", ".a", ".pyc", ".key", ".pem", ".der", ".p12",
+              ".o", ".a", ".pyc",
               ".ttf", ".otf", ".sdf",
               ".zip", ".tar", ".gz", ".xz", ".zst", ".7z", ".rar",
           )
           IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico")
           ALLOWED_IMAGE_PREFIXES = ("docs/", "brand/", "assets/")
+          PRIV_KEY_BYTES_RE = re.compile(
+              rb"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----"
+          )
           PATTERNS = [
               (
                   "host_home",
@@ -93,8 +106,20 @@ jobs:
               r"Hi-Jiajun/Hi-Jiajun/(?:(?:blob|raw|tree|blame)/)?[^\s\"'<>)]*" + r"SPONSOR(?:\.zh-CN)?\.md(?![A-Za-z0-9_-])",
               re.I,
           )
+          INCUBATION_BLOB_HINT = (
+              "proprietary firmware belongs in the paired *-firmware private repo, "
+              "and graduating to public requires a zero-binary clean-history export"
+          )
 
           errs = []
+          warns = []
+
+          def add_soft_or_hard(code: str, hint: str = "") -> None:
+              if incubation_mode:
+                  warns.append(f"{code} ({hint})" if hint else code)
+              else:
+                  errs.append(code)
+
           for dp, dn, fn in os.walk("."):
               dn[:] = [d for d in dn if d not in (".git", "node_modules", "dist", "build", "__pycache__")]
               for name in fn:
@@ -105,17 +130,30 @@ jobs:
                           errs.append(f"broken_symlink:{rel}")
                       continue
                   low = name.lower()
-                  if low.endswith(FORBIDDEN_EXTS):
+                  if low.endswith(SECRET_KEY_EXTS):
                       errs.append(f"forbidden_ext:{rel}")
+                      continue
+                  if low.endswith(NON_SECRET_FORBIDDEN_EXTS):
+                      raw_ext = open(fp, "rb").read()
+                      if PRIV_KEY_BYTES_RE.search(raw_ext):
+                          errs.append(f"priv_key:{rel}")
+                      else:
+                          add_soft_or_hard(f"forbidden_ext:{rel}", INCUBATION_BLOB_HINT)
                       continue
                   if low.endswith(IMAGE_EXTS):
                       if rel.startswith(ALLOWED_IMAGE_PREFIXES):
                           continue
-                      errs.append(f"disallowed_image_location:{rel}")
+                      add_soft_or_hard(
+                          f"disallowed_image_location:{rel}",
+                          "move documentation images under docs/, brand/, or assets/ before public release",
+                      )
                       continue
                   raw = open(fp, "rb").read()
                   if b"\x00" in raw:
-                      errs.append(f"nul_binary:{rel}")
+                      if PRIV_KEY_BYTES_RE.search(raw):
+                          errs.append(f"priv_key:{rel}")
+                      else:
+                          add_soft_or_hard(f"nul_binary:{rel}", INCUBATION_BLOB_HINT)
                       continue
                   try:
                       txt = raw.decode("utf-8")
@@ -124,18 +162,27 @@ jobs:
                       continue
                   for label, rx in PATTERNS:
                       if rx.search(txt):
-                          errs.append(f"{label}:{rel}")
+                          if label == "priv_key":
+                              errs.append(f"{label}:{rel}")
+                          else:
+                              add_soft_or_hard(
+                                  f"{label}:{rel}",
+                                  "sanitize personal workstation home paths before public graduation",
+                              )
                   if rel not in SELF_GATE_FILES:
                       if LEGACY_DOCS_RE.search(txt):
-                          errs.append(f"legacy_github_io_docs_url:{rel}")
+                          add_soft_or_hard(
+                              f"legacy_github_io_docs_url:{rel}",
+                              "use https://paeoniaos.com/ links before public graduation",
+                          )
                       if PRIVATE_LEAK_RE.search(txt):
                           errs.append(f"private_domain_or_paid_rom_leak:{rel}")
                       if ARCHIVED_UNISU_URL_RE.search(txt):
-                          errs.append(f"archived_unisu_url_regression:{rel}")
+                          add_soft_or_hard(f"archived_unisu_url_regression:{rel}")
                       elif rel not in UNISU_HISTORICAL_FILES and ARCHIVED_UNISU_SLUG_RE.search(txt):
-                          errs.append(f"archived_unisu_slug_regression:{rel}")
+                          add_soft_or_hard(f"archived_unisu_slug_regression:{rel}")
                       if DEAD_SPONSOR_MD_RE.search(txt):
-                          errs.append(f"dead_sponsor_md_link:{rel}")
+                          add_soft_or_hard(f"dead_sponsor_md_link:{rel}")
 
           def git_ok(*args):
               return (
@@ -200,10 +247,21 @@ jobs:
           for rev in revs:
               msg = subprocess.check_output(["git", "show", "-s", "--format=%B", rev], text=True)
               if not DCO_RE.search(msg):
-                  errs.append(f"missing_dco:{rev[:12]}")
+                  add_soft_or_hard(
+                      f"missing_dco:{rev[:12]}",
+                      "sign commits with git commit -s before public graduation",
+                  )
+
+          for w in warns[:40]:
+              print(f"::warning::[incubation_mode] {w}")
+          if len(warns) > 40:
+              print(f"::warning::[incubation_mode] ... and {len(warns) - 40} more warnings")
 
           if errs:
               for e in errs[:40]:
                   print("FAIL:", e, file=sys.stderr)
               sys.exit(1)
-          print(f"HYGIENE_AND_DCO_PASS (checked_commits={len(revs)})")
+          if incubation_mode:
+              print(f"HYGIENE_AND_DCO_PASS (mode=incubation, warnings={len(warns)}, checked_commits={len(revs)})")
+          else:
+              print(f"HYGIENE_AND_DCO_PASS (checked_commits={len(revs)})")

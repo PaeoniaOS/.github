@@ -1,0 +1,42 @@
+name: "Shared Module Claim / RFC (跨芯片公共模块认领防撞卡)"
+description: "Lightweight claim card for cross-silicon shared modules to prevent duplicate work across teams (跨芯片公共模块极简认领防撞卡)"
+title: "[Shared Module] <Module Name> -> <target-repo>"
+labels: ["shared-module", "rfc"]
+body:
+  - type: textarea
+    id: module_and_problem
+    attributes:
+      label: "Module Name & Problem Solved / 模块名称与解决痛点"
+      placeholder: "e.g., OHOS accesstokenid kernel patch backport for Linux 6.6/6.12; avoids duplicating patches across SM8550/SM8850/XRING O1."
+    validations:
+      required: true
+  - type: input
+    id: target_socs
+    attributes:
+      label: "Target Silicon Scope / 拟复用芯片范围"
+      placeholder: "e.g., SM8250 / SM8550 / SM8850 / XRING O1 / Kirin 9000C / MT6855"
+    validations:
+      required: true
+  - type: dropdown
+    id: target_repo
+    attributes:
+      label: "Target Shared Repository / 目标公共仓库"
+      options:
+        - "PaeoniaOS/ohos-kernel-drivers (GPL-2.0-only)"
+        - "PaeoniaOS/mesa-ohos (MIT)"
+        - "PaeoniaOS/builder (Apache-2.0)"
+        - "PaeoniaOS/core (Apache-2.0)"
+        - "PaeoniaOS-Devices/qualcomm-common (Apache-2.0, private incubation)"
+    validations:
+      required: true
+  - type: dropdown
+    id: license_spdx
+    attributes:
+      label: "Open-Source License (SPDX) / 开源许可证"
+      options:
+        - "Apache-2.0"
+        - "GPL-2.0-only"
+        - "MIT"
+        - "Dual / Other (specify in description above)"
+    validations:
+      required: true
