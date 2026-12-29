@@ -45,6 +45,19 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
 
 Before writing a new cross-silicon shared module, file a [Shared Module RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml).
 
+## Documentation & Cross-Repo Sync on Push / PR
+
+Pushing code or opening a PR that adds or changes features, CLI behavior, stage status, device/BSP/kernel releases, or milestones is not considered complete until linked documentation is updated:
+
+1. **In-repo bilingual READMEs**: Any change to public interfaces, CLI subcommands/flags, directory layout, or build/verification commands must update both `README.md` and `README.zh-CN.md` in the same repository.
+2. **Cross-repo milestone & status sync**: Cross-repo milestones, new capabilities, or device stage promotions must synchronously update:
+   - [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs): bilingual device/guide pages and `docs/public/llms.txt`.
+   - [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS): `manifests/devices.toml` and bilingual `README*.md`.
+   - [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices): `PORTING-MATRIX.md` and `PORTING-MATRIX.zh-CN.md` (plus `device.yaml` where applicable).
+   - Organization `profile/README*.md` ([`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) / [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)) and sibling public repository cross-links.
+   - Keep private repositories (`*-overlay`, `*-firmware`, `*-dev`, `qualcomm-common`) as inline code only; never insert clickable GitHub URLs that return 404 to public readers.
+3. **`Draft` PR discipline**: Keep a PR in `Draft` status until local self-testing and required documentation updates are complete.
+
 ## Repository Suffixes & Visibility Fuse
 
 - **Permanent private (`-firmware`, `-dev`, `-private`)**: Never flipped public. Open-source zero-binary firmware tools must use `*-fw-tools`.

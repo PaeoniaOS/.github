@@ -45,6 +45,19 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
 
 动手写新的跨芯片公共模块前，先开一个 [公共模块认领 RFC](https://github.com/PaeoniaOS/.github/issues/new?template=shared_module_rfc.yml)。
 
+## 提交与 PR 联动更新文档规范
+
+凡推送代码或发起 PR（尤其是新增或变更功能、CLI、阶段状态、设备/BSP/内核仓发布或里程碑推进），未完成关联文档同步前不宣告完整收口：
+
+1. **本仓双语 README 同步**：修改公开接口、CLI 子命令/参数、目录结构或构建校验命令时，必须在同一仓库同步更新 `README.md` 与 `README.zh-CN.md`。
+2. **跨仓文档与清单联动**：跨仓里程碑推进、设备阶段变化或新能力合入时，必须联动更新：
+   - [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs)：官网双语机型页、指引页与 `docs/public/llms.txt`。
+   - [`PaeoniaOS/PaeoniaOS`](https://github.com/PaeoniaOS/PaeoniaOS)：旗舰清单 `manifests/devices.toml` 与双语 `README*.md`。
+   - [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices)：移植矩阵 `PORTING-MATRIX.md`、`PORTING-MATRIX.zh-CN.md`（及对应 `device.yaml`）。
+   - 组织主页 `profile/README*.md`（[`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) / [`PaeoniaOS-Devices/.github`](https://github.com/PaeoniaOS-Devices/.github)）与兄弟公开仓互链。
+   - 私有仓库（`*-overlay`、`*-firmware`、`*-dev`、`qualcomm-common`）一律使用行内代码标注，严禁写入导致公开读者 404 的可点击外链。
+3. **`Draft` PR 纪律**：未完成本地自测或尚未同步关联文档前，PR 必须保持 `Draft` 状态，补齐后再转为 Ready for review。
+
 ## 仓库后缀与 CI 防误公开保险丝
 
 - **永久私有后缀（`-firmware`、`-dev`、`-private`）**：严禁翻公。纯开源零二进制固件解析工具统一用 `*-fw-tools`。
