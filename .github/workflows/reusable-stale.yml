@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable scheduled 60-day stale labeling and 14-day auto-close policy with exempt labels.
+# CI Scope — Does NOT verify: code correctness, DCO 1.1 sign-off, or repository hygiene.
 name: Reusable Stale Issue & PR Lifecycle
 
 on:

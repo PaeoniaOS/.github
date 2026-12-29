@@ -78,6 +78,8 @@ jobs:
 git commit -s -m "docs: update porting notes"
 ```
 
+> **CI Scope**: `hygiene-selfcheck.yml` verifies `CODEOWNERS`, workflow/dependabot YAML schemas, PR assistant JS syntax, the 16-case visibility fuse, and reusable hygiene/DCO 1.1 rules. It does **not** verify downstream repository builds, org ACLs, or SVG rendering.
+
 ## References & Credits
 
 - Compliance & contribution standards: [SPDX License List](https://spdx.org/licenses/), [`Linux-syscall-note`](https://spdx.org/licenses/Linux-syscall-note.html), and [DCO 1.1](https://developercertificate.org/)

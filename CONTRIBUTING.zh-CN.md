@@ -63,5 +63,5 @@ Signed-off-by: YourGitHubHandle <<ID>+YourGitHubHandle@users.noreply.github.com>
 - **永久私有后缀（`-firmware`、`-dev`、`-private`）**：严禁翻公。纯开源零二进制固件解析工具统一用 `*-fw-tools`。
 - **孵化期标准名私仓（`*-bsp`、`*-kernel`、`*-overlay`、`<厂商>-common`）**：研发期保持 `Private` 并开启 `incubation_mode: true`（继续硬拦私钥、私域词、断链软链与非 UTF-8，其余降为 `::warning::`），用分支和本地 `git worktree` 并行开发，不重复建 `-dev` 仓；达 Stage 3+ 后导出零二进制干净历史再公开并关闭 `incubation_mode`。
 - **按需 `*-dev`**：仅在标准仓已 `Public`、且团队需要远程协作推送未脱敏调试代码时开启。
-- **默认审阅路由（`CODEOWNERS`）**：`PaeoniaOS` 主组织公开仓 `.github/CODEOWNERS` 统一为 `* @Hi-Jiajun`；`@PaeoniaOS/team-core-maintainers` 保留全部仓库 `maintain` 协作权但不触发全仓 PR 自动邮件通知，需要协同审阅时按需手动 `@` 邀请。
+- **默认审阅路由（`CODEOWNERS`）**：`PaeoniaOS` 主组织公开仓 `.github/CODEOWNERS` 统一为 `* @Hi-Jiajun`；`PaeoniaOS/team-core-maintainers` 保留全部仓库 `maintain` 协作权但不触发全仓 PR 自动邮件通知，需要协同审阅时按需手动邀请。
 - **CI 保险丝**：`reusable-hygiene-gate.yml` 第一步（`Private-Only Visibility & Incubation Fuse`）发现 `Public` 仓命中 `(-firmware|-dev|-private)$` 或开启 `incubation_mode: true` 即以 `exit 1` 阻断。完整团队制度见 [`PaeoniaOS-Devices/.github/TEAM-GOVERNANCE.zh-CN.md`](https://github.com/PaeoniaOS-Devices/.github/blob/main/TEAM-GOVERNANCE.zh-CN.md)。

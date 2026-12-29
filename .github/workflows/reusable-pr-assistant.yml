@@ -1,3 +1,5 @@
+# CI Scope — Verifies: reusable PR DCO 1.1 hint and metadata triage via GitHub REST API only (never pulls or executes PR code).
+# CI Scope — Does NOT verify: code compilation, unit tests, or file-level hygiene scans.
 name: Reusable PR Compliance & Triage Assistant
 
 on:
