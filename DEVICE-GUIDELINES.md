@@ -1,33 +1,26 @@
 **English** | [简体中文](DEVICE-GUIDELINES.zh-CN.md)
 
-# PaeoniaOS Device Porting Prerequisites & Support Status
+# Device Porting Guidelines & Support Stages
 
-Devices indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) use standardized engineering stages (`Stage 0` -> `Stage 4`) across phones, tablets, laptops/PCs, and SBCs to communicate objective bring-up maturity.
+Devices indexed in [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) (phones, tablets, laptops/PCs, SBCs) are labeled `Stage 0` through `Stage 4` based on real-hardware verification.
 
----
+## Hardware Safety Prerequisites
 
-## Prerequisites & Engineering Recommendations
+- **Read-only calibration & modem partitions (required where present)**: Mount `persist`, `modem`, `nv`, and factory calibration partitions `ro,norecovery` before userland starts.
+- **OLED burn-in protection (recommended)**: Cut panel power (`BRI=0`) on unattended screen-off runs.
+- **Thermal & charge bypass (recommended)**: Enable thermal current limiting or charge bypass (such as an `80%` threshold where hardware supports it) during soak tests.
 
-1. **Read-Only Calibration & Modem Partitions (Prerequisite, where applicable)**: On cellular or embedded devices with modem/NV/calibration/persist partitions, verify they mount `ro,norecovery` prior to userland start to prevent accidental corruption.
-2. **Display Burn-In Protection (Recommendation)**: For OLED panels, ensure `BRI=0` and panel power-off during unattended screen-off tests.
-3. **Thermal & Charge Protection (Recommendation)**: During long-running stability tests, enable thermal current limiting or charge bypass (e.g., `80%` bypass where hardware supports it) to protect the battery.
+## Support Stages
 
----
-
-## Engineering Support Stages
-
-| Stage | Engineering Milestone | Typical Verification Criteria | Community Tooling |
+| Stage | Milestone | Verification Criteria | Tooling |
 | :--- | :--- | :--- | :--- |
-| **Stage 0: Early Bring-up** | First kernel + early PID1 log captured; reliable rollback verified. | Persistent `misc` ring buffer, UART/Ethernet console, or early ConfigFS `USB ACM` log + verified rollback. | `PaeoniaOS/core` (`early-bringup`) |
-| **Stage 1: Minimal Boot** | Kernel boots OpenHarmony IPC, mounts rootfs (`switch_root`), and exposes stable shell / `hdc`. | Kernel/module ABI check passes (on GKI targets) and critical partitions remain read-only where present. | `PaeoniaOS/gki-sdk` + Approach A base |
-| **Stage 2: Graphical Bring-up** | Native display output, responsive input (touch or keyboard/touchpad), networking, and open-source Mesa / CPU rendering. | DRM/KMS atomic commit works with open-source Mesa (`PanVK`/`Turnip`/`RADV`/`ANV`) or software fallback. | Generic `DRM/KMS VDI` + Mesa |
-| **Stage 3: Hardware Adaptation** | Hardware GPU (`Hybris` or open-source driver), media/video, audio, connectivity, and device-specific peripherals operational; declarative `device.yaml` validated. | `paeonia-builder validate-device` passes and Git history stays free of proprietary binaries. | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
-| **Stage 4: Daily-Driver Ready** | `SELinux Enforcing=1` (Day-0 or staged transition) with `neverallow == 0`, low-power deep sleep (`mem` or `s2idle`) `< 1% CPU` daemon idle, and repeated cold boots green. | `getenforce == Enforcing`, `neverallow == 0`, verified deep sleep and multi-subsystem stability regression. | `enforcing-boot-guard` + `perf_daemon` |
+| **Stage 0: Early Bring-up** | First kernel + PID1 logs captured; rollback works. | `misc` ring buffer, UART/Ethernet console, or ConfigFS `USB ACM` log + tested stock rollback. | `PaeoniaOS/core` (`early-bringup`) |
+| **Stage 1: Minimal Boot** | Kernel runs OHOS IPC, `switch_root` mounts rootfs, shell / `hdc` works. | GKI ABI checks pass (if GKI target); calibration/modem partitions stay read-only. | `PaeoniaOS/gki-sdk` + Route A base |
+| **Stage 2: Graphical Bring-up** | Native display, input (touch or keyboard/touchpad), networking, Mesa or CPU rendering. | DRM/KMS atomic commit works with Mesa (`PanVK`/`Turnip`/`RADV`/`ANV`/`Freedreno`/`PowerVR`) or software fallback. | Generic `DRM/KMS VDI` + `PaeoniaOS/mesa-ohos` |
+| **Stage 3: Hardware Adaptation** | Hardware GPU (`Hybris` or open driver), media, audio, connectivity, and peripherals work; `device.yaml` valid. | `paeonia-builder validate-device` passes; zero proprietary binaries in Git history. | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
+| **Stage 4: Daily-Driver Ready** | `SELinux Enforcing=1` (`neverallow == 0`), deep sleep (`mem`/`s2idle`) `< 1% CPU` idle, cold boots pass. | `getenforce == Enforcing`, `neverallow == 0`, soak sleep and multi-subsystem regression green. | `enforcing-boot-guard` + `perf_daemon` |
 
----
+## Archival Policy
 
-## Port Maintenance & Archival Policy
-
-To keep the Device Registry accurate:
-- A device port that receives **no maintainer updates for 6 consecutive months** while carrying unresolved boot or SELinux/stability regression reports will be marked in `PaeoniaOS/devices` and `PaeoniaOS/docs` as **`Archived / Seeking Maintainer`**.
-- Any contributor with target hardware may revive an archived port by verifying the latest regression checklist and opening a takeover PR.
+- A registered port with **no maintainer updates for 6 consecutive months** and unresolved boot, SELinux, or stability regressions is marked `Archived / Seeking Maintainer` in `PaeoniaOS/devices` and `PaeoniaOS/docs`.
+- Any contributor with the hardware can revive an archived port by re-verifying the regression checklist and opening a takeover PR.

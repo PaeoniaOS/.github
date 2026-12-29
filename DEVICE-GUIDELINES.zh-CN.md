@@ -1,33 +1,26 @@
 [English](DEVICE-GUIDELINES.md) | **简体中文**
 
-# PaeoniaOS 设备移植前提与支持状态分级
+# 设备移植前提与支持阶段分级
 
-登记在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 中的设备（手机、平板、PC/笔记本与开发板）统一按客观工程阶段（`Stage 0` -> `Stage 4`）标注移植成熟度。
+登记在 [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) 中的手机、平板、PC/笔记本与开发板按实机验证进展划分为 `Stage 0` 到 `Stage 4`。
 
----
+## 硬件安全前提
 
-## 前提与工程建议
+- **基带与校准分区只读（适用机型必检）**：用户态拉起前将 `persist`、`modem`、`nv` 及出厂校准分区以 `ro,norecovery` 挂载，防止误写损坏。
+- **OLED 防烧屏（建议）**：无人值守息屏测试时确保背光归零（`BRI=0`）并关闭面板供电。
+- **温控与旁路供电（建议）**：长时稳定性测试开启温控限流或旁路供电（硬件支持时可在 `>= 80%` 电量切旁路，异常回退限流）。
 
-1. **关键基带与校准分区只读保护（前提，适用机型）**：如设备包含基带、NV、校准或持久化分区，启动用户态前应核验其处于 `ro,norecovery` 只读挂载状态，防止误写损坏。
-2. **OLED 防烧屏保护（建议）**：在搭载 OLED 屏幕的设备上执行无人值守测试时，建议确认息屏态背光归零（`BRI=0`）并正常关闭面板供电。
-3. **温控与旁路供电保护（建议）**：长时间稳定性测试建议开启温控限流与旁路供电以保护电池（硬件支持时可在 `>= 80%` 电量切入旁路直供，异常回退安全限流）。
+## 工程阶段分级
 
----
-
-## 工程支持状态分级
-
-| 工程阶段 | 目标里程碑 | 常规验证判据 | 社区配套工具 |
+| 阶段 | 里程碑 | 验收判据 | 对应工具 |
 | :--- | :--- | :--- | :--- |
-| **Stage 0：早期调试（Early Bring-up）** | 捕获内核与 PID1 早期日志，并验证可稳定回退原厂系统。 | `misc` 环形日志、串口/网口日志或早期 ConfigFS `USB ACM` 日志 + 可验证的系统回退路径。 | `PaeoniaOS/core`（`early-bringup`） |
-| **Stage 1：基础启动（Minimal Boot）** | 内核支持 OpenHarmony IPC，完成根文件系统挂载与 `switch_root`，稳定进入调试 shell / `hdc`。 | GKI 目标平台通过 `gki-sdk` ABI 检查，关键分区保持只读保护（如适用）。 | `PaeoniaOS/gki-sdk` + 方式 A 基座 |
-| **Stage 2：图形与输入（Graphical Bring-up）** | 原分辨率送显、输入设备（触控或键鼠/触控板）响应正常、基础联网可用，并完成开源 Mesa 或 CPU 渲染输出。 | DRM/KMS 正常送显，配合开源 Mesa（`PanVK`/`Turnip`/`RADV`/`ANV`）或软件渲染兜底。 | 通用 `DRM/KMS VDI` + Mesa |
-| **Stage 3：硬件适配（Hardware Adaptation）** | GPU 硬件加速（`Hybris` 或开源驱动）、视频编解码、音频、网络与设备核心外设适配就绪，声明式 `device.yaml` 校验通过。 | `paeonia-builder validate-device` 校验通过，Git 仓库零闭源二进制。 | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
-| **Stage 4：日常可用（Daily-Driver Ready）** | `SELinux Enforcing=1`（Day-0 直接强控或双段切换）且 `neverallow == 0`，低功耗深睡（`mem` 或 `s2idle`）守护占用 `< 1% CPU`，连续冷启与稳定性回归通过。 | `getenforce == Enforcing`、`neverallow == 0`，深睡与多子系统长期稳定性验证通过。 | `enforcing-boot-guard` + `perf_daemon` |
+| **Stage 0：早期调试** | 拿到内核与 PID1 早期日志，回滚原厂可用。 | `misc` 环形日志、串口/网口或 ConfigFS `USB ACM` 日志 + 实测可无损回退原厂。 | `PaeoniaOS/core`（`early-bringup`） |
+| **Stage 1：基础启动** | 内核支持 OHOS IPC，`switch_root` 挂载根文件系统，进入 shell / `hdc`。 | GKI 目标通过 `gki-sdk` ABI 校验，校准/基带分区保持只读。 | `PaeoniaOS/gki-sdk` + 路线 A 基座 |
+| **Stage 2：图形与输入** | 原分辨率送显、触控或键鼠/触控板可用、基础联网正常，Mesa 或 CPU 渲染出图。 | DRM/KMS 原子提交正常，配合开源 Mesa（`PanVK`/`Turnip`/`RADV`/`ANV`/`Freedreno`/`PowerVR`）或软件渲染。 | 通用 `DRM/KMS VDI` + `PaeoniaOS/mesa-ohos` |
+| **Stage 3：硬件适配** | GPU 硬件加速（`Hybris` 或开源驱动）、音视频、网络与外设可用，`device.yaml` 校验通过。 | `paeonia-builder validate-device` 通过，Git 历史零闭源二进制。 | `PaeoniaOS/core` + `PaeoniaOS/builder` + `PaeoniaOS-Devices/*` |
+| **Stage 4：日常可用** | `SELinux Enforcing=1`（`neverallow == 0`），深睡（`mem`/`s2idle`）后台占用 `< 1% CPU`，多次冷启稳定。 | `getenforce == Enforcing`、`neverallow == 0`，深睡与多子系统长期回归通过。 | `enforcing-boot-guard` + `perf_daemon` |
 
----
+## 停更归档规则
 
-## 停更机型归档规则
-
-为保证设备登记处信息真实有效：
-- 若某已登记机型连续 **6 个月无维护者更新**，且存在未解决的启动或稳定性回归问题，将在 `PaeoniaOS/devices` 与文档矩阵中标示为 **`Archived / Seeking Maintainer（已归档 / 征集维护者）`**。
-- 任何具备真机条件的贡献者在复核最新回归清单并提交接管 PR 后，均可恢复该机型状态。
+- 已登记机型连续 **6 个月无维护者更新** 且存在未解决的启动、SELinux 或稳定性回归时，在 `PaeoniaOS/devices` 与文档中标为 `Archived / Seeking Maintainer（已归档 / 征集维护者）`。
+- 拥有真机的贡献者复核最新回归清单并提接管 PR 即可恢复维护状态。

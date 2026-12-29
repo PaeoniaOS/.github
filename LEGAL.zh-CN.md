@@ -8,8 +8,6 @@
 > 1. **非官方声明**：本社区与华为技术有限公司（Huawei）、海思（HiSilicon）、开放原子开源基金会（OpenAtom Foundation）、小米科技有限责任公司（Xiaomi）、高通（Qualcomm）、联发科（MediaTek）、Arm Limited 或任何终端厂商**均无隶属、合作、授权或官方背书关系**。文中出现的 `OpenHarmony`、`HarmonyOS`、`鸿蒙`、`HiSilicon`、`Kirin`、`Qingyun`、`Xiaomi`、`HyperOS`、`XRING`、`玄戒`、`Snapdragon`、`Dimensity`、`Arm` 等名称均归各自权利人所有，仅用于客观说明硬件兼容范围。
 > 2. **零专有二进制托管**：`PaeoniaOS` 与 `PaeoniaOS-Devices` 的 Git 仓库仅存放开源代码、构建配方与文档，**不存储、托管或再分发任何提取自商业设备的系统镜像、闭源动态库、闭源内核模块、可信应用、闭源固件或商业应用包**。
 
----
-
 ## 核心合规原则
 
 ### 1. 零专有二进制托管（区分 Git 源码仓与 GitHub Releases 边界）
@@ -32,14 +30,12 @@
 
 ### 6. DCO 1.1 签名与自动化门禁
 两个组织下所有仓库的非合并提交均须携带 **DCO 1.1** `Signed-off-by: Name <user@domain.tld>` 签署行（`git commit -s`），并在合入前通过自动化门禁：
-- **覆盖范围**：双组织全部 `13` 座公开仓均直接调用 `reusable-hygiene-gate.yml`。
+- **覆盖范围**：双组织全部 `16` 座公开仓（`PaeoniaOS` 11 座、`PaeoniaOS-Devices` 5 座）均直接调用 `reusable-hygiene-gate.yml`。
 - **提交校验范围**：
   - `pull_request`：校验 `base..head`（回落 `origin/<base>..HEAD`）内全部非合并提交。
   - `push`：校验有效 `before..HEAD` 内全部非合并提交。
   - 无有效 `push` 基准或 `workflow_dispatch`：校验最近一条非合并提交（`git rev-list --no-merges -n 1 HEAD`）。
 - **签署格式**：邮箱域名须含点号（`Signed-off-by: Name <user@domain.tld>`）。
-
----
 
 ## 知识产权与商标反馈渠道
 
