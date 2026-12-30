@@ -2,7 +2,7 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/.github` (organization-wide governance policies, brand SVG assets, dual-theme architecture diagrams, default issue/PR templates, and reusable GitHub Actions gates for both `PaeoniaOS` and `PaeoniaOS-Devices`).
-- **Project scope**: PaeoniaOS is **not a standalone OS** (`16 dual-org public`: `11` in `PaeoniaOS` + `5` in `PaeoniaOS-Devices`, plus `47` active private `2+2` repos; `9 SoCs / 13 devices`).
+- **Project scope**: PaeoniaOS is **not a standalone OS** (`16 dual-org public`: `11` in `PaeoniaOS` + `5` in `PaeoniaOS-Devices`, plus `51` active private `2+2` repos; `10 SoCs / 14 devices`).
 - **Status**: Active production governance repository (`MIT` license).
 
 ## 2. Directory Ownership & Key Symbols
