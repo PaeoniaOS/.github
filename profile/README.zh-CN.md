@@ -52,7 +52,7 @@
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | 跨芯片图形恢复环境（PaeoniaOS Recovery），内置 LVGL、Fastbootd 与 HDC Sideload。 |
 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | **RFC 与目录骨架（源码待合入）**：规划承载跨芯片 OHOS 通用内核驱动与 LTS Kconfig。 |
 | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | **RFC 与目录骨架（源码待合入）**：规划承载 OpenHarmony Mesa 3D WSI、Vulkan ICD 模板与开源 GPU 配方。 |
-| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | 机型档案索引与全员在研矩阵，覆盖 9 芯片平台与 13 台机型。 |
+| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | 机型档案索引与全员在研矩阵，覆盖 10 芯片平台与 14 台机型。 |
 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | 按插件独立 | 按插件目录独立隔离的可选扩展插件（不与核心层静态链接）。 |
 | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | 双语 VitePress 文档站源码，托管于 [`paeoniaos.com/zh/`](https://paeoniaos.com/zh/)。 |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | 组织主页、合规与移植规范、明暗双主题架构图、Issue 模板与跨仓 CI 门禁。 |
