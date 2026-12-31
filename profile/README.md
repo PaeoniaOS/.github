@@ -52,7 +52,7 @@ The public ecosystem separates **16 dual-organization public repositories** (`11
 | [`PaeoniaOS/recovery`](https://github.com/PaeoniaOS/recovery) | `Apache-2.0` | Cross-silicon graphical recovery (`PaeoniaOS Recovery`) with LVGL, Fastbootd, and HDC Sideload. |
 | [`PaeoniaOS/ohos-kernel-drivers`](https://github.com/PaeoniaOS/ohos-kernel-drivers) | `GPL-2.0-only` | **RFC / Directory Scaffold (No Source Code Yet)** — planned home for shared OHOS kernel drivers and LTS Kconfigs. |
 | [`PaeoniaOS/mesa-ohos`](https://github.com/PaeoniaOS/mesa-ohos) | `MIT` | **RFC / Directory Scaffold (No Source Code Yet)** — planned home for OpenHarmony Mesa 3D WSI, Vulkan ICD templates, and GPU recipes. |
-| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | Device manifests and active porting matrix covering 10 SoCs and 14 devices. |
+| [`PaeoniaOS/devices`](https://github.com/PaeoniaOS/devices) | `Apache-2.0` | Device manifests and active porting matrix covering 11 SoCs and 15 devices. |
 | [`PaeoniaOS/plugin`](https://github.com/PaeoniaOS/plugin) | Per-plugin | Optional standalone plugins isolated per directory without static linking into core. |
 | [`PaeoniaOS/docs`](https://github.com/PaeoniaOS/docs) | `CC-BY-4.0` | Bilingual VitePress documentation portal served at [`paeoniaos.com`](https://paeoniaos.com/). |
 | [`PaeoniaOS/.github`](https://github.com/PaeoniaOS/.github) | `MIT` | Organization policies, dual-theme brand diagrams, issue templates, and shared CI gates. |
