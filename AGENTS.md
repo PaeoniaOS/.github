@@ -12,11 +12,15 @@
 - `.github/ISSUE_TEMPLATE/` & `.github/PULL_REQUEST_TEMPLATE.md`: Default intake forms and PR checklists.
 - `profile/README*.md`, `LEGAL*.md`, `CONTRIBUTING*.md`, `DEVICE-GUIDELINES*.md`, `CODE_OF_CONDUCT*.md`, `SECURITY*.md`: Bilingual organization policies.
 - `brand/`, `brand/diagrams/`, `brand/manifest.json`: Authoritative flat vector logo, architecture SVG 1.1 assets (including `recovery-architecture.svg`), and explicit SHA-256 asset manifest consumed by downstream portals.
-- `scripts/brand_manifest.py` & `tests/test_brand_manifest.py`: PEP 420 manifest verifier (`--check`, `--write`, `--render-ecosystem-summary`) and unit tests.
+- `org-sync/sync-manifest.json` & `scripts/sync_org_templates.py`: Explicit dual-org shared template synchronizer (`--check` / `--apply`) from `PaeoniaOS/.github` to `PaeoniaOS-Devices/.github`.
+- `scripts/hygiene_{common,text,spdx,profiles,gate}.py`: Unified PEP 420 hygiene gate engine supporting 6 repository profiles (`default`, `docs`, `core`, `recovery`, `plugin`, `org`), visibility fuse, SPDX/GPL checks, `.bat` audit, Markdown table column balance, and DCO 1.1 verification.
+- `scripts/brand_manifest.py` & `tests/`: PEP 420 manifest verifier and unit test suites (`test_brand_manifest.py`, `test_hygiene_gate.py`, `test_org_sync.py`).
 
 ## 3. Clean-Container Verified Commands & CI Boundary
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/hygiene_gate.py --root . --profile org`: Runs the unified organization hygiene & DCO 1.1 gate locally.
 - `PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/brand_manifest.py --check`: Validates `brand/manifest.json` integrity, SHA-256 checksums, non-symlink SVG sources, and complete `brand/` coverage.
-- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v`: Runs brand manifest unit tests.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/sync_org_templates.py --target ../PaeoniaOS-Devices/.github --check`: Verifies zero template drift against `PaeoniaOS-Devices/.github` (when checked out side-by-side).
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v`: Runs brand manifest, unified hygiene gate, and org-sync unit tests.
 - Run the governance & visibility-fuse checks defined in `.github/workflows/hygiene-selfcheck.yml` (`python3` YAML load, `node --check` on PR assistant JS, and 16 fuse test cases).
 - **CI verifies**: `CODEOWNERS`, workflow/dependabot YAML validity, PR assistant JS syntax and zero-checkout guard, 16-case visibility fuse unit tests, and reusable hygiene/DCO gate.
 - **CI does NOT verify**: Downstream callers in other repositories, GitHub org permission settings, or SVG visual layout rendering.

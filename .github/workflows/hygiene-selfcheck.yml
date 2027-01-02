@@ -14,6 +14,8 @@ permissions:
 jobs:
   selfcheck:
     uses: ./.github/workflows/reusable-hygiene-gate.yml
+    with:
+      profile: org
 
   governance-selfcheck:
     name: Governance YAML, Dependabot & PR Assistant Syntax Gate
@@ -277,7 +279,8 @@ jobs:
           print(f"VISIBILITY_FUSE_SELFCHECK_PASS (negative={len(negative_cases)}, positive={len(positive_cases)}, total={total})")
           PY
 
-      - name: Verify Brand Asset Manifest & Unit Tests
+      - name: Verify Org Hygiene Gate, Brand Asset Manifest & Unit Tests
         run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/hygiene_gate.py --root . --profile org
           PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/brand_manifest.py --check
           PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
