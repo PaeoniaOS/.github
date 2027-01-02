@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Validate CODEOWNERS, YAML schemas, zero-checkout rule, and JS syntax
         run: |
@@ -280,6 +282,13 @@ jobs:
           PY
 
       - name: Verify Org Hygiene Gate, Brand Asset Manifest & Unit Tests
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/hygiene_gate.py --root . --profile org
           PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/brand_manifest.py --check
