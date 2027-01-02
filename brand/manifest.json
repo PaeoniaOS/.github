@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "source_repo": "PaeoniaOS/.github",
+  "assets": [
+    {
+      "id": "brand-logo",
+      "category": "brand",
+      "source_path": "brand/logo.svg",
+      "docs_target": "docs/public/logo.svg",
+      "sha256": "6864cb47386f0726e87fab24c2b6dcd9dc023909bdae34bde4582495fdd57a40",
+      "bytes": 3883
+    },
+    {
+      "id": "brand-icon",
+      "category": "brand",
+      "source_path": "brand/paeonia-icon.svg",
+      "docs_target": "docs/public/paeonia-icon.svg",
+      "sha256": "6864cb47386f0726e87fab24c2b6dcd9dc023909bdae34bde4582495fdd57a40",
+      "bytes": 3883
+    },
+    {
+      "id": "brand-lockup-dark",
+      "category": "brand",
+      "source_path": "brand/paeonia-lockup-dark.svg",
+      "docs_target": "docs/public/paeonia-lockup-dark.svg",
+      "sha256": "55ecc4c66469d7d62bcacf6f707542e52bfa1bf14ebc40bb4cdbdcf0e3b97c64",
+      "bytes": 18313
+    },
+    {
+      "id": "brand-lockup-light",
+      "category": "brand",
+      "source_path": "brand/paeonia-lockup-light.svg",
+      "docs_target": "docs/public/paeonia-lockup-light.svg",
+      "sha256": "5c13f7cedbd8c5dc6cd5f2c4671c55d6ba8bc0d74a6dc00664c435c584149676",
+      "bytes": 18313
+    },
+    {
+      "id": "diagram-ecosystem-map",
+      "category": "diagram",
+      "source_path": "brand/ecosystem-map.svg",
+      "docs_target": "docs/public/diagrams/ecosystem-map.svg",
+      "sha256": "b3de9cb3291674735a04f6ac091920b98638a43acd6721e42ee3e0350cb13f3d",
+      "bytes": 35907
+    },
+    {
+      "id": "diagram-byof-build-flow-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/byof-build-flow-dark.svg",
+      "docs_target": "docs/public/diagrams/byof-build-flow-dark.svg",
+      "sha256": "666cbfc9eb1d916a514b43014c32c569680c787db8c55f2f394862014862e62d",
+      "bytes": 18085
+    },
+    {
+      "id": "diagram-byof-build-flow-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/byof-build-flow-light.svg",
+      "docs_target": "docs/public/diagrams/byof-build-flow-light.svg",
+      "sha256": "d0733ffaa651ca7e521d54ce15fae924ad6338e4ba1baba59dc64a6d9fa8e994",
+      "bytes": 18085
+    },
+    {
+      "id": "diagram-byof-build-flow-zh-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/byof-build-flow-zh-dark.svg",
+      "docs_target": "docs/public/diagrams/byof-build-flow-zh-dark.svg",
+      "sha256": "b451f931d388afc6a9e0ff6fbd1bc6ed3fa2efe53ae17006352d817c09f3a2d2",
+      "bytes": 22751
+    },
+    {
+      "id": "diagram-byof-build-flow-zh-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/byof-build-flow-zh-light.svg",
+      "docs_target": "docs/public/diagrams/byof-build-flow-zh-light.svg",
+      "sha256": "19394c43cf36fc1afe2169b3f5656a64fcdee41875c9f2c5aade7697ed1fb2c7",
+      "bytes": 22751
+    },
+    {
+      "id": "diagram-core-runtime-stack-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/core-runtime-stack-dark.svg",
+      "docs_target": "docs/public/diagrams/core-runtime-stack-dark.svg",
+      "sha256": "705a50b950e23cd0e4e6e6eea08767b17343e2736775bcd6a7bd48c906026483",
+      "bytes": 20028
+    },
+    {
+      "id": "diagram-core-runtime-stack-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/core-runtime-stack-light.svg",
+      "docs_target": "docs/public/diagrams/core-runtime-stack-light.svg",
+      "sha256": "77e2f98fc8fe813d6b6964cc9d1037b627ad920bd1acade109028ca1eaa36eaf",
+      "bytes": 20028
+    },
+    {
+      "id": "diagram-core-runtime-stack-zh-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/core-runtime-stack-zh-dark.svg",
+      "docs_target": "docs/public/diagrams/core-runtime-stack-zh-dark.svg",
+      "sha256": "984f440df85aaf8677907f35fb735bde16f18dadc3d9db889be302fb9f9ef7aa",
+      "bytes": 24986
+    },
+    {
+      "id": "diagram-core-runtime-stack-zh-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/core-runtime-stack-zh-light.svg",
+      "docs_target": "docs/public/diagrams/core-runtime-stack-zh-light.svg",
+      "sha256": "debe469a5b2a0a650b7119ce6b816034dabad6fc192f2a98b9602db304975b88",
+      "bytes": 24986
+    },
+    {
+      "id": "diagram-ecosystem-map-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/ecosystem-map-dark.svg",
+      "docs_target": "docs/public/diagrams/ecosystem-map-dark.svg",
+      "sha256": "b3de9cb3291674735a04f6ac091920b98638a43acd6721e42ee3e0350cb13f3d",
+      "bytes": 35907
+    },
+    {
+      "id": "diagram-ecosystem-map-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/ecosystem-map-light.svg",
+      "docs_target": "docs/public/diagrams/ecosystem-map-light.svg",
+      "sha256": "1202600f6f40c1a579462299cc586ca0a3f26fdb1e3a9b9dea1772bf515d35e3",
+      "bytes": 35907
+    },
+    {
+      "id": "diagram-ecosystem-map-zh-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/ecosystem-map-zh-dark.svg",
+      "docs_target": "docs/public/diagrams/ecosystem-map-zh-dark.svg",
+      "sha256": "3eeada4af2329bcdf2d823057736a837b09ff300ad173404fc41afe393610725",
+      "bytes": 42033
+    },
+    {
+      "id": "diagram-ecosystem-map-zh-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/ecosystem-map-zh-light.svg",
+      "docs_target": "docs/public/diagrams/ecosystem-map-zh-light.svg",
+      "sha256": "aab0b7153243e6083dc05a77d430566c7a7b5ed6de618c23aea4003eccc73fa8",
+      "bytes": 42033
+    },
+    {
+      "id": "diagram-porting-2plus2-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/porting-2plus2-dark.svg",
+      "docs_target": "docs/public/diagrams/porting-2plus2-dark.svg",
+      "sha256": "ed8731442ad1eabbeedddf9635e47890b635f331d6c1f2a651027b220192f9c9",
+      "bytes": 24526
+    },
+    {
+      "id": "diagram-porting-2plus2-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/porting-2plus2-light.svg",
+      "docs_target": "docs/public/diagrams/porting-2plus2-light.svg",
+      "sha256": "4900223687b910a535fb492e382c93cabe7b4ab0878f027b90e106727b6bf6ee",
+      "bytes": 24526
+    },
+    {
+      "id": "diagram-porting-2plus2-zh-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/porting-2plus2-zh-dark.svg",
+      "docs_target": "docs/public/diagrams/porting-2plus2-zh-dark.svg",
+      "sha256": "7a6ef9f6f67f2f79268e586d244257e20ec27d6ab79ecd24e4f1c89dd966a7ba",
+      "bytes": 30099
+    },
+    {
+      "id": "diagram-porting-2plus2-zh-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/porting-2plus2-zh-light.svg",
+      "docs_target": "docs/public/diagrams/porting-2plus2-zh-light.svg",
+      "sha256": "f22ac3cb3ea9115bc79dc9f3e028556ff3c800c272350868db963a3daccb2ac1",
+      "bytes": 30099
+    },
+    {
+      "id": "diagram-recovery-architecture-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/recovery-architecture-dark.svg",
+      "docs_target": "docs/public/diagrams/recovery-architecture-dark.svg",
+      "sha256": "326563f3898f58dac62c3b082ac1592891690812d6021ff638d11252d6999345",
+      "bytes": 19866
+    },
+    {
+      "id": "diagram-recovery-architecture-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/recovery-architecture-light.svg",
+      "docs_target": "docs/public/diagrams/recovery-architecture-light.svg",
+      "sha256": "8e2de8416dce421483b601ded252b956ef2ddc49c8dacfe50a75d42465073b87",
+      "bytes": 19866
+    },
+    {
+      "id": "diagram-recovery-architecture-zh-dark",
+      "category": "diagram",
+      "source_path": "brand/diagrams/recovery-architecture-zh-dark.svg",
+      "docs_target": "docs/public/diagrams/recovery-architecture-zh-dark.svg",
+      "sha256": "0370547b80f17d7b09dfcbbcd7cd69e3a299ac73d045ef9fa542f1c52a4110a9",
+      "bytes": 23240
+    },
+    {
+      "id": "diagram-recovery-architecture-zh-light",
+      "category": "diagram",
+      "source_path": "brand/diagrams/recovery-architecture-zh-light.svg",
+      "docs_target": "docs/public/diagrams/recovery-architecture-zh-light.svg",
+      "sha256": "1aa4d0420cc8e89bf3290ad326a6b6f28ac10d88ce705d3bed7669ebb423ceb2",
+      "bytes": 23240
+    },
+    {
+      "id": "diagram-recovery-architecture",
+      "category": "diagram",
+      "source_path": "brand/diagrams/recovery-architecture.svg",
+      "docs_target": "docs/public/diagrams/recovery-architecture.svg",
+      "sha256": "8e2de8416dce421483b601ded252b956ef2ddc49c8dacfe50a75d42465073b87",
+      "bytes": 19866
+    }
+  ]
+}

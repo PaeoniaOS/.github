@@ -2,7 +2,7 @@
 
 ## 1. Identity & Real Status
 - **Repository**: `PaeoniaOS/.github` (organization-wide governance policies, brand SVG assets, dual-theme architecture diagrams, default issue/PR templates, and reusable GitHub Actions gates for both `PaeoniaOS` and `PaeoniaOS-Devices`).
-- **Project scope**: PaeoniaOS is **not a standalone OS** (`16 dual-org public`: `11` in `PaeoniaOS` + `5` in `PaeoniaOS-Devices`, plus `55` active private `2+2` repos; `11 SoCs / 15 devices`).
+- **Project scope**: PaeoniaOS is **not a standalone OS** (public ecosystem spans `PaeoniaOS` and `PaeoniaOS-Devices`; live silicon platform, confirmed device, and private `2+2` incubation rosters are tracked authoritatively in `PaeoniaOS/devices/catalog/devices.json` and `PORTING-MATRIX*.md`).
 - **Status**: Active production governance repository (`MIT` license).
 
 ## 2. Directory Ownership & Key Symbols
@@ -11,9 +11,12 @@
 - `.github/workflows/hygiene-selfcheck.yml`: Governance self-test validating `CODEOWNERS`, YAML schemas, JS syntax (`node --check`), zero-checkout rule on PR assistant, and visibility fuse tests.
 - `.github/ISSUE_TEMPLATE/` & `.github/PULL_REQUEST_TEMPLATE.md`: Default intake forms and PR checklists.
 - `profile/README*.md`, `LEGAL*.md`, `CONTRIBUTING*.md`, `DEVICE-GUIDELINES*.md`, `CODE_OF_CONDUCT*.md`, `SECURITY*.md`: Bilingual organization policies.
-- `brand/` & `brand/diagrams/`: Authoritative flat vector logo and 5 bilingual light/dark SVG 1.1 diagram sets (`20` SVGs, mirrored to `PaeoniaOS/docs/docs/public/diagrams/`).
+- `brand/`, `brand/diagrams/`, `brand/manifest.json`: Authoritative flat vector logo, architecture SVG 1.1 assets (including `recovery-architecture.svg`), and explicit SHA-256 asset manifest consumed by downstream portals.
+- `scripts/brand_manifest.py` & `tests/test_brand_manifest.py`: PEP 420 manifest verifier (`--check`, `--write`, `--render-ecosystem-summary`) and unit tests.
 
 ## 3. Clean-Container Verified Commands & CI Boundary
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/brand_manifest.py --check`: Validates `brand/manifest.json` integrity, SHA-256 checksums, non-symlink SVG sources, and complete `brand/` coverage.
+- `PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v`: Runs brand manifest unit tests.
 - Run the governance & visibility-fuse checks defined in `.github/workflows/hygiene-selfcheck.yml` (`python3` YAML load, `node --check` on PR assistant JS, and 16 fuse test cases).
 - **CI verifies**: `CODEOWNERS`, workflow/dependabot YAML validity, PR assistant JS syntax and zero-checkout guard, 16-case visibility fuse unit tests, and reusable hygiene/DCO gate.
 - **CI does NOT verify**: Downstream callers in other repositories, GitHub org permission settings, or SVG visual layout rendering.
