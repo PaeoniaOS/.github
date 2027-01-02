@@ -47,7 +47,8 @@
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) ([简体中文](CONTRIBUTING.zh-CN.md)) | DCO 1.1 sign-off, SPDX headers, repository routing, and visibility fuse rules. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) & [`SECURITY.md`](SECURITY.md) | Community conduct guidelines and private vulnerability reporting. |
 | [`brand/BRAND.md`](brand/BRAND.md) & [`brand/diagrams/`](brand/diagrams/) | Flat vector marks, PNG icons, and 5 dual-theme SVG 1.1 architecture diagrams. |
-| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared visibility fuse, zero-blob, secret, and DCO 1.1 CI gate across both organizations. |
+| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | Shared visibility fuse, zero-blob, secret, profile-aware hygiene, and DCO 1.1 CI gate across both organizations. |
+| [`scripts/hygiene_gate.py`](scripts/hygiene_gate.py) & [`org-sync/sync-manifest.json`](org-sync/sync-manifest.json) | Unified PEP 420 hygiene gate CLI (`default`/`docs`/`core`/`recovery`/`plugin`/`org`) and dual-org shared template synchronizer. |
 | [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) & [`reusable-stale.yml`](.github/workflows/reusable-stale.yml) | Zero-checkout PR triage/DCO hints and 60-day stale lifecycle automation. |
 
 <details>

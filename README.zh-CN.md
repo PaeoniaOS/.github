@@ -47,7 +47,8 @@
 | [`CONTRIBUTING.zh-CN.md`](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)） | DCO 1.1 签名、SPDX 头、归仓路由与可见性保险丝说明。 |
 | [`CODE_OF_CONDUCT.zh-CN.md`](CODE_OF_CONDUCT.zh-CN.md) 与 [`SECURITY.zh-CN.md`](SECURITY.zh-CN.md) | 行为准则与安全漏洞私密披露通道。 |
 | [`brand/BRAND.zh-CN.md`](brand/BRAND.zh-CN.md) 与 [`brand/diagrams/`](brand/diagrams/) | 纯平牡丹徽标、PNG 图标及 5 套中英文明暗双主题 SVG 1.1 架构图（共 20 张）。 |
-| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | 双组织复用的可见性保险丝、零二进制、防私钥与 DCO 1.1 门禁。 |
+| [`.github/workflows/reusable-hygiene-gate.yml`](.github/workflows/reusable-hygiene-gate.yml) | 双组织复用的可见性保险丝、零二进制、防私钥、按仓 Profile 定制与 DCO 1.1 门禁。 |
+| [`scripts/hygiene_gate.py`](scripts/hygiene_gate.py) 与 [`org-sync/sync-manifest.json`](org-sync/sync-manifest.json) | 统一 PEP 420 卫生门禁 CLI（支持 `default`/`docs`/`core`/`recovery`/`plugin`/`org`）及双组织共性模板同步工具。 |
 | [`.github/workflows/reusable-pr-assistant.yml`](.github/workflows/reusable-pr-assistant.yml) 与 [`reusable-stale.yml`](.github/workflows/reusable-stale.yml) | 零检出 PR 分类/DCO 指引与 60 天陈旧议题清理工作流。 |
 
 <details>

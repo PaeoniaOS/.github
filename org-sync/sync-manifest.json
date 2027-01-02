@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "source_org": "PaeoniaOS/.github",
+  "target_org": "PaeoniaOS-Devices/.github",
+  "templates": [
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "mode": "copy"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.zh-CN.md",
+      "mode": "copy"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "copy"
+    },
+    {
+      "path": "SECURITY.zh-CN.md",
+      "mode": "copy"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "copy"
+    },
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "mode": "copy"
+    },
+    {
+      "path": ".github/FUNDING.yml",
+      "mode": "copy"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "mode": "copy"
+    },
+    {
+      "path": ".github/workflows/pr-assistant.yml",
+      "mode": "transform",
+      "replacements": [
+        {
+          "old": "uses: ./.github/workflows/reusable-pr-assistant.yml",
+          "new": "uses: PaeoniaOS/.github/.github/workflows/reusable-pr-assistant.yml@main"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/stale.yml",
+      "mode": "transform",
+      "replacements": [
+        {
+          "old": "uses: ./.github/workflows/reusable-stale.yml",
+          "new": "uses: PaeoniaOS/.github/.github/workflows/reusable-stale.yml@main"
+        }
+      ]
+    }
+  ],
+  "preserved_target_only": [
+    "TEAM-GOVERNANCE.md",
+    "TEAM-GOVERNANCE.zh-CN.md",
+    "CONTRIBUTING.md",
+    "CONTRIBUTING.zh-CN.md",
+    "profile/README.md",
+    "profile/README.zh-CN.md",
+    "AGENTS.md",
+    "README.md",
+    "README.zh-CN.md",
+    ".github/CODEOWNERS",
+    ".github/workflows/hygiene-selfcheck.yml",
+    ".github/ISSUE_TEMPLATE/bug_report.yml",
+    ".github/ISSUE_TEMPLATE/config.yml"
+  ]
+}
