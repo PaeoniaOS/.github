@@ -93,6 +93,7 @@ def _scan_single_file(
         txt,
         add_hard=add_hard,
         add_soft=add_soft,
+        self_gate_files=hygiene_common.SELF_GATE_FILES if spec.name == "org" else frozenset(),
         strict_host_home=spec.strict_host_home,
     )
     hygiene_profiles.run_profile_text_checks(spec, rel, low, txt, errs)

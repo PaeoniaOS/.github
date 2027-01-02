@@ -8,9 +8,11 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import stat
 import sys
 import tempfile
 from collections.abc import Callable
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +27,33 @@ _VALID_MODES = ("copy", "transform")
 
 class SyncError(ValueError):
     """Raised when org-sync manifest validation, path safety, or atomic sync fails."""
+
+
+@dataclass(frozen=True)
+class _PlanItem:
+    rel: str
+    dst_path: Path
+    payload: bytes
+    mode: int
+
+
+@dataclass(frozen=True)
+class _PendingItem:
+    rel: str
+    dst_path: Path
+    payload: bytes
+    mode: int
+    existed: bool
+    backup: bytes | None
+    orig_mode: int | None
+
+
+@dataclass(frozen=True)
+class _CommittedItem:
+    dst_path: Path
+    existed: bool
+    backup: bytes | None
+    orig_mode: int | None
 
 
 def _safe_rel(root: Path, rel_path: str, label: str) -> Path:
@@ -99,11 +128,12 @@ def _validate_manifest_entries(templates: list[Any], preserved: list[str]) -> No
         seen_pres.add(rel)
 
 
-def _render_template(source_root: Path, entry: dict[str, Any]) -> bytes:
+def _render_template(source_root: Path, entry: dict[str, Any]) -> tuple[bytes, int]:
     rel = entry["path"]
     src_path = _safe_rel(source_root, rel, "source")
     if not src_path.is_file():
         raise SyncError(f"Missing source template file: {rel}")
+    src_mode = stat.S_IMODE(src_path.lstat().st_mode)
     raw = src_path.read_bytes()
     if entry["mode"] == "copy":
         rendered = raw
@@ -121,30 +151,30 @@ def _render_template(source_root: Path, entry: dict[str, Any]) -> bytes:
     try:
         rendered_txt = rendered.decode("utf-8")
     except UnicodeDecodeError:
-        return rendered
+        return rendered, src_mode
     if any(ch in rendered_txt for ch in _MIDDLE_DOTS):
         raise SyncError(f"Forbidden middle dot detected in rendered template: {rel}")
     if rel == ".github/workflows/pr-assistant.yml" and "checkout" in rendered_txt.lower():
         raise SyncError("Forbidden 'checkout' token detected in rendered pr-assistant.yml")
-    return rendered
+    return rendered, src_mode
 
 
 def _prepare_plan(
     source_root: Path,
     target_root: Path,
     manifest_path: Path | None,
-) -> tuple[list[tuple[str, Path, bytes]], list[str]]:
+) -> tuple[list[_PlanItem], list[str]]:
     if not source_root.is_dir():
         raise SyncError(f"Source directory not found: {source_root}")
     if not target_root.is_dir():
         raise SyncError(f"Target directory not found: {target_root}")
     manifest = _load_manifest(source_root, manifest_path)
-    plan: list[tuple[str, Path, bytes]] = []
+    plan: list[_PlanItem] = []
     for entry in manifest["templates"]:
         rel = entry["path"]
-        rendered = _render_template(source_root, entry)
+        rendered, src_mode = _render_template(source_root, entry)
         dst_path = _safe_rel(target_root, rel, "target")
-        plan.append((rel, dst_path, rendered))
+        plan.append(_PlanItem(rel=rel, dst_path=dst_path, payload=rendered, mode=src_mode))
     preserved: list[str] = []
     for rel in manifest["preserved_target_only"]:
         _safe_rel(target_root, rel, "preserved_target")
@@ -160,15 +190,15 @@ def check_sync(
     """Verify zero drift between rendered source templates and target repository."""
     plan, preserved = _prepare_plan(source_root, target_root, manifest_path)
     drifts: list[str] = []
-    for rel, dst_path, expected in plan:
-        if not os.path.lexists(dst_path):
-            drifts.append(f"missing_target:{rel}")
+    for item in plan:
+        if not os.path.lexists(item.dst_path):
+            drifts.append(f"missing_target:{item.rel}")
             continue
-        if os.path.islink(dst_path) or not dst_path.is_file():
-            drifts.append(f"invalid_target_type:{rel}")
+        if os.path.islink(item.dst_path) or not item.dst_path.is_file():
+            drifts.append(f"invalid_target_type:{item.rel}")
             continue
-        if dst_path.read_bytes() != expected:
-            drifts.append(f"template_drift:{rel}")
+        if item.dst_path.read_bytes() != item.payload:
+            drifts.append(f"template_drift:{item.rel}")
     return {
         "ok": len(drifts) == 0,
         "mode": "check",
@@ -178,8 +208,41 @@ def check_sync(
     }
 
 
-def _write_staged_temp(dst_path: Path, payload: bytes) -> Path:
-    dst_path.parent.mkdir(parents=True, exist_ok=True)
+def _ensure_parent_dirs(target_root: Path, parent: Path, created_dirs: list[Path]) -> None:
+    real_root = Path(os.path.realpath(str(target_root)))
+    missing: list[Path] = []
+    cur = parent
+    while cur != real_root and cur != target_root and not os.path.lexists(cur):
+        missing.append(cur)
+        if cur.parent == cur:
+            break
+        cur = cur.parent
+    for directory in reversed(missing):
+        directory.mkdir(exist_ok=True)
+        if directory not in created_dirs:
+            created_dirs.append(directory)
+
+
+def _cleanup_created_dirs(created_dirs: list[Path]) -> None:
+    for directory in reversed(created_dirs):
+        try:
+            directory.rmdir()
+        except OSError:
+            pass
+
+
+def _write_staged_temp(
+    dst_path: Path,
+    payload: bytes,
+    mode: int,
+    *,
+    target_root: Path | None = None,
+    created_dirs: list[Path] | None = None,
+) -> Path:
+    if target_root is not None and created_dirs is not None:
+        _ensure_parent_dirs(target_root, dst_path.parent, created_dirs)
+    else:
+        dst_path.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=f".{dst_path.name}.", suffix=".sync.tmp", dir=str(dst_path.parent))
     tmp_path = Path(tmp_name)
     try:
@@ -187,6 +250,7 @@ def _write_staged_temp(dst_path: Path, payload: bytes) -> Path:
             handle.write(payload)
             handle.flush()
             os.fsync(handle.fileno())
+            os.fchmod(handle.fileno(), stat.S_IMODE(mode))
     except Exception:
         if tmp_path.exists():
             tmp_path.unlink()
@@ -194,16 +258,34 @@ def _write_staged_temp(dst_path: Path, payload: bytes) -> Path:
     return tmp_path
 
 
-def _rollback_committed(committed: list[tuple[Path, bool, bytes | None]]) -> None:
-    for dst_path, existed, backup in reversed(committed):
+def _rollback_committed(committed: list[_CommittedItem], created_dirs: list[Path]) -> None:
+    for item in reversed(committed):
         try:
-            if existed and backup is not None:
-                tmp_restore = _write_staged_temp(dst_path, backup)
-                os.replace(tmp_restore, dst_path)
-            elif not existed and dst_path.exists():
-                dst_path.unlink()
+            if item.existed and item.backup is not None and item.orig_mode is not None:
+                tmp_restore = _write_staged_temp(item.dst_path, item.backup, item.orig_mode)
+                os.replace(tmp_restore, item.dst_path)
+            elif not item.existed and item.dst_path.exists():
+                item.dst_path.unlink()
         except OSError:
             pass
+    _cleanup_created_dirs(created_dirs)
+
+
+def _build_pending_items(plan: list[_PlanItem]) -> list[_PendingItem]:
+    pending: list[_PendingItem] = []
+    for item in plan:
+        existed = os.path.lexists(item.dst_path)
+        if not existed:
+            pending.append(_PendingItem(item.rel, item.dst_path, item.payload, item.mode, False, None, None))
+            continue
+        if os.path.islink(item.dst_path) or not item.dst_path.is_file():
+            raise SyncError(f"Refusing to overwrite non-regular target file: {item.rel}")
+        current = item.dst_path.read_bytes()
+        orig_mode = stat.S_IMODE(item.dst_path.lstat().st_mode)
+        if current == item.payload and orig_mode == item.mode:
+            continue
+        pending.append(_PendingItem(item.rel, item.dst_path, item.payload, item.mode, True, current, orig_mode))
+    return pending
 
 
 def apply_sync(
@@ -215,42 +297,37 @@ def apply_sync(
 ) -> dict[str, Any]:
     """Atomically synchronize all declared templates with full transactional rollback on failure."""
     plan, preserved = _prepare_plan(source_root, target_root, manifest_path)
-    pending: list[tuple[str, Path, bytes, bool, bytes | None]] = []
-    for rel, dst_path, expected in plan:
-        existed = os.path.lexists(dst_path)
-        if existed:
-            if os.path.islink(dst_path) or not dst_path.is_file():
-                raise SyncError(f"Refusing to overwrite non-regular target file: {rel}")
-            current = dst_path.read_bytes()
-            if current == expected:
-                continue
-            pending.append((rel, dst_path, expected, True, current))
-        else:
-            pending.append((rel, dst_path, expected, False, None))
-
-    staged: list[tuple[str, Path, Path, bool, bytes | None]] = []
-    committed: list[tuple[Path, bool, bytes | None]] = []
+    pending = _build_pending_items(plan)
+    created_dirs: list[Path] = []
+    staged: list[tuple[_PendingItem, Path]] = []
+    committed: list[_CommittedItem] = []
     try:
-        for rel, dst_path, expected, existed, backup in pending:
-            tmp_path = _write_staged_temp(dst_path, expected)
-            staged.append((rel, tmp_path, dst_path, existed, backup))
-        for rel, tmp_path, dst_path, existed, backup in staged:
+        for item in pending:
+            tmp_path = _write_staged_temp(
+                item.dst_path,
+                item.payload,
+                item.mode,
+                target_root=target_root,
+                created_dirs=created_dirs,
+            )
+            staged.append((item, tmp_path))
+        for item, tmp_path in staged:
             if before_replace_hook is not None:
-                before_replace_hook(rel, tmp_path, dst_path)
-            os.replace(tmp_path, dst_path)
-            committed.append((dst_path, existed, backup))
+                before_replace_hook(item.rel, tmp_path, item.dst_path)
+            os.replace(tmp_path, item.dst_path)
+            committed.append(_CommittedItem(item.dst_path, item.existed, item.backup, item.orig_mode))
     except Exception:
-        for _, tmp_path, _, _, _ in staged:
+        for _, tmp_path in staged:
             if tmp_path.exists():
                 tmp_path.unlink()
-        _rollback_committed(committed)
+        _rollback_committed(committed, created_dirs)
         raise
 
     return {
         "ok": True,
         "mode": "apply",
         "templates_count": len(plan),
-        "updated": [rel for rel, _, _, _, _ in pending],
+        "updated": [item.rel for item in pending],
         "preserved_count": len(preserved),
     }
 

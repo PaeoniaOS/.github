@@ -23,7 +23,6 @@ EXCLUDED_DIRS = frozenset({
     "dist",
     "build",
     "__pycache__",
-    ".paeonia-org-gate",
 })
 
 SECRET_KEY_EXTS = (".key", ".keys", ".pem", ".der", ".p12", ".pfx")
@@ -64,11 +63,17 @@ class PathSafetyError(ValueError):
 
 def ensure_safe_repo_path(root: Path, rel_path: str) -> Path:
     """Resolve rel_path under root, allowing ancestor symlinks above root but rejecting any inside root."""
-    if not isinstance(rel_path, str) or not rel_path or rel_path.startswith(("/", "\\", "~")):
+    if (
+        not isinstance(rel_path, str)
+        or not rel_path
+        or "\x00" in rel_path
+        or "\\" in rel_path
+        or rel_path.startswith(("/", "~"))
+    ):
         raise PathSafetyError(f"Unsafe relative path: {rel_path!r}")
     real_root = Path(os.path.realpath(str(root)))
     parts = Path(rel_path).parts
-    if any(part in ("", ".", "..") for part in parts):
+    if not parts or any(part in ("", ".", "..") for part in parts):
         raise PathSafetyError(f"Path traversal component rejected: {rel_path!r}")
     cur = real_root
     for part in parts:

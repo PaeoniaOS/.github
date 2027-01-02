@@ -98,19 +98,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Checkout PaeoniaOS Unified Hygiene Gate
-        uses: actions/checkout@v7
-        with:
-          repository: PaeoniaOS/.github
-          ref: ${{ github.repository == 'PaeoniaOS/.github' && github.sha || 'main' }}
-          path: .paeonia-org-gate
-          fetch-depth: 1
-          persist-credentials: false
-
       - name: Run PaeoniaOS Public Hygiene & DCO Gate
+        shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           PUSH_BEFORE: ${{ github.event.before }}
@@ -120,6 +113,22 @@ jobs:
           REPO_FULL_NAME: ${{ github.repository }}
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          python3 -O -B .paeonia-org-gate/scripts/hygiene_gate.py \
-            --root . \
-            --profile "${HYGIENE_PROFILE:-auto}"
+          set -euo pipefail
+          PROFILE="${HYGIENE_PROFILE:-auto}"
+          if [ "${GITHUB_REPOSITORY:-}" = "PaeoniaOS/.github" ]; then
+            PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/hygiene_gate.py \
+              --root . \
+              --profile "$PROFILE"
+          else
+            TMP_BASE="${RUNNER_TEMP:-/tmp}"
+            GATE_DIR="$(mktemp -d "$TMP_BASE/paeonia-org-gate.XXXXXX")"
+            cleanup_gate() {
+              python3 -O -B -c 'import pathlib, shutil, sys; p = pathlib.Path(sys.argv[1]); p.exists() and shutil.rmtree(p, ignore_errors=True)' "$GATE_DIR"
+            }
+            trap cleanup_gate EXIT
+            git -c credential.helper= clone --depth 1 --branch main \
+              https://github.com/PaeoniaOS/.github.git "$GATE_DIR"
+            PYTHONDONTWRITEBYTECODE=1 python3 -O -B "$GATE_DIR/scripts/hygiene_gate.py" \
+              --root . \
+              --profile "$PROFILE"
+          fi
