@@ -11,8 +11,6 @@ from collections.abc import Callable
 DOC_EXTS = (".md", ".mdx", ".txt", ".html", ".vue")
 
 SELF_GATE_FILES = frozenset({
-    "scripts/check_hygiene.py",
-    "scripts/check_repo_hygiene.py",
     "scripts/hygiene_common.py",
     "scripts/hygiene_text.py",
     "scripts/hygiene_spdx.py",
@@ -84,9 +82,11 @@ RX_RESTRICTED_PRIVATE_MENTION = re.compile(
 RX_PRIVATE_REPO_URL_IN_DOCS = re.compile(
     r"https?://(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)/"
     r"(?:PaeoniaOS|PaeoniaOS-Devices)/"
-    r"(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private)|"
+    r"(?:(?:qualcomm-common|[A-Za-z0-9._-]+-(?:overlay|firmware|dev|private)|"
     + re.escape(_RESTRICTED_PRIVATE_REPO)
-    + r")(?![A-Za-z0-9._-])",
+    + r")(?:\.git)?(?![A-Za-z0-9._-])"
+    r"|(?:qualcomm-sm\d+|qualcomm-sdm\d+|mediatek-mt\d+|apple-a9-)"
+    r"[A-Za-z0-9._-]*(?:\.git)?(?![A-Za-z0-9._-]))",
     re.I,
 )
 RX_MD_FENCE = re.compile(r"^[ \t]{0,3}(`{3,}|~{3,})")
@@ -167,7 +167,7 @@ def scan_common_text(
     *,
     add_hard: Callable[[str], None],
     add_soft: Callable[[str, str], None],
-    self_gate_files: frozenset[str] = SELF_GATE_FILES,
+    self_gate_files: frozenset[str] = frozenset(),
     strict_host_home: bool = False,
 ) -> None:
     """Apply cross-repository secret, path-leak, URL regression, and Markdown table checks."""

@@ -147,6 +147,95 @@ class TestCommonAndSecurityChecks(unittest.TestCase):
             self.assertIn("broken_symlink:broken.txt", joined)
             self.assertIn("symlink_dir_cycle:", joined)
 
+    def test_safe_repo_path_rejects_dot_and_dot_slash(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for bad_rel in ("", ".", "./", "..", "../x", "a/../../b", "a\\b", "a\x00b"):
+                with self.assertRaises(hygiene_common.PathSafetyError, msg=f"should reject {bad_rel!r}"):
+                    hygiene_common.ensure_safe_repo_path(root, bad_rel)
+
+    def test_org_gate_dir_not_excluded_and_workflow_has_no_in_repo_checkout(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(root / ".paeonia-org-gate/secret.pem", b"key")
+            _write(root / "sub/.paeonia-org-gate/bad.so", b"elf")
+            rep = hygiene_gate.run_gate(root, profile="default", check_dco=False)
+            self.assertFalse(rep["ok"])
+            joined = "\n".join(rep["failures"])
+            self.assertIn("forbidden_binary_ext:.paeonia-org-gate/secret.pem", joined)
+            self.assertIn("forbidden_binary_ext:sub/.paeonia-org-gate/bad.so", joined)
+
+        wf_text = (REPO_ROOT / ".github/workflows/reusable-hygiene-gate.yml").read_text(encoding="utf-8")
+        self.assertNotIn("path: .paeonia-org-gate", wf_text)
+        self.assertNotIn("repository: PaeoniaOS/.github", wf_text)
+        self.assertNotIn("rm -rf", wf_text)
+        self.assertIn("GITHUB_REPOSITORY", wf_text)
+        self.assertIn("mktemp -d", wf_text)
+        # Ensure run: block of Run PaeoniaOS Public Hygiene & DCO Gate has zero expression interpolation
+        gate_section = wf_text.split("name: Run PaeoniaOS Public Hygiene & DCO Gate", 1)[1]
+        gate_run = gate_section.split("run: |", 1)[1]
+        self.assertNotIn("$" + "{{", gate_run)
+        bash_chk = subprocess.run(["bash", "-n"], input=gate_run, text=True, capture_output=True, check=False)
+        self.assertEqual(bash_chk.returncode, 0, bash_chk.stderr)
+
+    def test_self_gate_exemption_restricted_to_org_profile(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(
+                root / "scripts/hygiene_gate.py",
+                "\n".join(
+                    [
+                        "tok = 'ghp_" + "B" * 24 + "'",
+                        "leak = 'paeonia-" + "store'",
+                        "home = '/" + "home/alice/work/x.py'",
+                    ]
+                )
+                + "\n",
+            )
+            rep_default = hygiene_gate.run_gate(root, profile="default", check_dco=False)
+            self.assertFalse(rep_default["ok"])
+            joined = "\n".join(rep_default["failures"])
+            self.assertIn("secret_token:scripts/hygiene_gate.py", joined)
+            self.assertIn("restricted_private_repo_leak:scripts/hygiene_gate.py", joined)
+            self.assertIn("host_user_home:scripts/hygiene_gate.py", joined)
+
+            rep_org = hygiene_gate.run_gate(root, profile="org", check_dco=False)
+            self.assertTrue(rep_org["ok"], rep_org["failures"])
+
+            _write(root / "scripts/hygiene_gate.py", "-----BEGIN OPENSSH " + "PRIVATE KEY-----\n")
+            rep_org_key = hygiene_gate.run_gate(root, profile="org", check_dco=False)
+            self.assertFalse(rep_org_key["ok"])
+            self.assertIn("private_key_pem:scripts/hygiene_gate.py", "\n".join(rep_org_key["failures"]))
+
+    def test_private_repo_urls_dot_git_and_incubating_prefixes_blocked(self) -> None:
+        blocked_urls = [
+            "https://github.com/PaeoniaOS-Devices/demo-firmware.git",
+            "https://github.com/PaeoniaOS-Devices/demo-overlay.git/",
+            "https://github.com/PaeoniaOS-Devices/qualcomm-common.git",
+            "https://github.com/PaeoniaOS-Devices/qualcomm-sm8850-bsp",
+            "https://github.com/PaeoniaOS-Devices/qualcomm-sdm660-kernel.git",
+            "https://github.com/PaeoniaOS-Devices/mediatek-mt6891-bsp.git",
+            "https://github.com/PaeoniaOS-Devices/apple-a9-bsp",
+            "https://raw.githubusercontent.com/PaeoniaOS-Devices/apple-a9-kernel/main/README.md",
+        ]
+        for idx, url in enumerate(blocked_urls):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                _write(root / f"doc_{idx}.md", f"See {url}\n")
+                rep = hygiene_gate.run_gate(root, profile="default", check_dco=False)
+                self.assertFalse(rep["ok"], f"URL should be blocked: {url}")
+                self.assertIn(f"private_repo_url_in_docs:doc_{idx}.md", "\n".join(rep["failures"]))
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            _write(
+                root / "public.md",
+                "https://github.com/PaeoniaOS-Devices/xiaomi-xring-o1-bsp\n"
+                "https://github.com/PaeoniaOS-Devices/xiaomi-dijun-fw-tools\n",
+            )
+            rep_ok = hygiene_gate.run_gate(root, profile="default", check_dco=False)
+            self.assertTrue(rep_ok["ok"], rep_ok["failures"])
+
     def test_binaries_images_bat_secrets_urls_and_tables(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -280,6 +369,19 @@ class TestProfileSpecificRules(unittest.TestCase):
             ):
                 self.assertIn(expected, joined)
 
+            # Symlink CNAME and robots.txt must be rejected
+            _write(root / "real_cname.txt", b"paeoniaos.com\n")
+            _write(root / "real_robots.txt", "User-agent: *\nAllow: /\nSitemap: https://paeoniaos.com/sitemap.xml\n")
+            (root / "docs/public/CNAME").unlink()
+            (root / "docs/public/robots.txt").unlink()
+            os.symlink("../../real_cname.txt", root / "docs/public/CNAME")
+            os.symlink("../../real_robots.txt", root / "docs/public/robots.txt")
+            rep_sym = hygiene_gate.run_gate(root, profile="docs", check_dco=False)
+            self.assertFalse(rep_sym["ok"])
+            sym_joined = "\n".join(rep_sym["failures"])
+            self.assertIn("bad_docs_cname_type:docs/public/CNAME", sym_joined)
+            self.assertIn("bad_docs_robots_type:docs/public/robots.txt", sym_joined)
+
     def test_core_profile_notice_java_spdx_and_uniodeck(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -330,9 +432,25 @@ class TestProfileSpecificRules(unittest.TestCase):
             _write(root / "docs/pic.png", b"\x89PNG")
             _write(root / "bad_gpl.c", "// SPDX-License-Identifier: GPL-2.0-only\nint x;\n")
             _write(root / "fonts/simsun_fake.txt", "font\n")
+            os.symlink("step2.txt", root / "fonts/alias.txt")
+            os.symlink("simsun_fake.txt", root / "fonts/step2.txt")
             _write(root / "css.txt", "url(simsun.woff)\n")
             _write(root / "guide.md", "# Guide\n\n这里不应出现中文\n")
-            subprocess.check_call(["git", "-C", str(root), "add", "docs/pic.png", "bad_gpl.c", "fonts/simsun_fake.txt", "css.txt", "guide.md"])
+            subprocess.check_call(
+                [
+                    "git",
+                    "-C",
+                    str(root),
+                    "add",
+                    "docs/pic.png",
+                    "bad_gpl.c",
+                    "fonts/simsun_fake.txt",
+                    "fonts/alias.txt",
+                    "fonts/step2.txt",
+                    "css.txt",
+                    "guide.md",
+                ]
+            )
             rep_bad = hygiene_gate.run_gate(root, profile="auto", check_dco=False)
             self.assertFalse(rep_bad["ok"])
             joined = "\n".join(rep_bad["failures"])
@@ -340,6 +458,7 @@ class TestProfileSpecificRules(unittest.TestCase):
                 "forbidden_image:docs/pic.png",
                 "gpl_in_permissive:bad_gpl.c",
                 "forbidden_commercial_font_file:fonts/simsun_fake.txt",
+                "forbidden_commercial_font_file:fonts/alias.txt",
                 "forbidden_commercial_font_ref:css.txt",
                 "cjk_in_en_md:guide.md",
             ):
@@ -356,6 +475,7 @@ class TestProfileSpecificRules(unittest.TestCase):
             (root / "Makefile").unlink()
             _write(root / "plugins/cb1-hdr/src/no_spdx.c", "int y = 0;\n")
             _write(root / "plugins/cb1-hdr/src/gpl3.h", "/* SPDX-License-Identifier: GPL-3.0-only */\n")
+            _write(root / "plugins/cb1-hdr/src/gpl3_lower.h", "/* SPDX-License-Identifier: gpl-3.0-or-later */\n")
             _write(root / "docs_note.txt", "old libdijun_cb1_" + "dyn_hdr.so\n")
             _write(
                 root / "plugins/cb1-hdr/plugin.json",
@@ -374,12 +494,32 @@ class TestProfileSpecificRules(unittest.TestCase):
                 "missing_required_top_file:Makefile",
                 "missing_c_spdx:plugins/cb1-hdr/src/no_spdx.c",
                 "disallowed_gpl3_in_cb1_hdr:plugins/cb1-hdr/src/gpl3.h",
+                "disallowed_gpl3_in_cb1_hdr:plugins/cb1-hdr/src/gpl3_lower.h",
                 "stale_so_name:docs_note.txt",
                 "plugin_license_mismatch:cb1-hdr",
                 "plugin_soname_missing_in_outputs:cb1-hdr:libwrong.so",
                 "plugin_sink_target_mismatch:cb1-hdr:generic",
             ):
                 self.assertIn(expected, joined)
+
+        # Empty or missing license in BOTH registry and plugin.json must be rejected
+        for lic_val in ("", "   ", None):
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                _make_valid_plugin_repo(root)
+                reg_entry = {"id": "cb1-hdr", "path": "plugins/cb1-hdr", "outputs": ["libpaeonia_cb1_hdr.so"]}
+                meta_obj = {
+                    "soname": "libpaeonia_cb1_hdr.so",
+                    "sinks": {"generic": {"target_install_path": "/vendor/lib64/libpaeonia_cb1_hdr.so"}},
+                }
+                if lic_val is not None:
+                    reg_entry["license"] = lic_val
+                    meta_obj["license"] = lic_val
+                _write(root / "registry/plugins.json", json.dumps({"plugins": [reg_entry]}))
+                _write(root / "plugins/cb1-hdr/plugin.json", json.dumps(meta_obj))
+                rep_empty = hygiene_gate.run_gate(root, profile="plugin", check_dco=False)
+                self.assertFalse(rep_empty["ok"], f"license={lic_val!r} should fail")
+                self.assertIn("plugin_license_mismatch:cb1-hdr", "\n".join(rep_empty["failures"]))
 
     def test_config_symlink_and_malformed_json_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as td:

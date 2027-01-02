@@ -266,7 +266,15 @@ def _check_plugin_entry(root: Path, entry: Any, errs: list[str]) -> None:
     if not isinstance(meta, dict):
         errs.append(f"plugin_invalid_json:{pid}")
         return
-    if meta.get("license") != entry.get("license"):
+    entry_lic = entry.get("license")
+    meta_lic = meta.get("license")
+    if (
+        not isinstance(entry_lic, str)
+        or not entry_lic.strip()
+        or not isinstance(meta_lic, str)
+        or not meta_lic.strip()
+        or meta_lic.strip() != entry_lic.strip()
+    ):
         errs.append(f"plugin_license_mismatch:{pid}")
     soname = meta.get("soname")
     outputs = entry.get("outputs", [])
@@ -350,7 +358,7 @@ def run_profile_text_checks(
     errs: list[str],
 ) -> None:
     """Execute per-file text rules specific to the active profile."""
-    is_self = rel in hygiene_common.SELF_GATE_FILES
+    is_self = spec.name == "org" and rel in hygiene_common.SELF_GATE_FILES
     if spec.name == "docs" and low_name.endswith(".vue"):
         if not hygiene_spdx.check_header_spdx(txt, 5):
             errs.append(f"missing_vue_spdx:{rel}")
@@ -376,5 +384,5 @@ def run_profile_text_checks(
             if not hygiene_spdx.check_header_spdx(txt, 8):
                 errs.append(f"missing_c_spdx:{rel}")
             head = "\n".join(txt.splitlines()[:8])
-            if "plugins/cb1-hdr/" in rel and "GPL-3.0" in head:
+            if "plugins/cb1-hdr/" in rel and "gpl-3.0" in head.lower():
                 errs.append(f"disallowed_gpl3_in_cb1_hdr:{rel}")
