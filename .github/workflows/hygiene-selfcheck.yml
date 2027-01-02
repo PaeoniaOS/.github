@@ -276,3 +276,8 @@ jobs:
           total = len(negative_cases) + len(positive_cases)
           print(f"VISIBILITY_FUSE_SELFCHECK_PASS (negative={len(negative_cases)}, positive={len(positive_cases)}, total={total})")
           PY
+
+      - name: Verify Brand Asset Manifest & Unit Tests
+        run: |
+          PYTHONDONTWRITEBYTECODE=1 python3 -O -B scripts/brand_manifest.py --check
+          PYTHONDONTWRITEBYTECODE=1 python3 -O -B -m unittest discover -s tests -v
